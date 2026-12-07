@@ -84,7 +84,7 @@ nav:
   - Mapping/GIS:
       # \u00A0 is a non-breaking space, so the 🚧 marker never wraps onto a line by itself.
       - "Mapping the Geography of ALS\u00A0🚧": mapping.md
-      - "ALS Risk Factors vs the U.S. Population\u00A0🚧": risk-factors-vs-population.md
+      - "ARC Cohort Geography\u00A0🚧": risk-factors-vs-population.md
   - Select Publications: select-publications.md
 
 

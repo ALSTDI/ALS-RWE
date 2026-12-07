@@ -135,7 +135,7 @@ The interactive story map is still in development. In the meantime, the slides b
 
 ## ARC cohort geography
 
-Place-based context complements the ALS TDI risk factor work. These maps are produced through the GeoALS and ALS TDI collaboration, and are discussed in full on the [ALS Risk Factors page](risk-factors-vs-population.md#geography-who-the-cohort-is-and-how-they-reach-care).
+Place-based context complements the ALS TDI risk factor work. These maps are produced through the GeoALS and ALS TDI collaboration and also appear on the [ARC Cohort Geography](risk-factors-vs-population.md) page.
 
 === "Neighborhood tapestry"
 

@@ -208,6 +208,11 @@
   text-align: left;
 }
 
+/* Space between figures stacked one after another (ARC Cohort Geography page) */
+.md-typeset .geo-figure + .geo-figure {
+  margin-top: 2.25rem;
+}
+
 .md-typeset .geo-figure img {
   display: block;
   width: 100%;
