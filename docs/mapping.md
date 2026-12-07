@@ -8,20 +8,44 @@ hide:
 __Under construction__
 { .uc-title }
 
-This page is an active work in progress. The story map and Town Hall recording are still in development, publication lists are placeholders, and content and figures may change without notice. Please do not cite or circulate this page yet.
+The interactive story map is still in development, and content and figures may change without notice.
 </div>
 
 # Mapping the Geography of ALS
 
 A growing collection of ALS TDI tools, data, and reading on where people with ALS live, what they are exposed to, and how place shapes disease risk and outcomes. These resources are assembled to support researchers, clinicians, and the ALS community.
 
+## Town Hall recording
+
+<div class="th-feature" markdown>
+<div class="th-feature__body" markdown>
+
+GIS and ALS Research: Mapping Place, Exposure, and Risk
+{ .th-feature__title }
+
+Recorded August 25, 2026
+{ .th-feature__meta }
+
+In this ALS Town Hall, ALS TDI and GeoALS discuss how geographic information systems (GIS) can help accelerate ALS research.
+
+[:octicons-play-24: Watch the recording][town-hall]{ .md-button .md-button--primary target="_blank" rel="noopener" }
+
+The link opens ALS TDI's Town Hall archive, where this session is listed under August 25, 2026.
+{ .th-feature__note }
+
+<!-- To link straight to the session's own page, change the [town-hall] URL at the bottom of this file and delete the note above. -->
+
+</div>
+<div class="th-feature__art" aria-hidden="true"></div>
+</div>
+
 ---
 
 ## ALS TDI geospatial resources
 
-<div class="grid cards" markdown>
+<div class="grid cards geo-cards" markdown>
 
--   __ALS Geospatial Story Map__
+-   :material-map-legend:{ .lg .middle } __ALS Geospatial Story Map__
 
     ---
 
@@ -29,29 +53,29 @@ A growing collection of ALS TDI tools, data, and reading on where people with AL
 
     [:octicons-arrow-right-24: See example slides](#als-geospatial-story-map)
 
--   __Town Hall Recording__
+-   :material-database-search-outline:{ .lg .middle } __Environmental data field guide__
 
     ---
 
-    A recording of the ALS TDI community town hall on geospatial research and ALS. We will link to the recording here once the event has taken place.
+    National screening tools and data platforms, plus each state's environmental data or GIS portal, in a searchable list.
 
-    [:octicons-arrow-right-24: See details](#town-hall-recording)
+    [:octicons-arrow-right-24: Search the list](#publicly-available-environmental-health-data)
 
--   __GeoALS__
+-   :material-map-marker-radius:{ .lg .middle } __GeoALS__
 
     ---
 
-    A nonprofit GIS platform that uses mapping to improve care, accelerate research, and advocate for the ALS community. ALS TDI partners with GeoALS on place-history research using ARC data.
+    A nonprofit whose mission is to use GIS to improve care, accelerate research, and advocate for the ALS community. GeoALS and ALS TDI are working together to study the place history of ARC data.
 
     [:octicons-arrow-right-24: Visit GeoALS](https://www.geoals.org/)
 
--   __ALS Geospatial Hub__
+-   :material-layers-outline:{ .lg .middle } __GeoALS Hub__
 
     ---
 
-    Authoritative data from federal agencies, research institutions, and nonprofit organizations, organized by geography.
+    Maps and analysis on access to care, environmental risk locations, and ALS vulnerable communities. The Hub brings together authoritative data from federal agencies, research institutions, and nonprofit organizations, organized by geography.
 
-    [:octicons-arrow-right-24: Open the Hub](https://als-geospatial-hub-nonprofit.hub.arcgis.com/)
+    [:octicons-arrow-right-24: Open the GeoALS Hub](https://home-geoals.hub.arcgis.com/)
 
 </div>
 
@@ -59,48 +83,53 @@ A growing collection of ALS TDI tools, data, and reading on where people with AL
 
 ## ALS Geospatial Story Map
 
-The interactive story map is still in development. In the meantime, the slides below are drawn from a draft ALS TDI deck, *Mapping the ARC Study*, and preview the kind of geographic narrative the story map will tell: how space, time, and environmental data come together to describe potential ALS risk factors.
+The interactive story map is still in development. In the meantime, the slides below are drawn from a draft ALS TDI deck, *Mapping the ARC Study*, and preview the kind of geographic narrative the story map will tell: how space, time, and environmental data come together to describe potential ALS risk factors. Use the tabs to step through the slides.
 
 !!! note "Example slides, not final figures"
-    These slides are draft examples included for illustration only. The maps, counts, and captions may change, and the live story map will replace this preview when it is ready. Please do not cite or circulate these figures.
+    These slides are draft examples included for illustration only. The maps, counts, and captions may change, and the live story map will replace this preview when it is ready.
 
-<figure markdown>
-  ![Choropleth map of where ARC participants live today, contiguous U.S. and Alaska](assets/geospatial/story-map-space-today.jpg)
-  <figcaption><strong>Space.</strong> Where ARC participants live today, by county of current residence.</figcaption>
-</figure>
+=== "Space"
 
-<figure markdown>
-  ![Choropleth map of every county ever reported as an ARC participant residence](assets/geospatial/story-map-time-ever-lived.jpg)
-  <figcaption><strong>Time.</strong> Everywhere ARC participants have ever lived, adding lifetime residential history to the picture.</figcaption>
-</figure>
+    <figure class="geo-figure" markdown="span">
+      ![Choropleth map of where ARC participants live today, contiguous U.S. and Alaska](assets/geospatial/story-map-space-today.jpg){ loading=lazy }
+      <figcaption><strong>Space.</strong> Where ARC participants live today, by county of current residence.</figcaption>
+    </figure>
 
-<figure markdown>
-<div class="map-placeholder" markdown>
-Screenshot pending. A capture of the live GeoALS tool will appear here.
-</div>
-  <figcaption><strong>Environment, national.</strong> GeoALS's <em>ALS/MND Mortality with Environmental Toxins and Military Installations</em> tool maps ALS/MND mortality alongside military installations and place-based environmental toxin data nationwide, a partner resource for screening residential exposure history. <a href="https://experience.arcgis.com/experience/d190038833ec4b8d8fb706cbb339fa02" target="_blank" rel="noopener">See the interactive map &#8599;</a></figcaption>
-</figure>
+=== "Time"
 
-<figure markdown>
-  ![Screenshot of the CalEnviroScreen 5.0 results map for California](assets/geospatial/story-map-calenviroscreen.jpg)
-  <figcaption><strong>Environment, state example.</strong> CalEnviroScreen scores California census tracts for cumulative pollution burden, including pesticide application data.</figcaption>
-</figure>
+    <figure class="geo-figure" markdown="span">
+      ![Choropleth map of every county ever reported as an ARC participant residence](assets/geospatial/story-map-time-ever-lived.jpg){ loading=lazy }
+      <figcaption><strong>Time.</strong> Everywhere ARC participants have ever lived, adding lifetime residential history to the picture.</figcaption>
+    </figure>
 
-<figure markdown>
-  ![Screenshot of the Colorado EnviroScreen percentile score map](assets/geospatial/story-map-colorado-enviroscreen.jpg)
-  <figcaption><strong>Environment, state example.</strong> Colorado EnviroScreen scores census block groups and adds oil, gas, and mining activity among its indicators.</figcaption>
-</figure>
+=== "Environment"
 
----
+    <div class="tool-card" markdown>
+    <div class="tool-card__icon" aria-hidden="true" markdown="span">:material-map-search-outline:</div>
+    <div class="tool-card__body" markdown>
 
-## Town hall recording
+    **Environment, national.** GeoALS's *ALS/MND Mortality with Environmental Toxins and Military Installations* map brings ALS/MND mortality together with environmental toxin data and military installations, part of GeoALS's work mapping environmental risk locations.
 
-ALS TDI hosts community town halls, and a session on geospatial research and ALS will be shared here once that event has taken place. Rather than embedding the recording, which may not be available to embed, this page links out to it directly.
+    [:octicons-link-external-24: Open the interactive map](https://experience.arcgis.com/experience/d190038833ec4b8d8fb706cbb339fa02){ .md-button target="_blank" rel="noopener" }
 
-[:octicons-link-external-24: ALS Town Hall | ALS Therapy Development Institute](https://www.als.net/als-town-hall/){ .md-button .md-button--primary }
+    </div>
+    </div>
 
-!!! note "Placeholder link"
-    This points to the general ALS TDI Town Hall page. It will be replaced with a direct link to the geospatial research town hall recording once that event has taken place.
+    <!-- Swap this card for a screenshot of the live GeoALS tool when one is available. -->
+
+=== "California"
+
+    <figure class="geo-figure" markdown="span">
+      ![Screenshot of the CalEnviroScreen 5.0 results map for California](assets/geospatial/story-map-calenviroscreen.jpg){ loading=lazy }
+      <figcaption><strong>Environment, state example.</strong> CalEnviroScreen scores California census tracts for cumulative pollution burden, including pesticide application data.</figcaption>
+    </figure>
+
+=== "Colorado"
+
+    <figure class="geo-figure" markdown="span">
+      ![Screenshot of the Colorado EnviroScreen percentile score map](assets/geospatial/story-map-colorado-enviroscreen.jpg){ loading=lazy }
+      <figcaption><strong>Environment, state example.</strong> Colorado EnviroScreen scores census block groups and adds oil, gas, and mining activity among its indicators.</figcaption>
+    </figure>
 
 ---
 
@@ -108,13 +137,19 @@ ALS TDI hosts community town halls, and a session on geospatial research and ALS
 
 Place-based context complements the ALS TDI risk factor work. These maps are produced through the GeoALS and ALS TDI collaboration, and are discussed in full on the [ALS Risk Factors page](risk-factors-vs-population.md#geography-who-the-cohort-is-and-how-they-reach-care).
 
-**Neighborhood tapestry of ARC participants.** Tapestry segments classify U.S. neighborhoods by shared demographic and socioeconomic profile, for example "Boomburbs" or "Metro Renters". Mapping the cohort this way characterizes who is enrolling.
+=== "Neighborhood tapestry"
 
-![Dominant Esri Tapestry segments of ARC participants](assets/risk-factors/arc-tapestry-segments.png)
+    <figure class="geo-figure" markdown="span">
+      ![Dominant Esri Tapestry segments of ARC participants](assets/risk-factors/arc-tapestry-segments.png){ loading=lazy }
+      <figcaption><strong>Neighborhood tapestry of ARC participants.</strong> Tapestry segments classify U.S. neighborhoods by shared demographic and socioeconomic profile, for example "Boomburbs" or "Metro Renters". Mapping the cohort this way characterizes who is enrolling.</figcaption>
+    </figure>
 
-**Drive time to ALS clinical care.** Only about 13% of ARC participants live 90 minutes or more from an ALS clinic. Travel burden shapes who reaches specialty care, and so shapes ascertainment.
+=== "Drive time to care"
 
-![30, 60, and 90 minute drive times to ALS clinics with ARC participants beyond 90 minutes](assets/risk-factors/arc-drive-time-to-clinics.png)
+    <figure class="geo-figure" markdown="span">
+      ![30, 60, and 90 minute drive times to ALS clinics with ARC participants beyond 90 minutes](assets/risk-factors/arc-drive-time-to-clinics.png){ loading=lazy }
+      <figcaption><strong>Drive time to ALS clinical care.</strong> Only about 13% of ARC participants live 90 minutes or more from an ALS clinic. Travel burden shapes who reaches specialty care, and so shapes ascertainment.</figcaption>
+    </figure>
 
 ---
 
@@ -122,10 +157,13 @@ Place-based context complements the ALS TDI risk factor work. These maps are pro
 
 ### ALS TDI publications and education
 
-<!-- Add ALS TDI papers, posters, and training materials here. -->
+<!-- Add ALS TDI papers, posters, and training materials here, in the same format as the entries below. -->
 
-- *[Publication title]* - Author(s), Journal, Year
-- *[Publication title]* - Author(s), Journal, Year
+- **GIS and ALS Research: Mapping Place, Exposure, and Risk**  
+  ALS Town Hall recording, August 25, 2026. [Watch the recording][town-hall]
+
+- **What do you think caused your ALS? An analysis of the CDC national amyotrophic lateral sclerosis patient registry qualitative risk factor data using artificial intelligence and qualitative methodology**  
+  Boyce D, et al. *Amyotrophic Lateral Sclerosis and Frontotemporal Degeneration*. 2024;25(5–6):615–624. doi:[10.1080/21678421.2024.2349920](https://doi.org/10.1080/21678421.2024.2349920)
 
 See also the full [Select Publications](select-publications.md) list.
 
@@ -133,7 +171,11 @@ See also the full [Select Publications](select-publications.md) list.
 
 <!-- Add outside articles and explainers on environmental health, geospatial methods, and ALS epidemiology here. -->
 
-- *[Article title]* - Source, Year
+- **Environmental justice mapping tools in the United States: A review of national and state tools**  
+  Besse H, Rojas-Rueda D. *Science of the Total Environment*. 2025;962:178449. doi:[10.1016/j.scitotenv.2025.178449](https://doi.org/10.1016/j.scitotenv.2025.178449)
+
+- **Enhancing the effectiveness of EJ mapping tools: a framework for improved reporting and presentation**  
+  Rojas-Rueda D, Besse H. *Discover Environment*. 2025;3:61. Open access. doi:[10.1007/s44274-025-00247-1](https://doi.org/10.1007/s44274-025-00247-1)
 
 ---
 
@@ -147,12 +189,13 @@ A field guide to publicly available environmental data: national screening tools
     id="eht-search"
     class="ga4gh-search-input"
     placeholder="Search by tool, agency, or state"
+    aria-label="Search environmental data sources by tool, agency, or state"
   />
-  <div class="eht-scale-filter">
-    <button class="eht-scale-btn active" data-scale="all">All</button>
-    <button class="eht-scale-btn" data-scale="national">National</button>
-    <button class="eht-scale-btn" data-scale="state">State</button>
-    <span id="eht-count" class="eht-count"></span>
+  <div class="eht-scale-filter" role="group" aria-label="Filter by coverage">
+    <button type="button" class="eht-scale-btn active" data-scale="all" aria-pressed="true">All</button>
+    <button type="button" class="eht-scale-btn" data-scale="national" aria-pressed="false">National</button>
+    <button type="button" class="eht-scale-btn" data-scale="state" aria-pressed="false">State</button>
+    <span id="eht-count" class="eht-count" aria-live="polite"></span>
   </div>
 </div>
 
@@ -199,5 +242,9 @@ The link opens an email with these prompts already filled in:
 
 Tool links were verified in August 2026 against the following:
 
-- Besse, H. and Rojas-Rueda, D. (2025), *Science of the Total Environment*: <https://doi.org/10.1016/j.scitotenv.2025.178449>
+- Besse H, Rojas-Rueda D. Environmental justice mapping tools in the United States: A review of national and state tools. *Science of the Total Environment*. 2025;962:178449. <https://doi.org/10.1016/j.scitotenv.2025.178449>
 - Individual agency pages for each tool, linked in the table above
+
+The Town Hall title and date were confirmed in December 2026 against [ALS TDI's Town Hall archive][town-hall]. Descriptions of GeoALS and the GeoALS Hub follow GeoALS's own website and Hub pages, also checked in December 2026.
+
+[town-hall]: https://www.als.net/als-town-hall/view-all-archives/

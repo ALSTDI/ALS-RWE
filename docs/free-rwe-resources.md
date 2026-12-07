@@ -24,8 +24,8 @@ These curated, freely accessible resources provide foundational knowledge, pract
   [Access the resource](https://view.genially.com/6655cfe3a5fcfd00138cc914/interactive-content-ohdsi-omop-and-fhir-for-neurodegenerative-disease-researchers)
 
 ### **Geospatial Research and ALS**
-  The ALS Geospatial Hub brings together authoritative data from federal agencies, research institutions, and non-profit organizations, organizing it by geography.
-  [Access the Hub](https://als-geospatial-hub-nonprofit.hub.arcgis.com/)
+  The GeoALS Hub provides maps and analysis on access to care, environmental risk locations, and ALS vulnerable communities. It brings together authoritative data from federal agencies, research institutions, and nonprofit organizations, organized by geography.  
+  [Access the GeoALS Hub](https://home-geoals.hub.arcgis.com/)
 
   For the full ALS TDI geospatial program, including a list of environmental data hubs and mapping tools, see the [Mapping/GIS](mapping.md) tab.
 

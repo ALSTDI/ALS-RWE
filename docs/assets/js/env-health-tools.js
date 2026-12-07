@@ -53,8 +53,12 @@ document.addEventListener("DOMContentLoaded", function () {
       input.addEventListener("input", render);
       scaleButtons.forEach((btn) => {
         btn.addEventListener("click", function () {
-          scaleButtons.forEach((b) => b.classList.remove("active"));
+          scaleButtons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
           btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
           activeScale = btn.dataset.scale;
           render();
         });
