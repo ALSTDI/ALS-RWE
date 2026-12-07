@@ -221,11 +221,11 @@ ALS TDI welcomes collaboration on geospatial and environmental health research i
 
 <div class="collab-card" markdown>
 
-__Get in touch with Hannah Walters, MPH, DrPH__
+__Get in touch with Danielle Boyce, MPH, DPA__
 
-Scientist, ALS Therapy Development Institute
+Director, Data Science and Biomedical Informatics; Principal Investigator, Real World Evidence, ALS Therapy Development Institute
 
-[:octicons-mail-24: hwalters@als.net](mailto:hwalters@als.net?subject=Geospatial%20research%20collaboration&body=Name%3A%0AOrganization%3A%0ARole%3A%0A%0AWhat%20you%20would%20like%20to%20collaborate%20on%3A%0A%0AData%2C%20tools%2C%20or%20geographies%20involved%3A%0A%0AAnything%20else%20we%20should%20know%3A%0A){ .md-button .md-button--primary }
+[:octicons-mail-24: dboyce@als.net](mailto:dboyce@als.net?subject=Geospatial%20research%20collaboration&body=Name%3A%0AOrganization%3A%0ARole%3A%0A%0AWhat%20you%20would%20like%20to%20collaborate%20on%3A%0A%0AData%2C%20tools%2C%20or%20geographies%20involved%3A%0A%0AAnything%20else%20we%20should%20know%3A%0A){ .md-button .md-button--primary }
 
 The link opens an email with these prompts already filled in:
 
