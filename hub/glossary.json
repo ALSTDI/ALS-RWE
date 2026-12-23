@@ -326,12 +326,12 @@
   },
   {
     "term": "RWD",
-    "meaning": "Real-world data. Information about health or care routinely collected from sources such as clinical records, registries, claims and digital devices.",
+    "meaning": "Real world data. Information about health or care routinely collected from sources such as clinical records, registries, claims and digital devices.",
     "category": "Data sources"
   },
   {
     "term": "RWE",
-    "meaning": "Real-world evidence. Findings drawn from analysis of real-world data. The FDA definition focuses on medical product use, benefits and risks.",
+    "meaning": "Real world evidence. Findings drawn from analysis of real world data. The FDA definition focuses on medical product use, benefits and risks.",
     "category": "Data sources"
   },
   {

@@ -1,6 +1,6 @@
 # Our team & how to cite this site
 
-The [ALS Therapy Development Institute](https://www.als.net/) is a nonprofit biotech dedicated to ending ALS. This resource brings together our work on real-world evidence, the tools behind it and materials for people who want to learn or teach these methods.
+The [ALS Therapy Development Institute](https://www.als.net/) is a nonprofit biotech dedicated to ending ALS. This site brings together our research, tools and training for researchers and educators, including those new to real world evidence.
 
 ## Contributors
 

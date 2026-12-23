@@ -5,8 +5,8 @@
     "lesson": "evidence"
   },
   {
-    "question": "How can someone with speech or hand weakness participate in study planning?",
-    "answer": "Offer several ways to contribute, including written feedback, eye-gaze communication and time to respond between meetings. Ask each person what works for them. Record whose views shaped the outcome and explain which changes the team made.",
+    "question": "How should a study distinguish an assisted response from a proxy report?",
+    "answer": "Record who chose the answer and who entered it. If a participant selects a response using eye gaze and someone else enters it, classify it as self-report with assistance. If the other person provides an independent assessment, identify it as a proxy report. Keep an unknown respondent type explicit.",
     "lesson": "priorities"
   },
   {
@@ -105,8 +105,8 @@
     "lesson": "comparisons"
   },
   {
-    "question": "What should a research summary for the ALS community include?",
-    "answer": "Describe the question in everyday language. Show how many people were eligible, how many contributed and what happened over a stated period. Explain the biggest uncertainty, whether the work has been peer reviewed and what readers can conclude for an individual.",
+    "question": "What belongs in a research summary or teaching slide?",
+    "answer": "Give the study question, data source, time period and outcome definition. Show the eligible count alongside the number with usable measurements. Explain the main uncertainty and state whether the example comes from a peer-reviewed study, a preprint or fictional teaching data.",
     "lesson": "communication"
   }
 ]

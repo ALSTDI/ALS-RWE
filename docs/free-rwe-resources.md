@@ -1,13 +1,13 @@
-# Further learning in real-world evidence
+# Further learning in real world evidence
 
 New to amyotrophic lateral sclerosis (ALS) research? Start with the [ALS training course](training/index.md). It requires no database access. Use these additional resources to explore a method in more depth or prepare a workshop.
 
 ## Learn the fundamentals
 
-- [Guide to Real-World Data for Clinical Research](https://rwd.guide/) by Danielle Boyce and Pavel Goriacko. Start with your question, then check what routinely collected data can answer.
+- [Guide to Real World Data for Clinical Research](https://rwd.guide/) by Danielle Boyce and Pavel Goriacko. Start with your question, then check what routinely collected data can answer.
 - [Introduction to OMOP](https://ilearn.tuftsctsi.org/product?catalog=D1RS_2025_18), a course by Danielle Boyce and Pavel Goriacko on Tufts CTSI iLEARN.
 - [OHDSI, OMOP and FHIR for neurodegenerative disease researchers](https://view.genially.com/6655cfe3a5fcfd00138cc914/interactive-content-ohdsi-omop-and-fhir-for-neurodegenerative-disease-researchers), an interactive overview by Danielle Boyce.
-- [FDA overview of real-world evidence](https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence) for regulatory definitions and guidance.
+- [FDA overview of real world evidence](https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence) for regulatory definitions and guidance.
 - [The Book of OHDSI](https://ohdsi.github.io/TheBookOfOhdsi/) for observational study design and methods.
 
 ## Try an OMOP scavenger hunt

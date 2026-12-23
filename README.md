@@ -1,4 +1,4 @@
-# ALS TDI Real-World Evidence
+# ALS TDI Real World Evidence
 
 [Visit the research hub](https://alstdi.github.io/ALS-RWE/) · [Training](https://alstdi.github.io/ALS-RWE/training/) · [Tools and data](https://alstdi.github.io/ALS-RWE/tools/) · [ALS/MND ecosystem](https://alstdi.github.io/ALS-RWE/ecosystem/) · [Publications](https://alstdi.github.io/ALS-RWE/select-publications/)
 
@@ -17,6 +17,8 @@ python -m mkdocs serve
 Open the local address printed by MkDocs. Test with a web server so that the browser can load the SQL worker. The existing GitHub Actions workflow builds main and publishes the generated site to gh-pages.
 
 ## Edit content
+
+Write for researchers, educators and people new to real world evidence. Use “real world evidence” and “real world data” without a hyphen. Keep the original spelling in URLs and file paths. Describe participant reports and preferences only when supported by the source. Leave recruitment and direct participant outreach to the team responsible for those activities.
 
 - **Training** lives in `hub/lessons.json`. Keep published lesson IDs stable because URLs and browser progress use those IDs. Each knowledge check uses a zero-based correct answer index. Update `hub/faq.json` and `hub/glossary.json` for changes to terminology.
 - **Publications** live in `hub/papers.json`. Put the two featured works first. Recheck title, year, type, summary, author and URL when a manuscript becomes a journal article. The plain HTML fallback is generated from the same list.

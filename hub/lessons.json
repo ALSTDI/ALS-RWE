@@ -8,14 +8,14 @@
     "sections": [
       {
         "heading": "What the record captures",
-        "body": "Real-world data (RWD) describe health and care in everyday settings. A clinic may record an order for riluzole, a pharmacy may record a fill and a participant may recall their first dose. Each source captures a different event. A study can use all three if the team preserves their meanings."
+        "body": "Real world data (RWD) describe health and care in everyday settings. A clinic may record an order for riluzole, a pharmacy may record a fill and a participant may recall their first dose. Each source captures a different event. A study can use all three if the team preserves their meanings."
       },
       {
         "heading": "What the analysis supports",
-        "body": "Real-world evidence (RWE) comes from analyzing those data to answer a question. In its regulatory definition, the US Food and Drug Administration focuses on medical product use, benefits and risks. Descriptive studies of ALS care and disease progression help researchers plan these analyses. An estimate of medication use alone cannot establish benefit."
+        "body": "Real world evidence (RWE) comes from analyzing those data to answer a question. In its regulatory definition, the US Food and Drug Administration focuses on medical product use, benefits and risks. Descriptive studies of ALS care and disease progression help researchers plan these analyses. An estimate of medication use alone cannot establish benefit."
       }
     ],
-    "exercise": "In a fictional clinic, 100 people with ALS have a new riluzole order. Eighty have linked pharmacy records covering the next 30 days. Of these, 60 have a fill. Write one result a family could interpret.",
+    "exercise": "In a fictional clinic, 100 people with ALS have a new riluzole order. Eighty have linked pharmacy records covering the next 30 days. Of these, 60 have a fill. Report the proportion with a recorded fill and identify the denominator.",
     "solution": "Among 80 people with linked pharmacy records in our data, 60 (75%) had a recorded fill within 30 days of the order. We lack pharmacy records for 20 others. We do not know who took a first dose.",
     "question": "Which source most directly captures a participant’s reported first dose date?",
     "options": [
@@ -27,7 +27,7 @@
     "feedback": "The account directly addresses the question as phrased. Recall can still be uncertain, so keep both the date reported and the date of the interview.",
     "sources": [
       {
-        "label": "FDA guidance on real-world evidence",
+        "label": "FDA guidance on real world evidence",
         "url": "https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence"
       }
     ]
@@ -35,21 +35,21 @@
   {
     "id": "priorities",
     "track": "Foundations",
-    "title": "Choose an outcome with people living with ALS",
+    "title": "Define an outcome from documented events",
     "minutes": 7,
-    "intro": "A fictional team plans to study access to communication devices. A person who uses eye gaze asks how long people wait before they can have a conversation at home.",
+    "intro": "An ALS clinic tracks referrals for communication devices. Can the clinic estimate how long it takes from referral to the first conversation using a device?",
     "sections": [
       {
-        "heading": "Define success together",
-        "body": "Invite people who use different ways to communicate, care partners and clinicians to help choose the outcome. Offer written and asynchronous options, extra response time and compensation. Ask who needs to make a decision with the results and which experiences the proposed measure would miss."
+        "heading": "Decide which event ends the interval",
+        "body": "A referral, authorization, delivery, setup and first conversation can occur on five different dates. Define day zero and the event of interest before counting days. An equipment log can establish time to delivery. Estimating time to first use requires a source that records use. Keep the event date separate from the date it was entered."
       },
       {
-        "heading": "Separate access from use",
-        "body": "Referral, insurance authorization, delivery, setup and first successful conversation can fall on different dates. Ask how participants define a successful conversation. Agree on a short, accessible question and pilot it. Record who provided the answer. A person using a communication device to respond is speaking for themselves. Assistance entering an answer differs from a proxy giving their own assessment."
+        "heading": "Identify who provided the answer",
+        "body": "Keep the survey question, response date and respondent type with each observation. A person who chooses an answer using eye gaze or dictates it for someone else to enter is still the respondent. A proxy who supplies an independent assessment is a different source. A delivery date alone cannot establish whether a device was used or how useful it was."
       }
     ],
-    "exercise": "In a fictional case, a device arrives on day 14. Setup is complete on day 25 and the participant reports a first conversation on day 29. A clinic log ends at delivery. Which questions can each source answer?",
-    "solution": "The log supports a 14-day interval from referral to delivery if referral was day zero. The participant adds 15 more days to first conversation. Ask partners whether to report both intervals to identify where delays occur.",
+    "exercise": "In a fictional case, a referral is recorded on day 0 and a device arrives on day 14. A technician logs setup on day 25. A survey records a first conversation on day 29. Which intervals can the equipment log and the survey support?",
+    "solution": "The referral and delivery records establish a 14-day wait for delivery. The survey places the first conversation 29 days after referral and four days after setup. For records without a use date, report time to delivery separately and classify time to first use as unknown.",
     "question": "How should a researcher classify a response typed by a partner exactly as the participant directed?",
     "options": [
       "A participant response with assistance",
@@ -57,11 +57,15 @@
       "A missing response"
     ],
     "correct": 0,
-    "feedback": "Record the assistance separately. Preserving who chose the answer keeps the participant’s perspective visible.",
+    "feedback": "Classify the response by who chose the answer. Record any help with entering it in a separate field.",
     "sources": [
       {
-        "label": "PCORI guidance on research partnerships",
-        "url": "https://www.pcori.org/resources/pcoris-foundational-expectations-partnerships-research"
+        "label": "RECORD reporting statement",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26440803/"
+      },
+      {
+        "label": "ALS Focus survey data for researchers",
+        "url": "https://www.als.org/research/als-focus/information-researchers"
       }
     ]
   },
@@ -74,7 +78,7 @@
     "sections": [
       {
         "heading": "Compare the routes into a study",
-        "body": "The ALS Research Collaborative (ARC) at the ALS Therapy Development Institute follows volunteers over time. Participants can contribute surveys, voice recordings, movement data and biological samples. Check which measures overlap in your authorized release. The US National ALS Registry combines administrative case finding and voluntary enrollment. People who complete an optional survey are a subset of those identified."
+        "body": "The ALS Research Collaborative (ARC) at the ALS Therapy Development Institute is a longitudinal natural history study. Its data sources include surveys, voice recordings, movement data and biological samples. Check which measures overlap in your authorized release. The US National ALS Registry combines administrative case finding and voluntary enrollment. People who complete an optional survey are a subset of those identified."
       },
       {
         "heading": "Recognize a trial population",
@@ -93,8 +97,8 @@
     "feedback": "Trial data allow you to inspect participants under particular study protocols. Generalizing to everyone with ALS requires additional evidence.",
     "sources": [
       {
-        "label": "ALS TDI’s ARC study",
-        "url": "https://www.als.net/arc/"
+        "label": "ARC natural history resource (preprint)",
+        "url": "https://doi.org/10.21203/rs.3.rs-8272744/v1"
       },
       {
         "label": "CDC on National ALS Registry case finding",
@@ -614,13 +618,13 @@
   {
     "id": "communication",
     "track": "Study design",
-    "title": "Report what people can conclude",
+    "title": "Report a result and its limitations",
     "minutes": 7,
-    "intro": "Write a result for the person who contributed the data and for the analyst who wants to reproduce it. Both readers need to know who was counted.",
+    "intro": "Write a result that another researcher can interpret and reproduce. Start with the number of people eligible for analysis, then show how many contributed to the estimate.",
     "sections": [
       {
         "heading": "Put the denominator next to the result",
-        "body": "Name the data source, time period, outcome and eligible group. Show how many people had usable information. Include uncertainty where appropriate. A change among people completing two visits describes those participants. Explain how missing follow-up could alter the picture. Ask a community partner to flag wording that sounds like a prediction for an individual."
+        "body": "Name the data source, time period, outcome and eligible group. Show how many people had usable information. Include uncertainty where appropriate. A change among people completing two visits describes those participants. Explain how missing follow-up could alter the picture. Check that the conclusion describes the observed group and avoids individual predictions."
       },
       {
         "heading": "Leave a reproducible record",
@@ -641,10 +645,6 @@
       {
         "label": "RECORD reporting statement",
         "url": "https://pubmed.ncbi.nlm.nih.gov/26440803/"
-      },
-      {
-        "label": "PCORI guidance on research partnerships",
-        "url": "https://www.pcori.org/resources/pcoris-foundational-expectations-partnerships-research"
       }
     ]
   },
@@ -661,7 +661,7 @@
       },
       {
         "heading": "Decide what would support further study",
-        "body": "Report how many people remain at each step. Compare baseline characteristics, investigate missing visits and repeat pairing with a seven-day window. Plan how to address factors such as kidney function when interpreting creatinine. Ask a community partner whether extra blood draws would be acceptable if timing proves a barrier."
+        "body": "Report how many people remain at each step. Compare baseline characteristics, investigate missing visits and repeat pairing with a seven-day window. Plan how to address factors such as kidney function when interpreting creatinine. If few measurements align, compare the timing of existing blood draws with the assessment schedule by site."
       }
     ],
     "exercise": "Of 200 eligible people, 150 have a baseline draw, 120 have a baseline pair and 54 have both pairs. Calculate coverage and explain the next decision.",

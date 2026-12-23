@@ -47,9 +47,7 @@ From day 0 to day 30, a one-point decrease in the bulbar group and a one-point i
 - **Other usable information.** The full form series shows −4 points over 120 days. The day 60 wrist summary remains usable. The missing recording on day 120 cannot be interpreted as loss of speech.
 - **Sensitivity check.** Relaxing the wear rule to two days admits day 30 and creates an apparent drop followed by a rebound. Report that dependence on the rule. Look for a pattern of device problems across the study before drawing conclusions.
 
-**A plain-language summary for Sam.** “Your total score stayed the same in the first month even though some answers changed. We recorded a slower reading pace. The wrist device recorded too few days that month to tell us whether your usual activity changed. Was anything about the recording task or device harder to manage?”
-
-This summary invites context. The observations alone cannot establish why the measures changed, predict Sam’s future course or support a diagnosis.
+**Interpretation for a study report.** From day 0 to day 30, the ALSFRS-R total stayed at 41 because two item scores changed in opposite directions. Reading pace slowed. The day 30 movement summary had only two qualifying days, below the four-day threshold. The records cannot establish whether usual activity changed or why the recording was incomplete.
 
 ## Extend the exercise to a cohort
 

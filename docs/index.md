@@ -1,4 +1,4 @@
-# Real-world evidence in ALS research
+# Real world evidence in ALS research
 
 The ALS Therapy Development Institute brings together participant reports, electronic health records, laboratory data and digital measures to understand how ALS progresses.
 

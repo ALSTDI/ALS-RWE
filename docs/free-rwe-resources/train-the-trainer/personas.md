@@ -78,7 +78,7 @@ Not everyone arrives at this program with the same background or goal. Use this 
 === "Recommended Extras"
 
     - **Book of OHDSI Ch. 12 and 13** (Population-Level Estimation, Patient-Level Prediction) and **Ch. 8** (OHDSI Analytics Tools, which covers the HADES packages).
-    - **OHDSI Community Calls:** Great for hearing real-world study design trade-offs.
+    - **OHDSI Community Calls:** Great for hearing real world study design trade-offs.
     - **Day 6 HADES kit** from [Resources](resources.md): includes patient-level prediction notebook and interpretation guide.
 
 ---
@@ -146,7 +146,7 @@ Not everyone arrives at this program with the same background or goal. Use this 
 === "Recommended Extras"
 
     - **"Introduction to OMOP" course** (Tufts CTSI iLEARN) — accessible overview, no coding required. See [Resources](resources.md).
-    - **[RWD Guide](https://rwd.guide)** — written for clinicians and researchers new to real-world data.
+    - **[RWD Guide](https://rwd.guide)** — written for clinicians and researchers new to real world data.
     - **Characterization outputs from Day 3:** Bring a real clinical question and review the output with the data team.
 
 ---

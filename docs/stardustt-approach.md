@@ -95,7 +95,7 @@ The framework emerged from interviews with both successful and hesitant OMOP ado
 | One-size-fits-all | Uneven outcomes | Diverse teaching methods |
 | Poor documentation | Limited autonomy | Clear, versioned resources |
 | Isolated learning | Slow problem-solving | Mentorship and peer learning |
-| Theory without practice | Weak skill transfer | Real-world application |
+| Theory without practice | Weak skill transfer | Real world application |
 | Static programs | Outdated skills | Continuous updates |
 
 ---
@@ -138,7 +138,7 @@ We thank **Irina Titkova, PhD** (Show-cell.com, Barts Cancer Institute, Queen Ma
 
 ### References
 
-1. Heavner SF, Anderson W, Kashyap R, Dasher P, Mathé EA, Merson L, Guerin PJ, Weaver J, Robinson M, Schito M, Kumar VK, Nagy P. A Path to Real-World Evidence in Critical Care Using Open-Source Data Harmonization Tools. *Crit Care Explor.* 2023;5(4):e0893. doi:10.1097/CCE.0000000000000893.  
+1. Heavner SF, Anderson W, Kashyap R, Dasher P, Mathé EA, Merson L, Guerin PJ, Weaver J, Robinson M, Schito M, Kumar VK, Nagy P. A Path to Real World Evidence in Critical Care Using Open-Source Data Harmonization Tools. *Crit Care Explor.* 2023;5(4):e0893. doi:10.1097/CCE.0000000000000893.
 2. Camerer C, Loewenstein G, Weber M. The curse of knowledge in economic settings: An experimental analysis. *J Polit Econ.* 1989;97(5):1232–1254.  
 3. Hripcsak G, Mirhaji P, Low AF, Malin BA. Preserving temporal relations in clinical data while maintaining privacy. *J Am Med Inform Assoc.* 2016;23(6):1040–1045. doi:10.1093/jamia/ocw001.  
 4. Kahn MG, Callahan TJ, Barnard J, et al. A Harmonized Data Quality Assessment Terminology and Framework for the Secondary Use of Electronic Health Record Data. *EGEMS.* 2016;4(1):1244.  

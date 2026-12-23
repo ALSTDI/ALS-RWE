@@ -102,11 +102,11 @@ Free browser tools that go with the sessions, including the Analytic Use Case Ge
 
 | Teaching question | Resource | Suggested exercise |
 |---|---|---|
-| Who is represented? | [ALS Research Collaborative](https://www.als.net/arc/) and [CDC National ALS Registry surveys](https://www.cdc.gov/als/hcp/aboutalsregistryresearchapplicationinfo/episurveydatarequest.html) | Compare recruitment and the denominator for one survey item. |
+| Who is represented? | [ALS Research Collaborative data guide](../../ga4gh.md) and [CDC National ALS Registry surveys](https://www.cdc.gov/als/hcp/aboutalsregistryresearchapplicationinfo/episurveydatarequest.html) | Compare recruitment and the denominator for one survey item. |
 | What can we measure? | [NINDS ALS Common Data Elements](https://www.commondataelements.ninds.nih.gov/amyotrophic%20lateral%20sclerosis) and [LOINC ALSFRS-R panel](https://loinc.org/82954-9/panel) | Separate the panel, item scores and total. Identify the date and reporter for each assessment. |
 | How did the record reach OMOP? | [Registry Forge](https://alstdi.github.io/RegistryForgeALS/) and [ARC release documentation](../../als-tdi-omop-data-set.md) | Use a synthetic record to trace a code to its source. Compare the example with what the ARC release contains. |
 | Can the same measure be used across cohorts? | [ALS data harmonization study](https://doi.org/10.1080/21678421.2026.2738533) and [PRO-ACT trial data inventory](https://ncri1.partners.org/ProACT/Data/Index/) | Check whether instrument versions, study entry and visit schedules permit comparison. |
-| Whose priorities are missing? | [ALS Focus](https://www.als.org/research/als-focus/information-researchers) | Identify one outcome important to participants or caregivers that the planned extract cannot measure. |
+| Which survey outcomes are available? | [ALS Focus](https://www.als.org/research/als-focus/information-researchers) | Identify a documented ALS Focus survey outcome and check whether the planned extract can measure it. |
 
 Keep internal access instructions in an approved local workspace. Public training examples should use synthetic data.
 

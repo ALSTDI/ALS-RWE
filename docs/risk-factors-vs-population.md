@@ -9,7 +9,7 @@ hide:
 !!! warning "Preview: under construction"
     This page is a preview. Figures and text are a work in progress and may change.
 
-These maps describe who is enrolling in the [ALS Research Collaborative (ARC)](https://www.als.net/arc/) and how far participants live from specialty ALS care. They are produced through the GeoALS and ALS TDI collaboration. The broader ALS TDI geospatial program, including the story map, environmental health data tools, and collaboration contacts, lives on the [Mapping/GIS](mapping.md) tab.
+These maps describe who is enrolling in the [ALS Research Collaborative (ARC)](ga4gh.md) and how far participants live from specialty ALS care. They are produced through the GeoALS and ALS TDI collaboration. The broader ALS TDI geospatial program, including the story map, environmental health data tools, and collaboration contacts, lives on the [Mapping/GIS](mapping.md) tab.
 
 <figure class="geo-figure" markdown="span">
   ![Dominant Esri Tapestry segments of ARC participants](assets/risk-factors/arc-tapestry-segments.png){ loading=lazy }

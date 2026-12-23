@@ -47,8 +47,9 @@ button{padding:0;border:0;background:none}button:disabled{opacity:.45;cursor:def
 .crumb{gap:12px;margin-bottom:22px;font-size:15px;color:#665773}.crumb a{text-decoration:none;font-weight:700}
 .buttons,.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
 .buttons button,.tabs button{font-size:15px;font-weight:700;padding:10px 17px;border:1px solid #ded6e4;background:white;border-radius:9px}
-.buttons button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
+.roles [role=tab][aria-selected=true],.buttons button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
 .buttons button:hover,.tabs button:hover{border-color:var(--deep)}
+@media(max-width:600px){.roles .buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.roles .buttons button{padding:11px 4px}.roles .buttons button:first-child{grid-column:1/-1}}
 #pathPanel{padding:9px 0 0}#pathPanel p{max-width:760px}#pathPanel h3,.detailbody h3{font:400 26px/1.3 var(--serif)}
 .paper,.gis{border-top:1px solid var(--line);padding:28px 0;grid-template-columns:155px 1fr 145px;gap:26px;align-items:start}
 .paper .textlink{justify-self:end}.paper h3 a{color:var(--ink);text-decoration:none}.paper h3 a:hover{color:var(--purple)}

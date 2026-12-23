@@ -1,12 +1,12 @@
 # Teach an ALS evidence workshop in 60 minutes
 
-**Workshop question.** Can we use routine records and participant reports to describe a change in function? By the end, each group should be able to defend a denominator, identify one misleading data point and write a conclusion that a person living with ALS can evaluate.
+**Workshop question.** Can we use routine records and participant reports to describe a change in function? By the end, each group should be able to defend a denominator, identify one misleading data point and write a conclusion supported by the data.
 
 ## Prepare the session
 
-Open the [ALS SQL lab](sql-lab/index.md) and [fictional participant case](case-study.md) in separate tabs. Share the prompts in advance. The prepared queries run in the browser, so participants can take part without a database account or prior coding experience.
+Open the [ALS SQL lab](sql-lab/index.md) and [fictional participant case](case-study.md) in separate tabs. Share the prompts in advance. The prepared queries run in the browser, so learners can take part without a database account or prior coding experience.
 
-Form small groups. Invite one person to explain the clinical question, one to inspect the records and one to consider what participation asks of people living with ALS. Let people choose a role, respond in writing or use a communication device. Allow time to respond and avoid requiring personal disclosure. A single learner can take the roles in sequence.
+Form small groups. Invite one person to explain the clinical question, one to inspect the records and one to check the interpretation against the source data. Let people choose a role, respond in writing or use a communication device. Allow time to respond and avoid requiring personal disclosure. A single learner can take the roles in sequence.
 
 Use only the supplied fictional examples. The SQL data set and Sam’s case are independent exercises. Keep the case discussion below the timeline out of view until groups have made their decisions.
 
@@ -14,15 +14,15 @@ Use only the supplied fictional examples. The SQL data set and Sam’s case are 
 
 | Minutes | Activity | Prompt for the group |
 |---|---|---|
-| 0–5 | Set a goal | “What daily activity would you want a functional measure to capture? Who could tell us whether it does?” |
+| 0–5 | Set a goal | “Which daily activity does the functional measure capture? Where is that documented?” |
 | 5–15 | Count people in SQL exercises 1 and 2 | “Read the number of code rows, distinct people and enrollees. Who changes groups when we require two different dates?” |
 | 15–25 | Examine follow-up in exercises 3 and 4 | “Of those with reviewed ALS, how many have two complete scores? What happened to the others?” |
 | 25–40 | Read Sam’s timeline and the scoring rules | “Choose usable visits for each source. Which change appears only if you ignore a quality rule?” |
 | 40–50 | Evaluate laboratory linkage in exercises 6 and 7 | “Why do 20 candidate pairs become four matches? What changes if you shorten the window to three days?” |
-| 50–57 | Write a short result | “State one finding and one uncertainty. What would you ask the participant or data steward next?” |
+| 50–57 | Write a short result | “State one finding and one uncertainty. Which data definition or quality check would you verify next?” |
 | 57–60 | Share an exit ticket | “Name one decision you would change before repeating this analysis with a larger group.” |
 
-**If the lab is unavailable**, read the following facts aloud or distribute them as a handout. Ask participants to decide which counts belong in their result.
+**If the lab is unavailable**, read the following facts aloud or distribute them as a handout. Ask learners to decide which counts belong in their result.
 
 - Eight people enrolled. Six have an ALS code. There are eleven ALS-coded records. Four people have codes on two distinct dates. Three of those have reviewed ALS and one awaits review.
 - Six people have reviewed ALS. Four have two or more complete scores. One has a complete and an incomplete form. One has no forms.
@@ -52,7 +52,7 @@ Give one point for each item demonstrated. Use the score to choose the next disc
 | Reproducibility | States a rule another group could apply and how changing it affects the result |
 | Communication | Explains an uncertainty in plain language and asks a useful follow-up question |
 
-For any missed item, ask the group to revise one sentence and share it again. Let the participant perspective guide which extra measurement, if any, would justify the burden of collecting it.
+For any missed item, ask the group to revise one sentence and share it again. Ask which additional field, if available, would reduce the uncertainty in the result.
 
 ## Adapt the workshop
 

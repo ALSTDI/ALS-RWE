@@ -4,7 +4,7 @@ const mndViews=[
  ['network','Network','Follow the connections around one organization, registry or topic.'],
  ['landscape','Landscape','Compare sectors and see which organizations focus on similar research questions.'],
  ['datarwe','Data & RWE','Trace a path from a data source through standards, methods and research groups.'],
- ['pathways','Guided tour','Find starting points for families, students, investigators and other groups.'],
+ ['pathways&p=p-new-investigators','Investigator tour','Explore research networks, funding sources, samples and data for new ALS investigators.'],
  ['timeline','Timeline','Explore milestones in science, advocacy and ALS TDI research.'],
  ['directory','Full directory','Find organizations, collections, studies, data standards and methods.'],
  ['opportunities','Opportunities','Find potential meetings and funding opportunities. Confirm dates with the organizer.'],
@@ -15,7 +15,7 @@ function mapMenu(){
  return `<section class="mapBox" id="network"><div class="kicker">Interactive MND ecosystem</div><h2>Explore the research network</h2>
  <p>Start with the full network or choose another view. The BoyceLab resource is in development. Some records are AI-drafted. Check relationships and deadlines with the original organizations.</p>
  <div class="row"><button class="button" id="launch">${icon('net')} Explore network here</button>${link(mndBase+'network','Open full screen')}${link('#curated','Browse the curated directory','textlink','down')}</div>
- <div class="tabs" aria-label="Ecosystem views">${mndViews.map(([key,title,desc])=>`<a class="maplink" href="${mndBase+key}" data-view="${key}" title="${safe(desc)}">${safe(title)}</a>`).join('')}</div>
+ <div class="tabs" aria-label="Ecosystem views">${mndViews.map(([key,title,desc])=>`<a class="maplink" href="${safe(mndBase+key)}" data-view="${safe(key)}" title="${safe(desc)}">${safe(title)}</a>`).join('')}</div>
  <div id="mapMount" hidden></div></section><h2 id="curated">Curated directory</h2>`
 }
 function embedEvents(){
@@ -24,7 +24,7 @@ function embedEvents(){
  const [id,title,desc]=mndViews.find(v=>v[0]===key);const dest=mndBase+id;
  $$('.maplink').forEach(a=>a.classList.toggle('chosen',a.dataset.view===id));m.hidden=false;
  m.innerHTML=`<div class="sectionhead"><strong>${safe(title)}</strong><button id="hideMap" class="clear">Close view ${icon('close')}</button></div><p>${safe(desc)} ${link(dest,'Open this view in BoyceLab')}</p>
- <iframe referrerpolicy="no-referrer" title="BoyceLab MND ecosystem · ${safe(title)}" src="${dest}"></iframe>`;
+ <iframe referrerpolicy="no-referrer" title="BoyceLab MND ecosystem · ${safe(title)}" src="${safe(dest)}"></iframe>`;
  $('#hideMap').onclick=()=>{m.replaceChildren();m.hidden=true;$$('.maplink').forEach(a=>a.classList.remove('chosen'));$('#launch').focus()};
  m.scrollIntoView({block:'start'});$('#hideMap').focus({preventScroll:true})
  }
@@ -34,13 +34,13 @@ function embedEvents(){
 const checkItems=[
  ['Secure data','Which approved environment can hold the records, voice files and locations? Verify the uses covered by the agreement and the review process for outputs.','Data steward'],
  ['Technology awareness','Can the team load a synthetic file and reproduce the conversion in the intended environment? Record software and dependency versions.','Engineer'],
- ['Active clinical representation','Ask a person with ALS and a clinician to review the question, assessment schedule, participant burden and what a meaningful change would look like.','Clinical lead and community partners'],
+ ['Active clinical representation','Have a clinician check the study question, assessment schedule and outcome definition against the source records. Document which changes the instrument can detect.','Clinical lead and analyst'],
  ['Relational databases','Trace one fictional person across surveys, visits and laboratory tables. Check how repeated records affect the join.','Analyst'],
  ['Data quality','Count missing assessments, repeated scores, non-wear days and dates used as placeholders. Review exclusions by source and calendar year.','Data quality lead'],
  ['Utilization of Git','Record the code release, review a change and reproduce the table from that version. Keep participant records and credentials out of Git.','Developer'],
  ['Standardized vocabularies','Document the vocabulary version, local mappings and source codes. Check which functional measures and onset sites remain unmapped.','Terminology specialist'],
  ['Training & documentation','Ask a new analyst to reproduce a coverage table from the written instructions. Record where they need help.','Trainer'],
- ['Translation & communication','Show who was left out of the analysis. Ask community partners to explain the result in their own words and correct unclear claims.','Study lead']
+ ['Translation & communication','Show who was left out of the analysis. Ask a second analyst to check the denominator and flag any conclusions the data cannot support.','Study lead']
 ];
 function readiness(){
  return intro('Tools & data','STARDUSTT readiness check','Use the nine parts of the ALS TDI framework to plan an OMOP project with your team. Mark each discussion complete and download the remaining actions.',rowLinks([['stardustt-approach','Read the white paper'],['https://youtu.be/9h89iHEiIPs','Watch the presentation']]),'tools')+

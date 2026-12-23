@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent
 DATA = {}
 pages = {
     "research": ("Our research", "How ALS TDI studies natural history, health records, biomarkers, geography and daily function."),
-    "training": ("ALS real-world evidence training", "Self-paced training, worked examples and instructor resources for ALS research."),
+    "training": ("ALS real world evidence training", "Self-paced training, worked examples and instructor resources for ALS research."),
     "tools": ("Tools & data", "Request ARC access, explore data dictionaries and practice with synthetic data."),
     "ecosystem": ("ALS/MND ecosystem", "Explore registries, research networks, data platforms and standards for motor neuron disease."),
     "glossary": ("Glossary & FAQs", "Definitions and practical questions about ALS, data and study design."),

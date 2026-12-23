@@ -25,7 +25,7 @@ const planCases = [
 ];
 const planPrompts = ['Research question','Population and data needed','Baseline and follow-up rules','Quality checks and reporting'];
 const planWork = [
-  ['Community review',12,2,90,1,2],
+  ['Clinical review',12,2,90,1,2],
   ['Access and coordination',16,8,100,1,4],
   ['Extraction and mapping',24,12,120,5,2],
   ['Clinical validation',12,6,140,7,2],
@@ -151,7 +151,7 @@ function plannerEvents(){
       'PROJECTED COVERAGE\n'+cohort+'\nEstimates apply conditional percentages to all screened people. Counts are rounded for display.',
       'BUDGET AND SCHEDULE (USD)\n'+budget,
       ...schedule.map(r=>`${r.name} · weeks ${r.start} to ${r.end}\n${fmt(r.shared)} shared hours + ${fmt(r.local)} hours × ${fmt(n('sites'))} sites = ${fmt(r.hours)} hours at ${money(r.rate)} per hour. Cost ${money(r.cost)}.`),
-      ...notes,'REVIEW BEFORE PROCEEDING\nConfirm the study purpose, permitted uses and available fields. Compare participation and missing data across sites. Agree on the uncertainty the study can tolerate and involve community partners in interpreting results.'];
+      ...notes,'REVIEW BEFORE PROCEEDING\nConfirm the study purpose, permitted uses and available fields. Compare participation and missing data across sites. Agree on the uncertainty the study can tolerate and document how missing observations affect interpretation.'];
     download('ALS-feasibility-plan.txt',text.join('\n\n'),'text/plain;charset=utf-8');
   };
   el('csv').onclick=()=>{
@@ -173,10 +173,10 @@ const planSheets = [
     ['Need','What decision is difficult with the evidence available?','We do not know how often routine blood draws align with functional assessments in our ALS cohort.'],
     ['Aim','State the population, measures, time frame and deliverable.','We will estimate the proportion of eligible people with paired creatinine and ALSFRS-R measurements at baseline and six months.'],
     ['Approach','How will you measure coverage and test assumptions?','We will compare seven-day and 14-day pairing windows, reporting who is lost at each step.'],
-    ['Community input','Which design choice will people living with ALS help make?','We will ask partners how much additional blood collection would be acceptable and budget for their time.'],
+    ['Data availability','Can existing records support the proposed comparison?','We will count paired blood tests and functional assessments by site before selecting the analysis window.'],
     ['Milestone','When and how will you decide whether to proceed?','By month three we will compare observed coverage with the precision target agreed in the protocol.'],
     ['Contingency','What will you do if the planned study is infeasible?','If too few pairs are available, we will report coverage gaps and pilot revised collection timing.'],
-    ['Deliverables','What can you share and with whom?','We will return a plain-language summary to participants and provide a reusable analysis plan and fictional example.']
+    ['Deliverables','What can you share and with whom?','We will publish a methods summary, a reusable analysis plan and a worked example using fictional data.']
   ]],
   ['request','Planning','Data request and access checklist','Ask a data steward for specific fields, overlap counts and a release that fits the question.','training/sources',[
     ['Purpose','What is the smallest request that answers the next question?','First request aggregate feasibility counts for an ALS function and blood test study.'],
@@ -196,13 +196,13 @@ const planSheets = [
     ['Analysis','Choose the summary, denominator and measure of uncertainty.','Report the share with confirmed use among all eligible people and a confidence interval. Show the unknown share alongside it.'],
     ['Robustness','Which alternate definitions could change the interpretation?','Repeat using device confirmation alone. Compare missingness by site and baseline function.']
   ]],
-  ['partners','Planning','Community partnership plan','Record how people with ALS and care partners influence the study from design to dissemination.','training/priorities',[
-    ['Representation','Whose experience might the group miss?','Include people who communicate with eye gaze and people living far from a specialty clinic.'],
-    ['Choice','What will partners help decide?','Choose whether to measure communication device delivery, first successful use or both.'],
-    ['Access','Which participation options will be available?','Offer comments by text, advance questions, flexible breaks and time for asynchronous responses.'],
-    ['Resources','What costs and staff time should be included?','Budget for preparation, review time, communication support and accessible materials.'],
-    ['Decision log','How will the team track what changed?','Document each proposed outcome, the decision and the reason in a shared study log.'],
-    ['Return','How will partners review interpretation and results?','Invite feedback on language about missing data and prepare a short summary in accessible formats.']
+  ['outcome','Planning','Outcome definition and evidence','Specify the event, the data source and the limits of what can be inferred from the record.','training/priorities',[
+    ['Outcome','Which event will count?','Measure time from referral to the first reported conversation using a communication device.'],
+    ['Dates','Which timestamps describe separate steps?','Record referral, authorization, delivery, setup and first reported use separately.'],
+    ['Source','Which record supports each event?','The equipment log records delivery. A dated survey response documents when the first conversation occurred.'],
+    ['Respondent','Who supplied the answer?','Distinguish a response entered with assistance from an independent proxy assessment.'],
+    ['Missing data','How will you handle an unknown event date?','If only delivery is documented, keep the date of first use unknown.'],
+    ['Reporting','How will you describe the result?','Report how many referrals have a documented delivery and how many have a reported first use. Give each interval its own denominator.']
   ]],
   ['mapping','Data preparation','Field mapping and quality checks','Trace one source field into a shared model. Repeat for each field or value set.','training/harmonization',[
     ['Definition','Define the variable, clinical context and grain of a row.','One reported serum creatinine result for a single specimen collection.'],
@@ -246,14 +246,14 @@ const planSheets = [
     ['Overlap','Which factors influence treatment choice and outcome?','Compare baseline function, symptom duration, access to care and care era. Inspect group overlap.'],
     ['Decision rule','When would you limit the work to a description?','If key eligibility or severity variables are unavailable, document the capture differences and avoid a treatment-effect claim.']
   ]],
-  ['summary','Analysis and reporting','Manuscript and community summary','Turn one result into an interpretable plain-language paragraph and a reproducible methods note.','training/communication',[
+  ['summary','Analysis and reporting','Manuscript and methods summary','Turn one result into an interpretable plain-language paragraph and a reproducible methods note.','training/communication',[
     ['Status','How should readers interpret this work?','Fictional exercise. In a real summary, label a preprint, conference abstract or peer-reviewed article accurately.'],
     ['Question','Explain the outcome and its time scale in one sentence.','We asked how daily function changed in the six months after enrollment.'],
     ['Population','How many participated and how many contributed to the estimate?','Of 120 participants, 72 completed both assessments.'],
     ['Result','Give units, direction, uncertainty and denominator.','The average ALSFRS-R change in those 72 was a decrease of three points. Calculate uncertainty from the study data.'],
     ['Limitation','What would be misleading to infer?','We do not know how the missing assessments affected this average. It cannot predict an individual’s course.'],
     ['Reproduction','List the release, rules, tools and review process.','Provide the source version, scoring rules, pairing window, code version and permitted aggregate checks.'],
-    ['Review','Who will check the interpretation?','Invite a community partner and an analyst to review the same paragraph and record any revisions.']
+    ['Review','Who will check the interpretation?','Have a clinician and an analyst check the paragraph against the study definitions and results.']
   ]],
   ['teaching','Teaching','Facilitator worksheet','Run a 30-minute session on interpreting a clinical record with a fictional ALS example.','training/evidence',[
     ['Objective','What decision should a learner be able to defend?','Identify which event an ALS medication record supports and state the correct denominator.'],
