@@ -6,7 +6,7 @@ from mkdocs.structure.files import File
 HERE = Path(__file__).resolve().parent
 DATA = {}
 pages = {
-    "research": ("Our research", "How ALS TDI studies natural history, health records, biomarkers, geography and daily function."),
+    "research": ("Research & publications", "Explore ALS TDI research projects, journal articles, preprints, posters and presentations."),
     "training": ("ALS real world evidence training", "Self-paced training, worked examples and instructor resources for ALS research."),
     "tools": ("Tools & data", "Request ARC study access, cite the ARC data set and explore ALS TDI data dictionaries, release notes and research tools."),
     "ecosystem": ("ALS/MND ecosystem", "Explore registries, research networks, data platforms and standards for motor neuron disease."),
@@ -98,6 +98,8 @@ def on_page_markdown(markdown, page, **kwargs):
                 '[ARC data set DOI 10.71944/C3NA-9124](https://doi.org/10.71944/C3NA-9124)\n\n'
                 '[Field lists](../ga4gh.md) · [OMOP release](../als-tdi-omop-data-set.md) · '
                 '[GUIDs and linkage](../guid.md) · [CDISC to OMOP](../cdisc.md) · [Regulatory precedents](../regulatory/index.md)')
+    if page.file.src_uri == 'research/index.md':
+        return markdown + '\n\n[Browse publications and presentations](../select-publications.md) · [Meet the team](../about.md)'
     if page.file.src_uri == 'ecosystem/index.md':
         return markdown + '\n\n## Research directory\n\n' + '\n'.join(
             f"- [{r['name']}]({r['url']}) · {r['category']} · {r['region']}" for r in DATA['ecosystem'])

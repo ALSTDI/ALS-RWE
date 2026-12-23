@@ -3,8 +3,11 @@
 #nav .train-tab[aria-current],.train-mobile[aria-current],#nav .train-tab:hover,.train-mobile:hover{color:white;background:#61286e}
 #nav .train-tab[aria-current]:after{display:none}
 .train-mobile{display:none}
+@media(min-width:1001px){#nav{flex:1}#nav>a:first-child,#nav .search{margin-left:auto}.headtools{display:none}}
+#publications>.row{margin-bottom:28px}
+#publications>.measure{max-width:780px}
 @media(max-width:1180px){#nav .train-tab{font-size:14px;padding-inline:13px}#nav{gap:15px}}
-@media(max-width:1050px){#nav .train-tab svg{display:none}.bar{gap:12px}#nav{gap:11px}}
+@media(max-width:1050px){.bar{gap:12px}}
 @media(max-width:1000px){.train-mobile{display:inline-flex}.bar{gap:10px}.headtools{gap:9px}#nav .train-tab{font-size:16px;margin:7px 0}}
 @media(max-width:530px){.headtools .search span,.train-mobile .icon{display:none}.headtools .search{border:0;padding:7px}.headtools{gap:4px}.train-mobile{padding:11px 14px;font-size:14px}}
 .arc-intro{display:grid;grid-template-columns:1.62fr 1fr;gap:6%;align-items:center}

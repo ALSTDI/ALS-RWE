@@ -30,6 +30,21 @@ def exercise(page, base):
     def rows(selector):
         return list(csv.reader(io.StringIO(save(selector).decode('utf-8-sig'))))
 
+    go('research')
+    assert page.locator('#nav a').all_text_contents() == [
+        'Home', 'Research & publications', 'Tools & data', 'ALS/MND ecosystem', 'Training'
+    ]
+    assert page.inner_text('#nav [aria-current]') == 'Research & publications'
+    click('a[href="#publications"]')
+    assert page.url.endswith('#publications')
+    titles = page.locator('#publications .paper h3').all_text_contents()
+    assert titles
+    page.fill('#q', titles[0])
+    assert page.locator('#results .paper').count() == 1
+    assert len(rows('#export')) == 2
+    go('select-publications')
+    assert page.inner_text('#nav [aria-current]') == 'Research & publications'
+    assert page.locator('#results .paper h3').all_text_contents() == titles
     go('tools')
     assert '10.71944/C3NA-9124' in page.inner_text('.mast')
     assert 'Request ARC data access' in page.inner_text('.mast')
