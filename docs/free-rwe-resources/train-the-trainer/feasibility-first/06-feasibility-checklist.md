@@ -2,7 +2,7 @@
 
 *Segment 6 · 29–30 minutes*
 
-This is the page learners keep. Fill it in for your own question. If any row in the first table is a hard no, you have your answer before you write a protocol, and that is a win, not a failure.
+Use the fictional ALS study question and synthetic counts to decide whether the proposed study is feasible. If a check fails, explain what would need to change.
 
 ## The checks
 
@@ -29,7 +29,7 @@ For which OHDSI tool answers each check, see the [checks-to-tools appendix](08-c
 
 ## One-page worksheet
 
-Copy this into your notes and complete it for your question.
+Use synthetic data only. Leave out real names, contact details and clinical records.
 
 ```text
 RESEARCH QUESTION (one sentence):
@@ -50,14 +50,13 @@ CONCEPTS (from ATLAS Search)
   ________________   _______________     ___________________     _____
 
 INSTANCE FACTS (from your data steward)
-  Steward name / contact:   ______________________________________
+  Steward role:             ______________________________________
   Source (EHR / claims):    ______________________________________
   CDM + vocab version:      ______________________________________
   ALS clinic in source?:    ______________________________________
   ALSFRS-R structured?:     ______________________________________
   Notes in the CDM?:        ______________________________________
-  Access path:              ______________________________________
-  Counts allowed pre-IRB?:  ______________________________________
+  Permitted analyses:       ______________________________________
 
 DECISION
   [ ] Feasible here

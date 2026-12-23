@@ -2,7 +2,7 @@
 
 *Segment 2 · 9–14 minutes*
 
-This is the page people ask for most and find hardest. You do not know who at your institution runs the OMOP instance, and you do not want to send a vague email that gets forwarded four times. Here is how to find the right person and exactly what to ask them.
+For this training exercise, imagine an ALS clinic that contributes records to an academic medical center’s OMOP database. Who can explain how ALSFRS-R scores reach the database? Use synthetic data only. For a research project, follow your institution’s established access process.
 
 ## Who owns an OMOP instance, usually
 
@@ -56,34 +56,10 @@ Bring this list to your first conversation. You will not need every answer to st
     - Has Achilles been run? Can you see the results?
     - Has the Data Quality Dashboard been run, and can you see it?
     - How do researchers query it: ATLAS, R with the OHDSI packages, direct SQL, or a request-and-return service?
-    - What is required for access: training, IRB determination, a data use agreement?
-    - **Are aggregate feasibility counts allowed before full IRB approval, or do counts also require review?**
+    - Which analyses has the institution authorized for this project, including aggregate counts?
 
-## A first-contact email you can adapt
+## Practice with the fictional clinic
 
-Keep it short, name the instance precisely, and ask for a short call rather than a long written answer.
+Which two questions would you include in an email to the fictional data steward to find out where ALSFRS-R scores are recorded? Use synthetic data only and keep your response in class.
 
-```text
-Subject: OMOP CDM instance and ATLAS access for a feasibility check
-
-Hi [name],
-
-I'm a researcher in an OMOP/OHDSI training
-program. I'm scoping a study and want to check feasibility against
-our OMOP CDM instance before I write anything up.
-
-Could you point me to whoever maintains the OMOP instance and ATLAS,
-or let me know if that's you? I have a short, specific list of
-questions (source data, CDM and vocabulary version, whether ALSFRS-R
-scores are recorded as structured data or in notes, mapping coverage, and how to
-get read access for cohort feasibility counts).
-
-A 20-minute call would be ideal. I'm flexible [days/times].
-
-Thanks,
-[name, program, contact]
-```
-
-## What "done" looks like for this step
-
-You have a name, a way to reach them, and answers to at least the source, population, CDM version, and access questions. That is enough to interpret everything you see in the ATLAS demo and to know whether your real instance can supply the outcome. If the answer to the ALSFRS-R question is that the scores are only in notes, you have learned the cost of the study before starting it, and you can plan for extraction or look to the [network](05-network-feasibility.md) and to registries that collect the scale directly.
+Suppose the steward confirms that scores appear only in clinical notes. What would you need to check before estimating how many people have a baseline and follow-up score? Compare extracting scores from notes with finding a [network](05-network-feasibility.md) or registry that collects them directly.

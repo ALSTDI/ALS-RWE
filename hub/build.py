@@ -17,11 +17,10 @@ pages = {
     "case-lab": ("Clinical notes lab", "Practice finding dated, patient-specific evidence in synthetic notes."),
     "planner": ("Study planner", "Build an ALS study outline, cost estimate and review checklist."),
     "readiness": ("STARDUSTT readiness check", "Work through nine decisions with an ALS research team."),
-    "worksheets": ("Template library", "Adaptable study worksheets, facilitator plans and documentation for ALS research."),
     "signal-lab": ("Audio & wearable lab", "Explore synthetic audio waveforms and wrist accelerometer samples. Check clipping, missing data, nonwear and the limits of comparisons in ALS research."),
     "scoping-review": ("ALS/MND scoping review toolkit", "Plan a protocol, build a search, screen synthetic reports and map ALS study evidence."),
     "regulatory": ("ALS regulatory precedents", "Compare public regulatory decisions, study designs and evidence for ALS. Review the original sources and consider the limits of each comparison."),
-    "offline": ("Offline teaching edition", "Download the ALS real world evidence hub in one HTML file with lessons, labs, teaching plans, slide decks and templates."),
+    "offline": ("Offline teaching edition", "Download the ALS real world evidence hub in one HTML file with lessons, labs, teaching plans and slide decks."),
     "site-map": ("Site directory", "Find resources by topic, task or learning path.")
 }
 
@@ -51,11 +50,9 @@ def on_files(files, config):
         raise ValueError('Missing topics, name or HTTPS source in the directory')
     if len({j[0] for j in DATA['journeys']}) != len(DATA['journeys']):
         raise ValueError('Study guide IDs must be unique')
-    planning = (docs/'assets/hub/planning.js').read_text(encoding='utf-8')
-    for slug, _, _, resources, _, lesson, tool, _, worksheet in DATA['journeys']:
+    for slug, _, _, resources, _, lesson, tool, _ in DATA['journeys']:
         if (set(resources.split())-keys or lesson not in {x['id'] for x in DATA['lessons']}
-                or (tool not in pages and not (docs / (tool+'.md')).is_file())
-                or "['"+worksheet+"'," not in planning):
+                or (tool not in pages and not (docs / (tool+'.md')).is_file())):
             raise ValueError('Unknown study guide reference in '+slug)
     for year, _, _, _, rid, source in DATA['milestones']:
         if rid not in keys or not source.startswith('https://') or not isinstance(year,int):
@@ -78,7 +75,7 @@ def on_page_markdown(markdown, page, **kwargs):
     route = page.url.strip('/')
     teaching = route in {
         'cohort-discovery','training','teaching','case-study','cohort-lab','case-lab',
-        'signal-lab','scoping-review','offline','file-lab','sql-lab','readiness','worksheets','planner','pilot','glossary',
+        'signal-lab','scoping-review','offline','file-lab','sql-lab','readiness','planner','pilot','glossary',
         'data-guide','trial-data','free-rwe-resources','stardustt-approach',
     } or route.startswith(('training/', 'free-rwe-resources/train-the-trainer'))
     if teaching:

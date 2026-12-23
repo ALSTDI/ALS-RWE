@@ -42,6 +42,6 @@ Bring the network into your feasibility decision explicitly. Three outcomes are 
 
 Be candid about what the network is not. It is not instantaneous, it is not a single sign-on to everyone's raw data, and it does not remove the need for local governance at each site. What it is: a disciplined way to answer a question across many populations without any of them exposing their people. For questions like this one, where the relevant subgroups are frequently too small at one site, that tradeoff is often the only path to an answer with enough power to trust.
 
-## Planning a network study step by step
+## Compare data capture across sites
 
-Use the [multisite audit worksheet](../../../worksheets/index.md#worksheet-multisite) to check vocabulary coverage and data capture by site.
+In the [multisite audit lesson](../../../training/site-audit/index.md), investigate why a respiratory test appears to be missing at one clinic. Consider how a local mapping gap could change eligibility counts.

@@ -6,7 +6,7 @@
 
 !!! tip "New here? Start with **Feasibility First** — is my question even answerable?"
 
-    A 30-minute exemplar that takes the position of a researcher with a real question but no idea who to contact, what to ask, or whether the data can answer it. It walks from zero to a go/no-go decision on the public ATLAS demo, and it comes with a slide deck and script, a data-steward worksheet, and a checks-to-tools appendix.
+    A 30-minute exemplar that takes the position of a researcher with a real question but no idea who to contact, what to ask, or whether the data can answer it. It walks from zero to a go/no-go decision on the public ATLAS demo, and it comes with a slide deck and script, questions for a data steward, and a checks-to-tools appendix.
 
     [Start Feasibility First :material-arrow-right:](feasibility-first/index.md){ .md-button .md-button--primary }
     [Go straight to the go/no-go checklist :material-checkbox-multiple-marked:](feasibility-first/06-feasibility-checklist.md){ .md-button }

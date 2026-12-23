@@ -38,9 +38,9 @@ function renderTimeline(out){
 
 function renderOpportunities(out){
   const guides=[
-    ['Funding','Plan a grant','Compare the call with your ALS study design, career stage and host institution. Confirm permitted costs, locations, required partners and any preliminary application. Award databases help identify similar projects.', 'methods','Draft grant methods'],
-    ['Meetings','Prepare an abstract','Look for prior work using a similar cohort or endpoint. Check the current call for presentation formats, prior publication rules, disclosures and word limits. State the denominator and data release in your methods.', 'summary','Outline a result'],
-    ['Journals','Choose a journal','Compare recent papers with your study question, design and intended audience. Check the journal’s instructions for article type, reporting checklists, data availability statements, fees and preprint policies.', 'review','Review a manuscript']
+    ['Funding','Explore ALS research funding','Use award databases to find teams studying similar questions. Check the original source to distinguish past awards from open opportunities.'],
+    ['Meetings','Prepare an abstract','Look for prior work using a similar cohort or endpoint. Check the current call for presentation formats, prior publication rules, disclosures and word limits. State the denominator and data release in your methods.'],
+    ['Journals','Choose a journal','Compare recent papers with your study question, design and intended audience. Check the journal’s instructions for article type, reporting checklists, data availability statements, fees and preprint policies.']
   ];
   const leads=D.ecosystem.filter(r=>guides.some(g=>g[0]===r.category));
   const prompts={
@@ -125,10 +125,10 @@ function renderOpportunities(out){
     count();
   }
   function choose(i){
-    const [category,title,body,id,label]=guides[i];
+    const [category,title,body]=guides[i];
     group=leads.filter(r=>r.category===category);
     out.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.kind)===i));
-    find('.av-guide').innerHTML=`<div><h3>${title}</h3><p>${body}</p></div><a class="textlink" href="${safe(url('worksheets'))}#worksheet-${id}">${label} ${icon('arrow',16)}</a>`;
+    find('.av-guide').innerHTML=`<div><h3>${title}</h3><p>${body}</p></div>`;
     region.innerHTML='<option value="">All regions</option>'+uniq(group.map(r=>r.region)).sort().map(n=>`<option>${safe(n)}</option>`).join('');
     q.value='';refresh()
   }

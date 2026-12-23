@@ -151,8 +151,8 @@ The hands-on lab is on the [Part 2 exercise](../exercises/day-06-prediction-opti
 - Book of OHDSI, Chapter 13 (Patient-Level Prediction): [ohdsi.github.io/TheBookOfOhdsi/PatientLevelPrediction.html](https://ohdsi.github.io/TheBookOfOhdsi/PatientLevelPrediction.html)
 - [PatientLevelPrediction documentation](https://ohdsi.github.io/PatientLevelPrediction/)
 - [HADES package documentation](https://ohdsi.github.io/Hades/)
-Use the [multisite audit worksheet](../../../worksheets/index.md#worksheet-multisite) to check vocabulary coverage and data capture by site.
-Use the [methods worksheet](../../../worksheets/index.md#worksheet-methods) to record study design decisions before writing the manuscript.
+- [Investigate an unmapped respiratory test across sites](../../../training/site-audit/index.md)
+- [Evaluate an ALS prediction model at a new clinic](../../../training/model-validation/index.md)
 
 ---
 

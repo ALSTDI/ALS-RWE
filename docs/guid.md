@@ -75,4 +75,4 @@ Count people from a defined starting cohort. Keep those outside the permission s
 
 A false link can assign a specimen to the wrong person. A missed link can split one person’s history across studies. Compare coverage across sites, enrollment periods and permitted subgroups. If no independent reference exists, state which errors remain unmeasured. See [Assessing data linkage quality in cohort studies](https://pubmed.ncbi.nlm.nih.gov/32429765/).
 
-For related practice, use the [linkage lesson](training/linkage/index.md), [record linkage worksheet](worksheets/index.md#worksheet-linkage) and [guide to ALS data sources](data-guide.md). Use synthetic data only in the training materials.
+For related practice, use the [linkage lesson](training/linkage/index.md) and [guide to ALS data sources](data-guide.md). Use synthetic data only in the training materials.

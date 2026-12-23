@@ -138,7 +138,7 @@ function fileLab(){
  <p class="small">Assume uncompressed mono audio at 16,000 samples per second and 2 bytes per sample. One sensor records 3 axes at 25 samples per second and 2 bytes per axis. One GB equals 1 billion bytes. These estimates exclude headers, timestamps, compression, derived files and temporary working space.</p>
  <p class="small">Before scaling up, measure a pilot export from each site. Compare file counts, byte sizes and checksums with the transfer manifest. Test whether the team can reopen the files and reproduce one derived feature.</p>
  </details>
- <div class="row">${link('data-guide','File and mapping guide')}${link('worksheets','Study worksheets')}${link('case-lab','Clinical notes lab')}</div>
+ <div class="row">${link('data-guide','File and mapping guide')}${link('case-lab','Clinical notes lab')}</div>
  </div>`
 }
 
@@ -197,7 +197,7 @@ function fileLabEvents(){
    <div id="fl-feedback" role="status"></div></fieldset>
    <div class="fl-tools"><button class="button" id="fl-next">${last?'Return to first file':'Next example'} ${icon('arrow')}</button>
    <button class="clear" id="fl-again">Clear this answer</button></div>
-   <div class="row fl-refs">${r.refs.map(([path,title])=>link(path,title)).join('')}${anchoredLink(wsUrl(['linkage','multisite','followup','cdisc','files','files','schema','sdoh'][n]),'Open the worksheet')}</div>`;
+   <div class="row fl-refs">${r.refs.map(([path,title])=>link(path,title)).join('')}</div>`;
   $$('[data-fl-file]').forEach(b=>b.onclick=()=>{pages[n]=Number(b.dataset.flFile);renderFile()});
   $('#fl-download').onclick=()=>{
    const f=activeFile();

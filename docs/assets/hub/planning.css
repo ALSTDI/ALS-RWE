@@ -1,4 +1,4 @@
-.plan-ui, .plan-library{--plan-accent:#7a3583;--plan-wash:#f8f3fa;--plan-line:#e5dbe7}
+.plan-ui{--plan-accent:#7a3583;--plan-wash:#f8f3fa;--plan-line:#e5dbe7}
 .plan-ui .plan-note{padding:16px 20px;background:var(--plan-wash);border-left:3px solid #904199;border-radius:0 10px 10px 0;margin:0 0 32px;line-height:1.6}
 .plan-ui .plan-top{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(26px,5vw,80px)}
 .plan-ui label, .plan-ui .plan-amt{display:flex;flex-direction:column;gap:7px;font-size:.92rem;font-weight:700;min-width:0}
@@ -27,37 +27,6 @@
 .plan-ui .plan-line+.plan-note{margin-top:20px}
 .plan-ui .plan-note+.plan-note{margin-top:-20px}
 .plan-ui :disabled{opacity:.6;cursor:default}
-.plan-library .worksheet-intro{margin:0 0 20px;max-width:85ch}
-.sheet-options,.sheet-options label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.sheet-options{margin-bottom:20px;justify-content:space-between;font-weight:700;font-size:16px}
-.sheet-options select{font-weight:400;min-height:40px;padding:8px 12px}
-.sheet-options input{margin:0;width:18px;height:18px;accent-color:var(--deep)}
-.sheet-group{margin-top:32px}
-.sheet-group h2{font-size:27px;margin-bottom:14px}
-.plan-library .worksheet{padding:0;border-color:var(--plan-line)}
-.worksheet summary{padding:15px 10px;gap:16px}
-.worksheet summary:hover,.worksheet[open]>summary{background:var(--plan-wash)}
-.worksheet summary strong{flex:1}
-.worksheet summary [data-progress]{color:var(--deep);font-weight:400}
-.worksheet .sheet-body{padding:6px 16px 28px}
-.worksheet .sheet-body p{max-width:80ch}
-.sheet-links{margin-bottom:20px}
-.sheet-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:30px;border-top:1px solid var(--plan-line);padding:18px 0;font-size:16px}
-.sheet-field label strong{display:block;margin-bottom:4px}
-.sheet-example{display:block;font-size:15px;color:#64376a;margin-top:7px}
-.sheet-example b{margin-right:5px}
-.sheet-hide .sheet-example{display:none}
-.sheet-field textarea{resize:vertical;field-sizing:content;min-height:108px;max-height:22rem}
-.worksheet .row{gap:14px}
-.worksheet .button{padding:10px 14px;min-height:42px}
-.worksheet [data-collapse]{margin-left:auto;min-height:42px;align-items:center}
-@media(max-width:760px){
- .sheet-field{grid-template-columns:1fr;gap:12px}
- .worksheet .sheet-body{padding:0 4px 20px}
- .worksheet summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 6px}
- .worksheet summary:after{grid-column:2;grid-row:1/3}
- .worksheet [data-collapse]{margin:0}
-}
 @media(max-width:960px){
  .plan-ui fieldset{grid-template-columns:repeat(3,minmax(0,1fr))}
  .plan-ui .plan-top{grid-template-columns:minmax(0,1fr)}
@@ -70,6 +39,6 @@
  .plan-ui .plan-scale{margin:18px 0 5px}
 }
 @media(max-width:400px){.plan-ui .plan-fields{grid-template-columns:minmax(0,1fr)}}
-@media print{.plan-ui .plan-track,.plan-ui .plan-track i{print-color-adjust:exact}.plan-ui fieldset,.sheet-field{break-inside:avoid}.sheet-options,.worksheet:not([open]),.plan-library .resultbar{display:none!important}}
+@media print{.plan-ui .plan-track,.plan-ui .plan-track i{print-color-adjust:exact}.plan-ui fieldset{break-inside:avoid}}
 .plan-ui textarea{field-sizing:content;min-height:5rem;max-height:20rem}
 .plan-ui legend{font-family:var(--sans);letter-spacing:-.015em}

@@ -25,13 +25,13 @@ const classPlans=[
   [5,'training/comparisons','','Define the contrast','Name the population, outcome and time zero needed for a fair comparison.'],
   [12,'regulatory','','Compare two decisions','Select the US and European records for tofersen. Identify the dated action, supporting evidence and follow-up question for each.'],
   [8,'trial-data','','Trace the outcome','Choose one endpoint and list three differences that could make a trial and an observational cohort hard to compare.'],
-  [5,'worksheets','worksheet-comparison','Write a limitation','Use the comparison worksheet to document one possible bias and a way to investigate it.']
- ],'A change in a biomarker and a change in clinical function answer different questions. Distinguish the trial evidence from follow-up obligations. Document differences in eligibility, assessment timing and loss to follow-up before proposing any comparison. These are public historical decisions. Use invented records only for the worksheet.']
+  [5,'training/trial-reuse','','Write a limitation','Name one difference between the groups that could bias the comparison. How would you investigate it?']
+ ],'A change in a biomarker and a change in clinical function answer different questions. Distinguish the trial evidence from follow-up obligations. Document differences in eligibility, assessment timing and loss to follow-up before proposing any comparison. These are public historical decisions. Use only synthetic data in the exercise.']
 ];
 const sessionMinutes=steps=>steps.reduce((sum,step)=>sum+step[0],0);
 function teachingPage(){
  const title=inBook?'Teach from this copy':'Offline teaching edition';
- const desc=inBook?'This file contains the ALS TDI hub. Choose a teaching plan below or explore the full site. You can run the exercises without a connection.':'Take the ALS TDI lessons, practice labs, templates and instructor materials into the classroom. Save one HTML file and open it in a desktop browser, even without Wi-Fi.';
+ const desc=inBook?'This file contains the ALS TDI hub. Choose a teaching plan below or explore the full site. You can run the exercises without a connection.':'Take the ALS TDI lessons, practice labs and instructor materials into the classroom. Save one HTML file and open it in a desktop browser, even without Wi-Fi.';
  const action=inBook?button('','Open the full hub'):`<a class="button" id="teach-download" href="${root}ALS-RWE.html" download="ALS-RWE.html">${icon('download')} Download ALS-RWE.html</a>`;
  return intro('Training',title,desc,`<div class="row">${action}${link('#plans','Choose a teaching plan')}${link('teaching','60-minute workshop')}</div>`,'training')+
  `<div class="wrap block teach">
@@ -58,7 +58,7 @@ function teachingEvents(){
    const span=start+'–'+(start+minutes)+' min';start+=minutes;
    return [span,url(p)+(anchor?'#'+anchor:''),label,prompt,D.index[p][0]]
   });
-  $('#tc-session').innerHTML=`<div class="tc-head"><div><div class="kicker">${n===3?'Public decisions · Synthetic worksheet only':'Synthetic data only'} · ${start} minutes</div>
+  $('#tc-session').innerHTML=`<div class="tc-head"><div><div class="kicker">${n===3?'Public decisions · Synthetic data only for practice':'Synthetic data only'} · ${start} minutes</div>
   <h3 role="status">${safe(title)}</h3><p>${safe(goal)}</p></div>
   <div class="row"><button class="textlink" id="tc-student">${icon('download',17)} Learner handout</button><button class="textlink" id="tc-key">${icon('download',17)} Facilitator notes</button></div></div>
   <ol>${agenda.map(([range,path,label,prompt,page])=>`<li><span>${range}</span><div><strong>${safe(label)}</strong><p>${safe(prompt)}</p></div>${anchoredLink(path,page)}</li>`).join('')}</ol>

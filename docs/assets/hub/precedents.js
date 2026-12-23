@@ -171,7 +171,7 @@ function precedentsPage(){
      <h2 id="rg-methods">FDA guidance for study design</h2>
      <p class="measure">Real world evidence comes from analyzing routinely collected health and care data to assess the use, benefits or risks of a medical product. When reading a review, identify who collected the data, why they collected them and which claim the analysis supported. ${link('https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence','FDA definitions')}</p>
      <div class="rg-guides">${guidance.map(([name,stage,href])=>`<div>${link(href,name)}<small>${stage}</small></div>`).join('')}</div>
-     <div class="row">${link('training/comparisons','Treatment comparisons')}${link('training/trial-reuse','Reuse of trial data')}<a class="textlink" href="${safe(url('worksheets'))}#worksheet-comparison">External comparison checklist ${icon('arrow',17)}</a></div>
+     <div class="row">${link('training/comparisons','Treatment comparisons')}${link('training/trial-reuse','Reuse of trial data')}${link('trial-data','Trial and observational data')}</div>
    </section>
  </div>`;
 }

@@ -34,7 +34,7 @@ In the separate cohort explorer, 13 of 16 synthetic candidates meet the reviewed
 ## Document and teach the decision
 
 - Follow the [case definition lesson](training/phenotype/index.md), [missing follow-up lesson](training/follow-up/index.md) and [multisite data audit](training/site-audit/index.md).
-- Complete the [case validation worksheet](worksheets/index.md#worksheet-validation) and [follow-up worksheet](worksheets/index.md#worksheet-followup) with synthetic values.
+- Explain how the case rule and visit window changed the count in each synthetic cohort. Keep the two sets of results separate.
 - Use the [teaching guide](teaching.md) to lead a workshop. For an ATLAS demonstration, start with [Feasibility First](free-rwe-resources/train-the-trainer/feasibility-first/index.md), then open the [Day 3 module](free-rwe-resources/train-the-trainer/modules/day-03-cohorts.md), [exercise](free-rwe-resources/train-the-trainer/exercises/day-03-cohorts.md) and [SQL validation guide](free-rwe-resources/train-the-trainer/common_artifacts/sql-validation-mini-lab.md).
 - If the training environment cannot be confirmed as synthetic, use the [synthetic cohort notebook](free-rwe-resources/train-the-trainer/notebooks/Day3-Cohort-Building.ipynb) or the browser labs instead.
 

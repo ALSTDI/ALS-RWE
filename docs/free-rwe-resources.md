@@ -22,8 +22,7 @@ Use the [scoping review toolkit](scoping-review/index.md) for literature searche
 ## Plan an ALS study
 
 - Follow a [90-day feasibility pilot](pilot.md) from the first data request to a decision on the next phase.
-- Pick a [study guide](ecosystem/index.md#journeys) to connect an ALS research question to data sources, a lesson and an editable worksheet.
-- Use the [template library](worksheets/index.md) to document a grant, file request, analysis or manuscript review.
+- Pick a [study guide](ecosystem/index.md#journeys) to connect an ALS research question to data sources, a lesson and a practice activity.
 - Compare a [fictional source file](file-lab/index.md) with its field map and [build Table 1](cohort-lab/index.md) for a separate fictional cohort.
 
 ## Work with data

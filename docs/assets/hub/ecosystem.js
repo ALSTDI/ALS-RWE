@@ -8,7 +8,6 @@ const ecosystemViews=[
  ['literature','Literature','Find recent ALS articles and trial records by topic'],
  ['quality','Sources & exports','Data quality, provenance, CSV and JSON downloads']
 ];
-const wsUrl=id=>url('worksheets')+'#worksheet-'+id;
 const ecoUrl=id=>url('ecosystem')+'#resource-'+id;
 const resource=id=>D.ecosystem.find(r=>r.id===id);
 function ecosystem(){
@@ -140,15 +139,15 @@ function ecoEvents(){
   $('#ec-back').onclick=()=>go(-1);$('#ec-next').onclick=()=>go(1);
  }
  function guides(){
-  const [key,title,question,ids,task,lesson,tool,label,sheet]=D.journeys[guide];
+  const [key,title,question,ids,task,lesson,tool,label]=D.journeys[guide];
   const labHref=tool==='file-lab'?fileUrl({digital:'voice',genomics:'genetics',multisite:'respiratory'}[key]):url(tool);
   out.innerHTML=`<div class="ec-guides"><select id="ec-guide-pick" aria-label="Select a study guide">${D.journeys.map(([id,t],i)=>`<option value="${id}" ${guide===i?'selected':''}>${safe(t)}</option>`).join('')}</select><nav aria-label="Study guides">${D.journeys.map(([id,t],i)=>`<a href="#guide-${id}" ${i===guide?'aria-current="true"':''}><span>${String(i+1).padStart(2,'0')}</span>${safe(t)}</a>`).join('')}</nav>
    <div><div class="kicker">${safe(title)}</div><h2>${safe(question)}</h2><p>${safe(task)}</p><aside class="synthetic-note"><strong>Synthetic data only</strong><span>Use invented records for the exercises. The sources below are references for study planning.</span></aside>
    <ol>${ids.split(' ').map(id=>{let r=get(id);return `<li>${keyLink(id,r.name)}<p>${safe(r.use||summary(r))}</p></li>`}).join('')}</ol>
-   <div class="row"><a class="button" href="${safe(labHref)}">${safe(label)} ${icon('arrow')}</a>${key==='digital'?anchoredLink(fileUrl('voice'),'Inspect file metadata'):''}${key==='trials'?link('regulatory','Regulatory precedents'):''}${link('training/'+lesson,'Related lesson')}${minilink(wsUrl(sheet),'Open worksheet')}</div>
+   <div class="row"><a class="button" href="${safe(labHref)}">${safe(label)} ${icon('arrow')}</a>${key==='digital'?anchoredLink(fileUrl('voice'),'Inspect file metadata'):''}${key==='trials'?link('regulatory','Regulatory precedents'):''}${link('training/'+lesson,'Related lesson')}</div>
    <div class="ec-end">${dl('ec-guide-export','Download study guide')}</div></div></div>`;
   $('#ec-guide-pick').onchange=e=>{location.hash='guide-'+e.target.value};
-  $('#ec-guide-export').onclick=()=>download('ALS-'+key+'-guide.txt',[title,'Synthetic data only for exercises. Resource descriptions are for study planning.',question,task,...ids.split(' ').map(id=>{let r=get(id);return [r.name,r.use||summary(r),r.url].join('\n')}),...['training/'+lesson,tool,'worksheets'].map(p=>publicUrl(p==='worksheets'?wsUrl(sheet):p===tool?labHref:url(p)))].join('\n\n'))
+  $('#ec-guide-export').onclick=()=>download('ALS-'+key+'-guide.txt',[title,'Synthetic data only for exercises. Resource descriptions are for study planning.',question,task,...ids.split(' ').map(id=>{let r=get(id);return [r.name,r.use||summary(r),r.url].join('\n')}),publicUrl(url('training/'+lesson)),publicUrl(labHref)].join('\n\n'))
  }
  function quality(){
   const edges=all.flatMap(r=>nearby(r).map(([id,why])=>[r.id,id,why]));

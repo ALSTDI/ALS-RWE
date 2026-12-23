@@ -127,4 +127,4 @@ The [OHDSI vocabulary guide](https://ohdsi.github.io/BookOfOhdsi-2ndEdition/repr
 
 Use the [OMOP v5.4 table specification](https://ohdsi.github.io/CommonDataModel/cdm54.html) and [OHDSI Data Quality Dashboard](https://ohdsi.github.io/DataQualityDashboard/) alongside trial-specific reconciliation. A successful conversion alone cannot establish that an observational cohort can serve as an external comparator.
 
-[Compare trial and observational data](trial-data.md) · [Trial inventory worksheet](worksheets/index.md#worksheet-cdisc) · [Trial reuse lesson](training/trial-reuse/index.md)
+[Compare trial and observational data](trial-data.md) · [Trial reuse lesson](training/trial-reuse/index.md)

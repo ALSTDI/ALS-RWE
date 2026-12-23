@@ -85,4 +85,4 @@ State the possible decisions. Feasible here: the population and the outcome are 
 
 ## Slide 20: Check feasibility first
 
-Close on the habit. Point to the take-home pages: the checks, the steward questions and email, the ATLAS walkthrough, and the one-page worksheet. Complete the worksheet with the fictional study question and synthetic counts. Discuss planning for a separate research study without accessing any clinical records.
+Close by reviewing the checks, the questions for a data steward, the ATLAS walkthrough and the one-page feasibility exercise. Complete the worksheet with the fictional study question and synthetic counts. Discuss planning for a separate research study without accessing any clinical records.

@@ -66,13 +66,16 @@ def exercise(page, base):
     assert page.locator('#geoals-town-hall').is_visible()
     go('training')
     assert label in page.inner_text('.synthetic-note')
+    assert 'Template library' not in page.inner_text('body')
+    assert not page.locator('a[href*="worksheets"]').count()
     for width in [320, 1001, 1280]:
         page.set_viewport_size({'width': width, 'height': 850})
         assert page.locator('.train-mobile' if width < 1001 else '#nav .train-tab').is_visible()
     go('offline')
     for n in range(4):
         click(f'[data-lesson-plan="{n}"]')
-        assert label.encode() in save('#tc-student')
+        handout = save('#tc-student')
+        assert label.encode() in handout and b'/worksheets/' not in handout
         assert b'Discussion notes' in save('#tc-key')
     if base.startswith('http'):
         assert save('#teach-download') == (site/'ALS-RWE.html').read_bytes()
@@ -137,6 +140,10 @@ def exercise(page, base):
 
 
 def check_book(page):
+    assert not (site / 'worksheets').exists()
+    contents = (site / 'ALS-RWE.html').read_text(encoding='utf-8')
+    for retired in ('Template library', '#worksheet-', 'Grant methods draft', 'Data use agreement amendment checklist'):
+        assert retired not in contents, retired
     errors = []
     page.set_default_timeout(8000)
     page.on('pageerror', lambda e: errors.append(str(e)))

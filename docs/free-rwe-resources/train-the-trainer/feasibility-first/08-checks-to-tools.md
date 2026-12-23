@@ -14,7 +14,7 @@ Each feasibility check on the [checklist](06-feasibility-checklist.md) is answer
 | 4 | Time can be anchored | **ATLAS → Cohort Definition**, then **Cohort Diagnostics** | Define the index event and windows; Cohort Diagnostics breaks down index-event timing and observation time |
 | 5 | Outcome is capturable | **ATLAS → Search** counts for the outcome concepts, and your data steward | Check that the outcome is recorded as structured data in this type of source and in which domain; for the ALSFRS-R, count the records and ask where the scores are kept |
 | 6 | Sample size is sufficient | **ATLAS cohort generation** (attrition), then **Cohort Diagnostics** (incidence, cohort counts) | Generate to see counts and attrition locally; Cohort Diagnostics is a common check before a network study |
-| 7 | Governance clears | Your data steward, the IRB, and any data use agreement | Governance is a question for people and policy, not for a tool |
+| 7 | Governance | Your institution’s designated research office | Follow your institution’s process for confirming which analyses are authorized. |
 
 Data quality is a separate question that runs alongside these checks. The **Data Quality Dashboard (DQD)** reports whether the CDM meets a set of conformance, completeness, and plausibility checks, which informs how much weight to put on the counts you see.
 

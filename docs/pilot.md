@@ -6,7 +6,7 @@ The schedule, counts and decision thresholds are fictional. The 90 days describe
 
 ## Week one · Define the study
 
-Start the [first-week worksheet](worksheets/index.md#worksheet-pilot) with the clinical lead and data steward at each site.
+Review these decisions with the clinical lead and data steward at each site.
 
 | Day | Owner | Decision to document |
 |---|---|---|
@@ -20,7 +20,7 @@ Use the first qualifying order per person as day zero. Count a dated account of 
 
 ## Days 8 to 30 · Choose where review happens
 
-Compare the project scope with the approved protocol, consent terms and data use agreement. Ask the responsible offices to review any proposed additions to an existing structured export. Use the [amendment checklist](worksheets/index.md#worksheet-amendment), [file inventory](worksheets/index.md#worksheet-files) and [access lesson](training/access-review/index.md).
+Use the [access lesson](training/access-review/index.md) to compare the two review options in this exercise. For an actual study, follow your institution’s process for data access and approvals.
 
 | Decision | Local review | Centralized files |
 |---|---|---|
@@ -33,8 +33,8 @@ The clinics can choose different routes. If only aggregates can leave a clinic, 
 
 ## Days 31 to 60 · Test the workflow
 
-- **Data engineer.** Trace one positive case and one missing result per extract. Inspect local labels, unmapped values and excluded feeds. Practice in the [file lab](file-lab/index.md) and record findings in the [multi-site audit](worksheets/index.md#worksheet-multisite).
-- **Clinical reviewers.** Independently classify a sample of flagged and unflagged records, reconcile differences and revise the rubric. Use the [NLP worksheet](worksheets/index.md#worksheet-nlp) and [note validation lesson](training/note-validation/index.md). Reserve unseen records for retesting.
+- **Data engineer.** Trace one positive case and one missing result per extract. Inspect local labels, unmapped values and excluded feeds. Practice in the [file lab](file-lab/index.md) and compare findings across sites using the [multisite audit lesson](training/site-audit/index.md).
+- **Clinical reviewers.** Independently classify a sample of flagged and unflagged records, reconcile differences and revise the rubric. Use the [note validation lesson](training/note-validation/index.md). Reserve unseen records for retesting.
 - **Analyst.** Retain everyone eligible, including those without follow-up. Recalculate coverage using device records alone. Explore changing denominators in the [cohort lab](cohort-lab/index.md), which uses a separate fictional example.
 
 ## Days 61 to 75 · Reconcile the counts
@@ -60,4 +60,4 @@ By day 90, deliver three items.
 
 1. **Methods package.** Include eligibility rules, the versioned review guide, source inventory, mapping decisions and approved review routes.
 2. **Feasibility report.** Show counts by clinic, reviewer agreement, unresolved cases, sensitivity analyses and review minutes. Use the [RECORD reporting checklist](https://pubmed.ncbi.nlm.nih.gov/26440803/).
-3. **Decision memo.** Name the owner, next audit date and remaining approvals. Estimate costs with the [study planner](planner/index.md), counting shared work once. Use the [implementation worksheet](worksheets/index.md#worksheet-implementation) for a second run. A future prediction study needs its own [model evaluation plan](worksheets/index.md#worksheet-model).
+3. **Decision memo.** Name the owner, next audit date and remaining approvals. Estimate costs with the [study planner](planner/index.md), counting shared work once. For the second run, use the [implementation lesson](training/implementation/index.md) to decide which checks to repeat.
