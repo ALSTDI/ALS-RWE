@@ -44,4 +44,4 @@ Be candid about what the network is not. It is not instantaneous, it is not a si
 
 ## Planning a network study step by step
 
-[Network Study Paint By Numbers](https://www.boycedatascience.com/network-study-paint-by-numbers){target="_blank"} walks through the planning of a network study, from concept sets and cohort definitions to exposure windows and network feasibility exercises, with a published OHDSI network study as the worked example. Search [PubMed for ALS registry and observational studies](https://pubmed.ncbi.nlm.nih.gov/?term=amyotrophic+lateral+sclerosis+AND+%28registry+OR+observational%29) and inspect the source descriptions.
+Use the [multisite audit worksheet](../../../worksheets/index.md#worksheet-multisite) to check vocabulary coverage and data capture by site.

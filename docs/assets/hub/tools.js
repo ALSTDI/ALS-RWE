@@ -11,7 +11,7 @@ const checkItems=[
  ['Translation & communication','Show who was left out of the analysis. Ask a second analyst to check the denominator and flag any conclusions the data cannot support.','Study lead']
 ];
 function readiness(){
- return intro('Tools & data','STARDUSTT readiness check','Use the nine parts of the ALS TDI framework to plan an OMOP project with your team. Mark each discussion complete and download the remaining actions.',rowLinks([['stardustt-approach','Read the white paper'],['https://youtu.be/9h89iHEiIPs','Watch the presentation']]),'tools')+
+ return intro('Training','STARDUSTT readiness check','Use the nine parts of the ALS TDI framework to plan an OMOP project with your team. Mark each discussion complete and download the remaining actions.',rowLinks([['stardustt-approach','Read the white paper'],['https://youtu.be/9h89iHEiIPs','Watch the presentation']]),'training')+
  `<div class="wrap block narrow"><div id="done" class="meta" role="status"></div>${checkItems.map(([t,d,r],i)=>`<label class="choice task"><input type="checkbox" name="ready" value="${i}"><span><strong>${i+1}. ${t}</strong><span>${d}</span><small>Suggested lead · ${r}</small></span></label>`).join('')}<div class="row space"><button class="button" id="actions">Download action list ${icon('download')}</button><button class="clear" id="restore">Reset</button></div><p class="small space">This discussion guide does not certify readiness or authorize access. Your selections reset when you leave the page.</p></div>`
 }
 function readyEvents(){
@@ -30,7 +30,7 @@ const noteCases=[
  ['“Wears the mask every night. Partner confirms nightly use of the bilevel ventilator.”','Current use','The meaning is clear even though a search restricted to NIV would miss it. Confirm ambiguous equipment with a reviewer.']
 ];
 function noteLab(){
- return intro('Tools & data','Clinical notes lab','Can a note establish current home use of noninvasive ventilation (NIV)? Read six fictional excerpts. Separate plans and earlier events from what is documented today.','','tools')+
+ return intro('Training','Clinical notes lab','Can a note establish current home use of noninvasive ventilation (NIV)? Read six fictional excerpts. Separate plans and earlier events from what is documented today.','','training')+
  `<div class="wrap block narrow"><div class="tabs" id="cases">${noteCases.map((r,i)=>`<button data-case="${i}">Note ${i+1}</button>`).join('')}</div><div id="review"></div>
  <h2 class="space">What would a keyword search miss?</h2><p>Compare the two searches below. A regular expression can flag text for review. It cannot establish who used a device or when.</p><div class="tabs"><button id="simple">NIV only</button><button id="broad">Include synonyms</button></div>
  <pre id="pattern"></pre><p id="hits" aria-live="polite"></p><details><summary>Show matches and missed cases</summary><div id="matchlist"></div></details>
@@ -71,7 +71,7 @@ const cohortRows=[
  ['A15','ALS',2,41,119,36,'Edaravone','',50,null],
  ['A16','ALS',1,34,88,29,'','',53,'Limb']
 ];
-function cohortLab(){return intro('Tools & data','Cohort explorer','How many people have enough data to describe change in ALSFRS-R around day 90? Adjust the rules and watch the denominator change. All 16 candidates are synthetic. Their records are independent of the SQL lab and the ARC release.','','tools')+
+function cohortLab(){return intro('Training','Cohort explorer','How many people have enough data to describe change in ALSFRS-R around day 90? Adjust the rules and watch the denominator change. All 16 candidates are synthetic. Their records are independent of the SQL lab and the ARC release.','','training')+
  `<div class="wrap block"><div class="cohort split"><aside><div class="sidebox"><h3>Choose the rules</h3><label>Case definition<select id="def"><option>Reviewed ALS</option><option>Any MND code</option><option>Two MND code dates</option></select></label><label>Day 90 window<select id="win"><option value="7">± 7 days</option><option selected value="14">± 14 days</option><option value="30">± 30 days</option></select></label><button id="defaults" class="clear">Restore defaults</button></div><p class="small">All candidates have an MND code. Some have another diagnosis or await review. The two-date rule counts separate dates, regardless of review status.</p></aside>
  <div><h2>Who remains in the analysis?</h2><p class="small"><strong>Synthetic data only.</strong> Counts refer to the 16 teaching records. Each exclusion applies once.</p><div id="flow" aria-live="polite"></div>
  <div class="row"><button class="textlink" id="getFlow">${icon('download',17)} Cohort flow (CSV)</button><button class="textlink" id="getDiagram">${icon('download',17)} Flow diagram (SVG)</button></div>

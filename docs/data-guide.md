@@ -19,6 +19,8 @@ The [ARC Data Commons](https://www.als.net/arc/data-commons/) and a particular O
 
 [Boyce et al.](https://pubmed.ncbi.nlm.nih.gov/42891488/) describe the mix of document formats in participant-directed ARC exports. [Registry Forge](https://alstdi.github.io/RegistryForgeALS/) provides one example of how to organize them for curation.
 
+Use the [GUID and linkage guide](guid.md) to check which identifiers are compatible. For trial transfers, use the [CDISC to OMOP crosswalk](cdisc.md).
+
 ## Follow one laboratory result
 
 1. **Resolve the person.** Use the approved crosswalk from each source identifier to the study key. Include the source system in the lookup. Report unresolved and ambiguous links separately. Keep the identity crosswalk outside the analytic files.

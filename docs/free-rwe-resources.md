@@ -2,6 +2,8 @@
 
 New to amyotrophic lateral sclerosis (ALS) research? Start with the [ALS training course](training/index.md). It requires no database access. Use these additional resources to explore a method in more depth or prepare a workshop.
 
+Use the [scoping review toolkit](scoping-review/index.md) for literature searches and screening practice. Compare [ALS regulatory decisions](regulatory/index.md), try the [audio and wearable lab](signal-lab/index.md) or [prepare an offline class](offline/index.md).
+
 ## Learn the fundamentals
 
 - [Guide to Real World Data for Clinical Research](https://rwd.guide/) by Danielle Boyce and Pavel Goriacko. Start with your question, then check what routinely collected data can answer.
@@ -30,7 +32,7 @@ New to amyotrophic lateral sclerosis (ALS) research? Start with the [ALS trainin
 - [OHDSI ETL chapter](https://ohdsi.github.io/TheBookOfOhdsi/ExtractTransformLoad.html), [WhiteRabbit](https://github.com/OHDSI/WhiteRabbit) and [Usagi](https://github.com/OHDSI/Usagi) for profiling and mapping.
 - [Data quality chapter](https://ohdsi.github.io/TheBookOfOhdsi/DataQuality.html), [Data Quality Dashboard](https://ohdsi.github.io/DataQualityDashboard/) and [Kahn et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5051581/) for distinguishing technical checks from validation against independent evidence.
 - [OHDSI clinical registries presentation](https://youtu.be/DPatSxFkIpI) and [slides](https://www.ohdsi.org/wp-content/uploads/2022/09/OHDSI-Clinical_Registries.pdf).
-- [OMOP code snippets](https://github.com/BoyceLab/OMOP-Code-Snippets-for-I-LEARN-Course) and [HADES](https://ohdsi.github.io/Hades/) for analysis.
+- [ALS SQL lab](sql-lab/index.md) and [HADES](https://ohdsi.github.io/Hades/) for analysis.
 
 ## Build technical skills
 

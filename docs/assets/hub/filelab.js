@@ -115,13 +115,14 @@ const fileKeys=['clinical','respiratory','functional','trial','voice','movement'
 const fileUrl=k=>url('file-lab')+'#file-'+k;
 function fileLab(){
  const list=fieldLabLibrary;
- return intro('Tools & data','File & field lab','Inspect fictional ALS study files, trace each field to its source and check what a research team can use. Choose any example. No uploads or personal data are needed.','','tools')+
+ return intro('Training','File & field lab','Inspect fictional ALS study files, trace each field to its source and check what a research team can use. Choose any example. No uploads or personal data are needed.','','training')+
  `<div class="wrap block" id="fl">
  <div class="fl-tools">
   <span id="fl-progress" role="status"></span>
   <div class="row">
    <button id="fl-map" class="textlink">${icon('download',17)} Field map (CSV)</button>
    <button id="fl-log" class="textlink">${icon('download',17)} Review log (CSV)</button>
+   ${link("signal-lab","Try the audio & wearable lab")}
    <a class="textlink" href="#fl-storage">Estimate storage ${icon('down',16)}</a>
   </div>
  </div>

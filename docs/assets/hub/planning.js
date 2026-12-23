@@ -36,7 +36,7 @@ function planNumber(key,label,value,min,max,step=1){
   return `<label><span>${safe(label)}</span><input type="number" autocomplete="off" required id="pl-${key}" value="${value}" min="${min}" max="${max}" step="${step}"></label>`;
 }
 function planner(){
-  return intro('Tools & data','Study planner','Test whether an ALS study could answer your question. Change the example assumptions to estimate how many people could contribute, how much the work might cost and how long it could take.','','tools')+
+  return intro('Training','Study planner','Test whether an ALS study could answer your question. Change the example assumptions to estimate how many people could contribute, how much the work might cost and how long it could take.','','training')+
   `<div class="wrap block plan-ui">
     <p class="plan-note"><strong>Synthetic data only for training.</strong> Leave out names, dates of birth, addresses and individual health details. This tool keeps edits on this page without saving or sending them. Download your plan before leaving.</p>
     <div class="plan-top">
@@ -372,7 +372,7 @@ const planSheets = [
 const sheetStages=['Planning','Access and governance','Data preparation','Analysis and reporting','Teaching'];
 planSheets.sort((a,b)=>sheetStages.indexOf(a.category)-sheetStages.indexOf(b.category));
 function templates(){
-  return intro('Tools & data','Template library','Find a worksheet for your research question. Open it to draft responses beside a fictional ALS example, or download a blank copy to use with your team.','','tools')+
+  return intro('Training','Template library','Find a worksheet for your research question. Open it to draft responses beside a fictional ALS example, or download a blank copy to use with your team.','','training')+
     `<div class="wrap block plan-library">
       <p class="worksheet-intro"><strong>Synthetic data only for training.</strong> Leave out individual health information. Edits stay in this tab while you filter. Download your work before leaving or refreshing.</p>
       <div class="sheet-options"><label><input type="checkbox" id="showExamples" checked autocomplete="off"> Show fictional examples</label>

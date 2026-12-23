@@ -1,0 +1,22 @@
+#book-strip{font-size:14px;background:#3d234a;color:#fff}
+#book-strip .wrap{display:flex;gap:5px 22px;align-items:center;padding:9px 0;flex-wrap:wrap}
+#book-strip a{color:inherit}
+#book-strip span:first-of-type{margin-left:auto}
+#book-strip~main a[href^=http]:not(:has(.icon))::after{content:" ↗";font-size:.8em}
+.tc-info{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:6%;align-items:start}
+.tc-info h2{margin-top:12px}.tc-info aside{padding:28px 32px;background:#f9f5fb;border-radius:14px;font-size:16px}
+.tc-info aside strong{display:block;color:var(--deep);font-size:14px}
+.teach #plans{margin-top:55px}
+.tc-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0 32px}
+.tc-choices button{font-weight:700;line-height:1.28;text-align:left;padding:18px;display:grid;align-content:space-between;gap:7px;border-radius:12px;border:1px solid #d6c9dd}
+.tc-choices button span{font-weight:400;font-size:15px}
+.tc-choices button:hover{background:var(--light)}.tc-choices button[aria-pressed=true]{background:var(--deep);color:white}
+.tc-head{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:20px}
+.tc-head h3{font:400 29px/1.25 var(--serif);margin:.4em 0 .3em}.tc-head p{max-width:600px}
+#tc-session ol{padding:0;margin:28px 0 0}
+#tc-session li{display:grid;grid-template-columns:minmax(80px,1fr) 5fr 2fr;gap:3%;align-items:start;padding:21px 0;border-top:1px solid var(--line)}
+#tc-session li span{color:var(--deep);font-weight:700;font-size:15px}#tc-session li p{margin-top:5px}
+@media(max-width:920px){.tc-info{grid-template-columns:auto;gap:26px}.tc-choices{grid-template-columns:1fr 1fr}#book-strip span:first-of-type{margin:0}}
+@media(max-width:660px){#book-strip .wrap{gap:6px 14px;font-size:13px}#book-strip span:last-child{display:none}
+.tc-info aside{padding:22px}.tc-choices button{font-size:15px;padding:13px}.tc-choices button span{font-size:14px}#tc-session li{grid-template-columns:1fr;gap:8px}.tc-choices{gap:8px}}
+@media print{#book-strip,.tc-info,.tc-choices,.teach #plans>p,.tc-head .row{display:none}.teach #plans{margin:0}#tc-session li{break-inside:avoid}}

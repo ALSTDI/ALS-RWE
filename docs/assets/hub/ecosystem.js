@@ -71,7 +71,7 @@ function ecoEvents(){
   return compare.length?`<div class="ec-comparison"><div class="ec-between"><strong>${compare.length} of 3 selected</strong><div class="row">${compare.length>1?dl('ec-cmp-export','Export comparison'):''}<button class="clear" data-empty="true">Clear selection</button></div></div><div class="ec-compgrid">${compare.map(id=>{const r=get(id);return `<article><button type="button" data-add="${id}" class="clear" aria-label="Remove ${safe(r.name)}">Remove</button><h3>${keyLink(id,r.name)}</h3><small>${safe(r.region)} · ${note(r)}</small><p>${safe(summary(r))}</p>${r.use?`<strong>${safe(r.use)}</strong><p>${safe(r.access)}</p>`:''}${link(r.url,'Original source')}</article>`}).join('')}</div></div>`:''
  }
  function exportRows(rows,name='directory'){
-  csv('ALS-MND-'+name+'.csv',[['Name','Scope','Category','Region','Topics','Description or review step','Research question','Access notes','Source','Related resources','Hub profile'],...rows.map(r=>[r.name,note(r),r.category,r.region,r.topics.join(' | '),summary(r),r.use||'',r.access||'',r.url,r.related.map(i=>get(i).name).join(' | '),new URL(ecoUrl(r.id),location.href).href])])
+  csv('ALS-MND-'+name+'.csv',[['Name','Scope','Category','Region','Topics','Description or review step','Research question','Access notes','Source','Related resources','Hub profile'],...rows.map(r=>[r.name,note(r),r.category,r.region,r.topics.join(' | '),summary(r),r.use||'',r.access||'',r.url,r.related.map(i=>get(i).name).join(' | '),publicUrl(ecoUrl(r.id))])])
  }
  function profileBox(r){
   const j=pathTo(r.id);
@@ -145,10 +145,10 @@ function ecoEvents(){
   out.innerHTML=`<div class="ec-guides"><select id="ec-guide-pick" aria-label="Select a study guide">${D.journeys.map(([id,t],i)=>`<option value="${id}" ${guide===i?'selected':''}>${safe(t)}</option>`).join('')}</select><nav aria-label="Study guides">${D.journeys.map(([id,t],i)=>`<a href="#guide-${id}" ${i===guide?'aria-current="true"':''}><span>${String(i+1).padStart(2,'0')}</span>${safe(t)}</a>`).join('')}</nav>
    <div><div class="kicker">${safe(title)}</div><h2>${safe(question)}</h2><p>${safe(task)}</p><aside class="synthetic-note"><strong>Synthetic data only</strong><span>Use invented records for the exercises. The sources below are references for study planning.</span></aside>
    <ol>${ids.split(' ').map(id=>{let r=get(id);return `<li>${keyLink(id,r.name)}<p>${safe(r.use||summary(r))}</p></li>`}).join('')}</ol>
-   <div class="row"><a class="button" href="${safe(labHref)}">${safe(label)} ${icon('arrow')}</a>${link('training/'+lesson,'Related lesson')}${minilink(wsUrl(sheet),'Open worksheet')}</div>
+   <div class="row"><a class="button" href="${safe(labHref)}">${safe(label)} ${icon('arrow')}</a>${key==='digital'?anchoredLink(fileUrl('voice'),'Inspect file metadata'):''}${key==='trials'?link('regulatory','Regulatory precedents'):''}${link('training/'+lesson,'Related lesson')}${minilink(wsUrl(sheet),'Open worksheet')}</div>
    <div class="ec-end">${dl('ec-guide-export','Download study guide')}</div></div></div>`;
   $('#ec-guide-pick').onchange=e=>{location.hash='guide-'+e.target.value};
-  $('#ec-guide-export').onclick=()=>download('ALS-'+key+'-guide.txt',[title,'Synthetic data only for exercises. Resource descriptions are for study planning.',question,task,...ids.split(' ').map(id=>{let r=get(id);return [r.name,r.use||summary(r),r.url].join('\n')}),...['training/'+lesson,tool,'worksheets'].map(p=>new URL(p==='worksheets'?wsUrl(sheet):p===tool?labHref:url(p),location.href).href)].join('\n\n'))
+  $('#ec-guide-export').onclick=()=>download('ALS-'+key+'-guide.txt',[title,'Synthetic data only for exercises. Resource descriptions are for study planning.',question,task,...ids.split(' ').map(id=>{let r=get(id);return [r.name,r.use||summary(r),r.url].join('\n')}),...['training/'+lesson,tool,'worksheets'].map(p=>publicUrl(p==='worksheets'?wsUrl(sheet):p===tool?labHref:url(p)))].join('\n\n'))
  }
  function quality(){
   const edges=all.flatMap(r=>nearby(r).map(([id,why])=>[r.id,id,why]));
@@ -194,6 +194,6 @@ function ecoEvents(){
  document.addEventListener('click',e=>{const box=$('#ec-options');if(box&&!e.target.closest('.ec-find'))box.hidden=true});
  addEventListener('hashchange',()=>routeView());
  const q=new URLSearchParams(location.search).get('q');
- if(q&&!location.hash){setFilters({text:q});history.replaceState(null,'',location.pathname+'#directory')}
+ if(q&&!location.hash){setFilters({text:q});history.replaceState(null,'',url('ecosystem')+'#directory')}
  routeView(true)
 }

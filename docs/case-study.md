@@ -2,6 +2,8 @@
 
 **A fictional case inspired by the ALS Research Collaborative (ARC).** All scores, recordings and quality rules below were invented for teaching. They describe no actual participant and do not define ARC procedures.
 
+Try the [audio and wearable lab](signal-lab/index.md) to see how clipping and missing samples change a measurement. The synthetic signals there are separate from this case.
+
 At the first two check-ins, Sam reports the same total score on the revised ALS Functional Rating Scale (ALSFRS-R). Yet Sam takes longer to read a familiar passage, and a wrist sensor records less activity. What can the research team say about that month?
 
 ## Decide what counts before comparing results

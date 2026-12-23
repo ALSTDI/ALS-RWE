@@ -2,6 +2,8 @@
 
 **Workshop question.** Can we use routine records and participant reports to describe a change in function? By the end, each group should be able to defend a denominator, identify one misleading data point and write a conclusion supported by the data.
 
+For teaching without a connection, [download the offline edition](offline/index.md). It includes this session and shorter lesson plans with discussion prompts.
+
 ## Prepare the session
 
 Open the [ALS SQL lab](sql-lab/index.md) and [fictional participant case](case-study.md) in separate tabs. Share the prompts in advance. The prepared queries run in the browser, so learners can take part without a database account or prior coding experience.

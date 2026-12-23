@@ -113,7 +113,7 @@ WHERE src.vocabulary_id = 'SNOMED' AND src.concept_code = '86044005'
 - [**OMOP CDM Reference**](https://ohdsi.github.io/CommonDataModel/)  
 - [**Athena Vocabulary Browser**](https://athena.ohdsi.org/)  
 - [**OHDSI Forum**](https://forums.ohdsi.org/) – discussion & support  
-- [**The OMOP ETL Worksheet**](https://www.boycedatascience.com/omop-etl){target="_blank"} – a step-by-step worksheet for an OMOP conversion  
+- [OMOP mapping worksheet](../../../worksheets/index.md#worksheet-mapping) and [CDISC to OMOP crosswalk](../../../cdisc.md)
 
 ---
 

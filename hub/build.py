@@ -8,7 +8,7 @@ DATA = {}
 pages = {
     "research": ("Our research", "How ALS TDI studies natural history, health records, biomarkers, geography and daily function."),
     "training": ("ALS real world evidence training", "Self-paced training, worked examples and instructor resources for ALS research."),
-    "tools": ("Tools & data", "Request ARC access, explore data dictionaries and practice with synthetic data."),
+    "tools": ("Tools & data", "Request ARC study access, cite the ARC data set and explore ALS TDI data dictionaries, release notes and research tools."),
     "ecosystem": ("ALS/MND ecosystem", "Explore registries, research networks, data platforms and standards for motor neuron disease."),
     "glossary": ("Glossary & FAQs", "Definitions and practical questions about ALS, data and study design."),
     "sql-lab": ("ALS SQL lab", "Explore fictional records using SQLite in your browser."),
@@ -18,6 +18,10 @@ pages = {
     "planner": ("Study planner", "Build an ALS study outline, cost estimate and review checklist."),
     "readiness": ("STARDUSTT readiness check", "Work through nine decisions with an ALS research team."),
     "worksheets": ("Template library", "Adaptable study worksheets, facilitator plans and documentation for ALS research."),
+    "signal-lab": ("Audio & wearable lab", "Explore synthetic audio waveforms and wrist accelerometer samples. Check clipping, missing data, nonwear and the limits of comparisons in ALS research."),
+    "scoping-review": ("ALS/MND scoping review toolkit", "Plan a protocol, build a search, screen synthetic reports and map ALS study evidence."),
+    "regulatory": ("ALS regulatory precedents", "Compare public regulatory decisions, study designs and evidence for ALS. Review the original sources and consider the limits of each comparison."),
+    "offline": ("Offline teaching edition", "Download the ALS real world evidence hub in one HTML file with lessons, labs, teaching plans, slide decks and templates."),
     "site-map": ("Site directory", "Find resources by topic, task or learning path.")
 }
 
@@ -74,14 +78,26 @@ def on_page_markdown(markdown, page, **kwargs):
     route = page.url.strip('/')
     teaching = route in {
         'cohort-discovery','training','teaching','case-study','cohort-lab','case-lab',
-        'file-lab','sql-lab','readiness','worksheets','planner','pilot','glossary',
+        'signal-lab','scoping-review','offline','file-lab','sql-lab','readiness','worksheets','planner','pilot','glossary',
         'data-guide','trial-data','free-rwe-resources','stardustt-approach',
     } or route.startswith(('training/', 'free-rwe-resources/train-the-trainer'))
     if teaching:
+        scope = {
+            'signal-lab': 'The browser generates the sounds and wrist movements. No voice recordings, sensor files or personal data are used.',
+            'scoping-review': 'The screening records, decisions and worked map are fictional. Published examples and methods are listed separately.',
+            'offline': 'Practice only with invented records. The regulatory decisions and published studies are real sources for discussion.'
+        }.get(route, 'Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.')
         notice = ('<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong>'
-                  '<span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>')
+                  f'<span>{scope}</span></aside>')
         markdown = re.sub(r'(?m)^(# .+)$', lambda m: m[0]+'\n\n'+notice+'\n', markdown, count=1)
 
+    if page.file.src_uri == 'tools/index.md':
+        return ('# Tools & data\n\n## ALS Research Collaborative (ARC)\n\n'
+                '[Request ARC data access](https://www.als.net/arc/data-commons/contact-us/) · '
+                '[ARC Data Commons](https://www.als.net/arc/data-commons/) · '
+                '[ARC data set DOI 10.71944/C3NA-9124](https://doi.org/10.71944/C3NA-9124)\n\n'
+                '[Field lists](../ga4gh.md) · [OMOP release](../als-tdi-omop-data-set.md) · '
+                '[GUIDs and linkage](../guid.md) · [CDISC to OMOP](../cdisc.md) · [Regulatory precedents](../regulatory/index.md)')
     if page.file.src_uri == 'ecosystem/index.md':
         return markdown + '\n\n## Research directory\n\n' + '\n'.join(
             f"- [{r['name']}]({r['url']}) · {r['category']} · {r['region']}" for r in DATA['ecosystem'])
@@ -105,5 +121,6 @@ def on_page_content(html, page, **kwargs):
 def on_post_build(config):
     out = Path(config['site_dir']) / 'assets' / 'hub'
     out.mkdir(parents=True, exist_ok=True)
+    DATA['edition'] = '2026-12-23'
     (out / 'data.js').write_text('window.HUB='+json.dumps(DATA,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';\n',encoding='utf-8')
 

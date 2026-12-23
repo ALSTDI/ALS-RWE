@@ -2,6 +2,8 @@
 
 A trial can show how investigators collected an outcome, provide a benchmark for study planning or contribute a comparison group. Each use needs a different level of evidence. Start with the protocol and a single outcome such as change in the revised ALS Functional Rating Scale (ALSFRS-R) at week 24.
 
+Use the [ALS regulatory precedent library](regulatory/index.md) to compare how agencies interpreted evidence for specific decisions. To inventory study designs before choosing a comparator, start a [scoping review](scoping-review/index.md).
+
 ## Find the files
 
 Look up the trial on [ClinicalTrials.gov](https://clinicaltrials.gov/) to identify the registration number, eligibility criteria, intervention, planned outcomes and any participant data sharing statement. Ask the sponsor or repository for the approved data package, protocol amendments, case report forms, statistical analysis plan, data dictionary and release notes.
@@ -9,6 +11,8 @@ Look up the trial on [ClinicalTrials.gov](https://clinicaltrials.gov/) to identi
 The [PRO-ACT catalog](https://ncri1.partners.org/ProACT/Data/Index/1) lists pooled ALS trial data by topic. Check the documentation for each table and apply for access through the repository. A pooled extract may use its own variable names, relative days or harmonized measures. Confirm which trial, treatment and timing details are available before choosing a design.
 
 ## Read a CDISC package
+
+[Open the ALS CDISC to OMOP mapper](cdisc.md) to compare domains, build a conversion plan and inspect starter code.
 
 The Clinical Data Interchange Standards Consortium (CDISC) provides separate structures for tabulating trial observations and preparing trial analyses. A file extension alone cannot identify the structure. Look for the following materials.
 

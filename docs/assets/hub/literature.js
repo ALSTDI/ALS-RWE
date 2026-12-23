@@ -23,6 +23,7 @@ function renderLiterature(out){
  out.innerHTML=`<section class="lit" aria-labelledby="lit-heading">
   <h2 id="lit-heading">Literature and trial records</h2>
   <p class="measure">Choose a topic and a range of years. Compare work featured by ALS TDI with published studies and trial registrations.</p>
+  <div class="row">${link("scoping-review","Plan a scoping review")}${link("regulatory","Review regulatory decisions")}</div>
   <div class="lit-options">
    <label>Research topic<select id="lit-topic">${topics.map(([name],i)=>`<option value="${i}">${safe(name)}</option>`).join('')}</select></label>
    <label>From<select id="lit-start">${years(now-4)}</select></label>
@@ -84,6 +85,10 @@ function renderLiterature(out){
    'Publication year for articles. Study first posted year for trial records. Record search dates and results separately.',
    ...targets.map(([name,href,query])=>[name,query,href].join('\n'))
   ].join('\n\n'));
+  if(inBook){
+   get('load').closest('.lit-pane').innerHTML='<h3>Working offline</h3><p class="small">Save the search strategy now and open the database links when connected. You can filter the ALS TDI collection here.</p>';
+   return
+  }
   get('load').onclick=async()=>{
    const live=get('live'),button=get('load'),request=new AbortController();
    pending=request;

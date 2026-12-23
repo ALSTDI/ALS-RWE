@@ -1,0 +1,74 @@
+/* Keep the five review steps compact and keyboard accessible on narrow screens. */
+#rv {padding-top:30px}
+#rv section[hidden], #rv [hidden]{display:none!important}
+#rv section>p,#rv li{max-width:78ch}
+#rv h2{margin-bottom:16px}
+#rv h3{margin-top:1.3em}
+#rv h3:first-child{margin-top:0}
+#rv h4{margin:.8em 0 .2em}
+#rv .kicker{margin-bottom:12px;line-height:1.6;letter-spacing:.09em}
+#rv .rv-nav{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 35px}
+#rv .rv-nav a{display:flex;align-items:center;gap:9px;border-radius:8px;color:var(--deep);font-weight:bold;font-size:16px;padding:9px 16px;background:#f7f2f9;text-decoration:none;border:1px solid var(--line)}
+#rv .rv-nav a:hover{border-color:var(--purple)}
+#rv .rv-nav a[aria-current]{background:var(--deep);border-color:var(--deep);color:white}
+#rv .rv-nav span{display:grid;place-items:center;width:24px;height:24px;background:white;color:var(--deep);border:1px solid var(--line);border-radius:50%;font-size:14px}
+.rv-grid,.rv-read{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start}
+#rv .rv-grid>*{min-width:0}
+.rv-panel{padding:clamp(20px,2.4vw,34px);background:#f8f4fa;border:1px solid var(--line);border-radius:14px}
+#rv .rv-panel h3{margin-top:0}
+#rv-preview h3 {font:400 clamp(24px,2.1vw,31px)/1.28 var(--serif);letter-spacing:-.035em}
+#rv-protocol{margin-top:22px}
+#rv details {margin-top:24px}
+#rv .row{margin-top:18px}
+#rv li{margin-bottom:10px;color:var(--muted)}
+#rv select{display:block;width:100%;font-weight:400;margin-top:4px;text-overflow:ellipsis}
+#rv label{color:var(--ink);font-weight:700;font-size:16px;min-width:0}
+#rv label.choice{font-weight:400}
+.rv-fields,.rv-forms{display:grid;gap:16px}
+#rv .rv-forms button{justify-self:start;min-height:32px}
+#rv-query{display:block;line-height:1.65;overflow-wrap:anywhere;font-size:15px}
+#rv .rv-panel .row+p{margin-top:1.2em}
+#rv .rv-rule{padding:14px 20px;background:#f8f4fa;border-left:4px solid var(--purple);margin:20px 0;color:var(--ink)}
+#rv .rv-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+#rv .rv-card{border-top:1px solid var(--line);padding-top:20px}
+#rv .rv-card h3{margin:0 0 1em}
+#rv .rv-stage p{margin-bottom:.7em}
+#rv .rv-stage legend{font:700 16px/1.5 var(--sans);letter-spacing:0;margin:0 0 10px}
+.rv-decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#rv .rv-decisions button{padding:12px 9px;font-size:15px}
+#rv .rv-verdict{color:var(--deep);font-weight:700}
+#rv .rv-conflict{padding:12px 16px;background:#fff4dc;color:#714605;border-radius:8px}
+#rv .rv-read{gap:22px 32px;margin-bottom:30px}
+.rv-read>div{padding:16px 0 0;border-top:1px solid var(--line)}
+#rv #rv-merge-feedback{margin:15px 0;font-weight:700;color:var(--deep)}
+#rv .scroll{margin:18px 0}
+#rv .rv-grid .scroll th{min-width:78px}
+#rv .scroll th,#rv .scroll td{padding:10px 13px}
+#rv progress{margin-top:10px}
+#rv .pager{margin:32px 0 0;flex-wrap:wrap}
+#rv .pager .textlink:last-child{flex-direction:row}
+@media(max-width:850px){
+ #rv .rv-grid,#rv .rv-read{grid-template-columns:minmax(0,1fr)}
+ #rv .rv-nav a{padding:9px 12px;font-size:15px}
+}
+@media(max-width:560px){
+ #rv .rv-nav{gap:6px;margin-bottom:25px}
+ #rv .rv-nav a{padding:9px;gap:5px;font-size:14px}
+ #rv .rv-nav span{width:21px;height:21px}
+ #rv .rv-decisions{grid-template-columns:1fr}
+ #rv .rv-row{gap:8px}
+ #rv .button{padding:11px 14px}
+ #rv .rv-row label{width:100%}
+ #rv .rv-fields select{font-size:16px}
+}
+@media print{
+ #rv .rv-nav,#rv .pager{display:none}
+ #rv .rv-grid{display:block}
+ #rv table{font-size:9pt}
+ #rv .scroll td,#rv .scroll th{min-width:0;padding:5px}
+}
+
+#rv .rv-bars{margin:20px 0}
+#rv .rv-bar{display:grid;grid-template-columns:minmax(95px,34%) 1fr 18px;gap:12px;align-items:center;font-size:15px;line-height:1.3;margin:10px 0}
+#rv .rv-bar i{background:#b079bb;display:block;height:14px;border-radius:0 4px 4px 0}
+#rv .rv-bar:last-child i{background:var(--deep)}

@@ -4,7 +4,18 @@ const root=document.documentElement.dataset.root, route=document.documentElement
 const train='free-rwe-resources/train-the-trainer', commons='https://www.als.net/arc/data-commons/', forge='https://alstdi.github.io/RegistryForgeALS/', contact='mailto:dboyce@als.net';
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uniq=l=>Array.from(new Set(l));
-const url=p=>/^(https?:|mailto:|#)/.test(p)?p:root+(p?p+'/':'');
+const inBook=!!window.alsBook;
+const url=p=>/^(https?:|mailto:|#)/.test(p)?p:inBook?'?page='+p:root+(p?p+'/':'');
+const queryUrl=(p,value)=>url(p)+(inBook?'&':'?')+'q='+encodeURIComponent(value);
+const assetUrl=path=>inBook?window.alsBook.asset('assets/'+path):root+'assets/'+path;
+// Exports should point to public resources even when generated from a local file.
+function publicUrl(path){
+ const u=new URL(path,location.href);
+ if(!inBook||!u.searchParams.has('page'))return u.href;
+ const page=u.searchParams.get('page');
+ u.searchParams.delete('page');
+ return 'https://alstdi.github.io/ALS-RWE/'+(page?page+'/':'')+u.search+u.hash
+}
 const nav=[['','Home'],['research','Our research'],['training','Training'],['tools','Tools & data'],['ecosystem','ALS/MND ecosystem'],['select-publications','Publications']];
 const shapes={
  arrow:'M4 12h16m-6-6 6 6-6 6',up:'M5 19 19 5M6 5h13v13',back:'M20 12H4m6 6-6-6 6-6',
@@ -26,13 +37,18 @@ const shapes={
 function icon(n,size=19){return `<svg class="icon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${shapes[n]}"/></svg>`}
 function link(p,label,cls='textlink',ic='arrow'){return `<a class="${cls}" href="${safe(url(p))}">${safe(label)}${ic?icon(p.startsWith('https:')?'up':ic,17):''}</a>`}
 const button=(p,t,alt=false)=>link(p,t,'button'+(alt?' alt':''));
-const logo=`<a class="logo" aria-label="ALS Therapy Development Institute, Real World Evidence home" href="${url('')}"><img src="${root}assets/ALSTDI-logo-stacked-color.png" alt="ALS Therapy Development Institute" width="88" height="68"></a>`;
-const group=p=>p.startsWith(train)||p.startsWith('training')||['glossary','free-rwe-resources','stardustt-approach','teaching','cohort-discovery'].includes(p)?'training':['ga4gh','als-tdi-omop-data-set','omop-2026-refresh','sql-lab','cohort-lab','case-lab','worksheets','planner','readiness','data-guide','trial-data','pilot','file-lab'].includes(p)?'tools':['mapping','risk-factors-vs-population','about','case-study'].includes(p)?'research':p;
+const logo=`<a class="logo" aria-label="ALS Therapy Development Institute, Real World Evidence home" href="${url('')}"><img src="${assetUrl('ALSTDI-logo-stacked-color.png')}" alt="ALS Therapy Development Institute" width="88" height="68"></a>`;
+const group=p=>p.startsWith(train)||p.startsWith('training')||[
+ 'glossary','free-rwe-resources','stardustt-approach','teaching','cohort-discovery','offline','case-study',
+ 'sql-lab','cohort-lab','case-lab','worksheets','planner','readiness','data-guide','trial-data','pilot',
+ 'file-lab','signal-lab','scoping-review'].includes(p)?'training':
+ ['ga4gh','als-tdi-omop-data-set','omop-2026-refresh','regulatory','cdisc','guid'].includes(p)?'tools':
+ ['mapping','risk-factors-vs-population','about'].includes(p)?'research':p;
 function frame(){
- $('#head').innerHTML=`<div class="wrap bar">${logo}<nav id="nav" aria-label="Main">${nav.map(([p,l])=>`<a href="${url(p)}" ${group(route)===p?'aria-current="'+(route===p?'page':'true')+'"':''}>${l}</a>`).join('')}</nav>
- <div class="headtools"><button class="search" aria-label="Search site" aria-haspopup="dialog">${icon('search',21)}<span>Search</span></button>
+ $('#head').innerHTML=`<div class="wrap bar">${logo}<nav id="nav" aria-label="Main">${nav.map(([p,l])=>`<a href="${url(p)}" ${p==='training'?'class="train-tab"':''} ${group(route)===p?'aria-current="'+(route===p?'page':'true')+'"':''}>${p==='training'?icon('cap',20):''}${l}</a>`).join('')}</nav>
+ <div class="headtools"><a class="train-mobile" href="${url('training')}" ${group(route)==='training'?'aria-current="true"':''}>${icon('cap',18)}Training</a><button class="search" aria-label="Search site" aria-haspopup="dialog">${icon('search',21)}<span>Search</span></button>
  <button class="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu',25)}</button></div></div>`;
- $('#foot').innerHTML=`<div class="wrap"><div class="footgrid"><div>${logo}<p>Real world evidence resources from the ALS Therapy Development Institute, a nonprofit biotech dedicated to ending ALS.</p></div><div><strong>Explore</strong>${nav.slice(1).map(([p,l])=>link(p,l,'',false)).join('')}</div><div><strong>Quick links</strong>${[['ga4gh','ARC data dictionary'],['glossary','Glossary & FAQs'],['worksheets','Template library'],['teaching','For instructors'],['site-map','Site directory'],['about','Team & citation']].map(([p,l])=>link(p,l,'',false)).join('')}</div><div><strong>Research contacts</strong>${link(commons,'Request ARC data access','')}${link('https://www.als.net/','ALS TDI','')}${link(contact,'dboyce@als.net','',false)}</div></div>
+ $('#foot').innerHTML=`<div class="wrap"><div class="footgrid"><div>${logo}<p>Real world evidence resources from the ALS Therapy Development Institute, a nonprofit biotech dedicated to ending ALS.</p></div><div><strong>Explore</strong>${nav.slice(1).map(([p,l])=>link(p,l,'',false)).join('')}</div><div><strong>Quick links</strong>${[['ga4gh','ARC data dictionary'],['glossary','Glossary & FAQs'],['worksheets','Template library'],['teaching','For instructors'],['offline','Offline edition'],['site-map','Site directory'],['about','Team & citation']].map(([p,l])=>link(p,l,'',false)).join('')}</div><div><strong>Research contacts</strong>${link(commons,'Request ARC data access','')}${link('https://www.als.net/','ALS TDI','')}${link(contact,'dboyce@als.net','',false)}</div></div>
  <div class="credit">This work was supported in part by the Centers for Disease Control and Prevention, grant R01-TS000341. <span>Research and education only. This site does not provide medical advice.</span></div></div>`;
  const menu=$('.menu');
  function toggle(show){menu.setAttribute('aria-expanded',show);menu.innerHTML=icon(show?'close':'menu',25);$('#nav').classList.toggle('open',show)}
@@ -47,8 +63,8 @@ const section=(t,p='',l='')=>`<div class="sectionhead"><h2>${t}</h2>${p?link(p,l
 function card(p,ic,t,d){return `<a class="card" href="${safe(url(p))}"><div><span class="tile">${icon(ic,27)}</span>${icon(p.startsWith('http')?'up':'arrow',21)}</div><h3>${safe(t)}</h3><p>${safe(d)}</p></a>`}
 function cards(items,n=3){return `<div class="cards cols${n}">${items.map(a=>card(...a)).join('')}</div>`}
 const menuItems=[
- ['training','cap','Training','Learn the essentials of real world evidence through ALS case studies.'],
- ['tools','data','Tools & data','Find ARC data, browse variables and try interactive research tools.'],
+ ['training','cap','Training','Take ALS lessons and explore interactive labs using synthetic data only.'],
+ ['tools','data','Tools & data','Request ARC data access, cite the study and explore research tools.'],
  ['ecosystem','net','ALS/MND ecosystem','Find registries, research networks and data platforms worldwide.'],
  ['select-publications','book','Publications','Read papers and preprints, browse posters and watch talks.']
 ];
@@ -57,13 +73,13 @@ const work=[
  [forge,'code','Registry Forge','Our open-source pipeline organizes participant-shared medical records for review and creates OMOP tables and GA4GH Phenopackets.'],
  ['als-tdi-omop-data-set','list','Harmonizing ALS data','See how ALS TDI maps registry and laboratory data to OMOP, including work with Answer ALS and the Critical Path Institute.'],
  ['mapping','map','Geography and access to care','Explore travel to specialty care, environmental context and the work of ALS TDI and GeoALS.'],
- ['case-study','pulse','Digital measures of function','Compare movement, voice and self-reported function in a fictional case. Read how ARC investigators evaluate measures at home.'],
+ ['https://pubmed.ncbi.nlm.nih.gov/39707523/','pulse','Digital measures of function','Read how researchers studied upper limb movement using wearable accelerometers during daily life.'],
  ['https://www.mdaconference.org/abstract-library/a-large-real-world-study-of-serum-nfl-from-people-with-als-enrolled-in-the-arc-study/','flask','Biomarkers in blood','See how the ARC team compared neurofilament light measurements across platforms and followed individual participants over time.']
 ];
 const paths=[
  ['New to real world evidence','What can we learn from a medical record?', 'Follow a prescription from a clinician’s order to a pharmacy fill and the first reported dose. Learn which questions each record can answer.',[['training/evidence','Begin lesson 1'],['glossary','Look up a term'],['case-study','See a worked case']]],
- ['Researchers','Can the data answer my research question?', 'Define an ALS outcome, find the right records and test cohort rules on fictional data.',[['planner','Plan a study'],['ga4gh','Find ARC variables'],['sql-lab','Open the SQL lab'],['cohort-discovery','Cohort Discovery'],['als-tdi-omop-data-set','Review the OMOP release']]],
- ['Educators','How can I teach this to my team?', 'Lead a case discussion, download instructor slides and check how learners interpret a changing denominator.',[['teaching','Open the teaching guide'],[train+'/slides','Get the slides'],['worksheets','Use a worksheet']]]
+ ['Researchers','Can the data answer my research question?', 'Find ARC variables, check the release you need and plan how to link data across studies.',[['tools','Request ARC access'],['ga4gh','Find ARC variables'],['guid','Plan record linkage'],['cdisc','Map trial data'],['als-tdi-omop-data-set','Review the OMOP release']]],
+ ['Educators','How can I teach this to my team?', 'Lead a case discussion, download instructor slides and check how learners interpret a changing denominator.',[['teaching','Open the teaching guide'],[train+'/slides','Get the slides'],['worksheets','Use a worksheet'],['offline','Offline teaching edition']]]
 ];
 function rolePanel(){
  return `<div class="roles"><div class="buttons" role="tablist" aria-label="Find your starting point">${paths.map(([label],i)=>`<button role="tab" id="path-${i}" data-path="${i}" aria-controls="pathPanel" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${label}</button>`).join('')}</div><div id="pathPanel" role="tabpanel" tabindex="0" aria-labelledby="path-0"></div></div>`
@@ -91,14 +107,15 @@ function home(){
  <h1>Real world evidence<br><span>in ALS research</span></h1>
  <p>Explore how the ALS Therapy Development Institute uses health records, participant reports and digital measures to understand how ALS progresses.</p>
  <div class="row">${button('training','Start learning')}${button('research','Explore our research',true)}</div></div></div></section>
+ <div class="wrap home-geo">${geoFeature()}</div>
  <section class="wrap block">${section('Explore the hub','site-map','View all resources')}${cards(menuItems,4)}</section>
  <section class="tint"><div class="wrap block">${section('Find your starting point')}${rolePanel()}</div></section>
  <section class="wrap block">${section('Featured research','select-publications','All publications')}${D.papers.slice(0,2).map(p=>paper(p)).join('')}</section>
  <section class="wrap callout"><div><div class="kicker">ALS Research Collaborative</div><h2>Which ARC data fit your study?</h2><p>Compare the survey and OMOP data dictionaries, check the available measures and learn how researchers can request access.</p></div>${button('ga4gh','Explore ARC data')}</section>`
 }
 function research(){
- return intro('Our research','What we’re working on','Our teams study how amyotrophic lateral sclerosis (ALS) changes between clinic visits. We compare participant reports with health records, digital measures and laboratory results.',`<div class="row">${link('about','Meet the team')}${link('select-publications','Browse our publications')}${link(contact,'Contact the research team')}</div>`)+
- `<div class="wrap block">${cards(work)}<div class="spacer"></div>${section('From a research question to a study')}${cards([['case-study','book','What changes first?','Read a fictional ARC-style participant profile and examine conflicting signals.'],['cohort-lab','chart','Who has follow-up?','Change time windows and see which fictional records remain.'],['training/capstone','cap','What could we report?','Design a practical analysis of creatinine and functional change.']])}
+ return intro('Our research','What we’re working on','Our teams study how amyotrophic lateral sclerosis (ALS) changes between clinic visits. We compare participant reports with health records, digital measures and laboratory results.',`<div class="row">${link('about','Meet the team')}${link('select-publications','Browse our publications')}${link('regulatory','Regulatory precedents')}${link(contact,'Contact the research team')}</div>`)+
+ `<div class="wrap block">${cards(work)}<div class="spacer"></div>${geoFeature()}
  <div class="notice"><h3>Work with us</h3><p>For a collaboration, share your question, population and the measures you need. Please leave out personal health information.</p>${link(contact,'Email dboyce@als.net')}</div></div>`
 }
 function paper(p){
@@ -122,7 +139,7 @@ function bindFilter(data,fields,render,noun,exporter,onupdate){
  q.oninput=redraw;sels.forEach(s=>s.onchange=redraw);$('#clear').onclick=()=>{q.value='';sels.forEach(s=>s.selectedIndex=0);redraw();q.focus()};redraw();
 }
 function publications(){
- return intro('Publications','Publications & presentations','Selected journal articles, preprints, posters and talks from ALS TDI investigators and collaborators. Preprints have not completed peer review.',`<div class="row">${link('https://www.als.net/als-research/publications/','All ALS TDI publications')}${link('stardustt-approach','STARDUSTT white paper')}</div>`)+
+ return intro('Publications','Publications & presentations','Selected journal articles, preprints, posters and talks from ALS TDI investigators and collaborators. Preprints have not completed peer review.',`<div class="row">${link('https://www.als.net/als-research/publications/','All ALS TDI publications')}${link('stardustt-approach','STARDUSTT white paper')}${link('scoping-review','Plan a scoping review')}</div>`)+
  `<div class="wrap block">${filterbar('Search titles, authors or journals',[['All formats',uniq(D.papers.map(p=>p.kind))],['All topics',uniq(D.papers.map(p=>p.topic))]],'Export citations (CSV)')}<div class="row space">${link('https://scholar.google.com/citations?hl=en&user=GNWikhkAAAAJ','Danielle Boyce on Google Scholar')}${link('https://scholar.google.com/citations?user=c6s1O5IAAAAJ&hl=en','Fernando Vieira on Google Scholar')}</div></div>`
 }
 function pubEvents(){bindFilter(D.papers,['kind','topic'],a=>a.map(paper).join(''),'works',a=>csv('ALS-TDI-publications.csv',[Object.keys(a[0]),...a.map(p=>Object.values(p))]))}
@@ -132,7 +149,7 @@ let done=[];
 try{done=JSON.parse(localStorage.getItem(progressKey)||'[]').filter(id=>D.lessons.some(x=>x.id===id))}catch{}
 function saveProgress(){try{localStorage.setItem(progressKey,JSON.stringify(done))}catch{if($('#status'))$('#status').textContent+=' Progress could not be saved on this device.'}}
 const lessonUrl=l=>'training/'+l.id;
-const instructorLinks=[['cohort-discovery','Cohort Discovery'],[train,'OHDSI course'],[train+'/syllabus','Syllabus'],[train+'/feasibility-first','Feasibility First'],[train+'/slides','Slide decks & kits'],[train+'/resources','Notebooks & downloads'],['teaching','Teaching guide']];
+const instructorLinks=[['cohort-discovery','Cohort Discovery'],[train,'OHDSI course'],[train+'/syllabus','Syllabus'],[train+'/feasibility-first','Feasibility First'],[train+'/slides','Slide decks & kits'],[train+'/resources','Notebooks & downloads'],['teaching','Teaching guide'],['offline','Offline teaching edition']];
 const rowLinks=links=>`<div class="row">${links.map(a=>link(...a)).join('')}</div>`;
 const anchoredLink=(p,t)=>`<a class="textlink" href="${safe(p)}">${safe(t)} ${icon('arrow',16)}</a>`;
 const minEc=(anchor,t)=>anchoredLink(url('ecosystem')+'#'+anchor,t);
@@ -140,11 +157,15 @@ const filesFor={'access-review':'voice','site-audit':'respiratory','breathing':'
 const worksheetFor={'evidence':'protocol','priorities':'outcome','sources':'request','timeline':'protocol','phenotype':'validation','cognition':'nlp','function':'followup','breathing':'pilot','capture':'files','harmonization':'mapping','linkage':'linkage','genetics':'schema','digital':'files','exposures':'sdoh','follow-up':'followup','comparisons':'comparison','communication':'summary','access-review':'amendment','site-audit':'multisite','note-validation':'nlp','trial-reuse':'cdisc','social-context':'sdoh','schema-checks':'schema','model-validation':'model','implementation':'implementation','capstone':'methods'};
 function training(){
  const current=D.lessons.find(l=>!done.includes(l.id));
- return intro('Training','Real world evidence training for ALS','Follow a question from a clinic record to a study result. Each lesson includes a worked example, a practice task, a knowledge check and sources. You only need a web browser.',`<div class="row">${button(current?lessonUrl(current):'training/capstone',current?(done.length?'Continue learning':'Start lesson 1'):'Review capstone')}${link('cohort-discovery','Cohort Discovery')}${minEc('journeys','Study guides')}${link('#instructors','Teach a session')}${link('glossary','Glossary & FAQs')}</div>`)+
+ return intro('Training','Real world evidence training for ALS','Follow a question from a clinic record to a study result. Each lesson includes a worked example, a practice task, a knowledge check and sources. You only need a web browser.',`<div class="row">${button(current?lessonUrl(current):'training/capstone',current?(done.length?'Continue learning':'Start lesson 1'):'Review capstone')}${link('#labs','Interactive labs')}${link('#study-practice','Planning & reviews')}${link('worksheets','Templates')}${link('offline',inBook?'Teaching plans':'Offline edition')}${link('glossary','Glossary & FAQs')}</div>`)+
  `<div class="wrap block"><div class="split"><aside><div class="sidebox"><div class="kicker">Your progress</div><h3>${done.length} of ${D.lessons.length} lessons</h3><progress max="${D.lessons.length}" value="${done.length}"></progress><p>About ${D.lessons.reduce((s,l)=>s+l.minutes,0)} minutes total. Progress is stored only in this browser.</p>${done.length?'<button id="resetLearn" class="clear">Reset progress</button>':''}</div>
- <div class="sidetoc"><strong>Course outline</strong>${uniq(D.lessons.map(l=>l.track)).map((t,i)=>link('#track'+i,t,'',false)).join('')}${link('#labs','Practice labs','',false)}${link('pilot','90-day pilot','',false)}${link('worksheets','Template library','',false)}${link('#instructors','For instructors','',false)}${link('free-rwe-resources','Further learning','',false)}</div></aside>
+ <div class="sidetoc"><strong>Course outline</strong>${uniq(D.lessons.map(l=>l.track)).map((t,i)=>link('#track'+i,t,'',false)).join('')}${link('#labs','Practice labs','',false)}${link('scoping-review','Scoping review toolkit','',false)}${link('#study-practice','Study planning','',false)}${link('pilot','90-day pilot','',false)}${link('worksheets','Template library','',false)}${link('#instructors','For instructors','',false)}${link('offline','Offline edition','',false)}${link('free-rwe-resources','Further learning','',false)}</div></aside>
  <div>${uniq(D.lessons.map(l=>l.track)).map((t,i)=>`<section class="track" id="track${i}"><h2>${t}</h2>${D.lessons.filter(l=>l.track===t).map(l=>`<a class="lessonrow" href="${url(lessonUrl(l))}"><span class="num ${done.includes(l.id)?'complete':''}">${done.includes(l.id)?'<span class="sr">Completed</span>'+icon('check'):String(D.lessons.indexOf(l)+1).padStart(2,'0')}</span><strong>${safe(l.title)}</strong><small>${l.minutes} min</small>${icon('arrow')}</a>`).join('')}</section>`).join('')}</div></div>
- <section id="labs">${section('Practice with synthetic data','cohort-discovery','Cohort Discovery guide')}${cards(labs,4)}</section><section class="notice" id="instructors"><h2>For instructors</h2><p>Use the one-hour ALS lesson or teach the full OHDSI and OMOP series. Download slides, exercises, quizzes and notebooks by session.</p>${rowLinks(instructorLinks)}</section></div>`
+ <section id="labs">${section('Interactive labs','cohort-discovery','Cohort Discovery guide')}
+ <p><strong>Synthetic data only.</strong> Practice with invented records and generated signals. The examples are independent of ARC and cannot be used to estimate study results.</p>${cards(labs)}</section>
+ <section id="study-practice" class="train-sessions">${section('Plan a study or review','worksheets','Template library')}
+ <p>Use synthetic data only for these activities. Save a blank template to reuse the structure in an approved workspace.</p>${cards(planning)}</section>
+ <section class="notice" id="instructors"><h2>For instructors</h2><p>Use the one-hour ALS lesson or teach the full OHDSI and OMOP series. Download slides, exercises, quizzes and notebooks by session.</p>${rowLinks(instructorLinks)}</section></div>`
 }
 function lesson(l){
  const i=D.lessons.indexOf(l),last=i===D.lessons.length-1;
@@ -153,7 +174,7 @@ function lesson(l){
  <div class="practice"><div class="kicker">Practice · Synthetic data only</div><p>${safe(l.exercise)}</p><details><summary>Show a worked answer</summary><p>${safe(l.solution)}</p></details></div>
  <form id="quiz"><fieldset><legend>Knowledge check</legend><p>${safe(l.question)}</p>${l.options.map((o,j)=>`<label class="choice"><input type="radio" name="choice" value="${j}" required> ${safe(o)}</label>`).join('')}</fieldset>
  <button class="button">Check answer</button><div id="feedback" aria-live="polite"></div></form>
- <div class="row">${worksheetFor[l.id]?anchoredLink(wsUrl(worksheetFor[l.id]),'Practice worksheet'):''}${filesFor[l.id]?anchoredLink(fileUrl(filesFor[l.id]),'Inspect example files'):''}${['implementation','breathing','capstone'].includes(l.id)?link('pilot','90-day pilot'):''}${D.journeys.filter(j=>j[5]===l.id).map(j=>minEc('guide-'+j[0],'Study guide')).join('')}</div>
+ <div class="row">${['digital','function','access-review'].includes(l.id)?link('signal-lab','Try the audio & wearable lab'):''}${['evidence','sources','communication','capstone'].includes(l.id)?link('scoping-review','Scoping review toolkit'):''}${['trial-reuse','comparisons','evidence','genetics'].includes(l.id)?link('regulatory','Regulatory precedents'):''}${['linkage','access-review'].includes(l.id)?link('guid','GUID reference'):''}${['trial-reuse','harmonization'].includes(l.id)?link('cdisc','CDISC to OMOP'):''}${worksheetFor[l.id]?anchoredLink(wsUrl(worksheetFor[l.id]),'Practice worksheet'):''}${filesFor[l.id]?anchoredLink(fileUrl(filesFor[l.id]),'Inspect example files'):''}${['implementation','breathing','capstone'].includes(l.id)?link('pilot','90-day pilot'):''}${D.journeys.filter(j=>j[5]===l.id).map(j=>minEc('guide-'+j[0],'Study guide')).join('')}</div>
  <h3>Sources & further reading</h3><ul>${l.sources.map(s=>`<li>${link(s.url,s.label)}</li>`).join('')}</ul>
  <div id="status" role="status">${done.includes(l.id)?'Lesson completed in this browser.':''}</div>
  <div class="pager">${link(i?lessonUrl(D.lessons[i-1]):'training',i?'Previous lesson':'Course outline','textlink','back')}${button(last?'training':lessonUrl(D.lessons[i+1]),last?'Back to training':'Next lesson')}</div></article></section>`
@@ -171,24 +192,19 @@ function glossary(){
 function glossaryEvents(){
  function show(faq){$$('.tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===faq));
  $('#terms').innerHTML=filterbar(faq?'Search questions and answers':'Search terms and definitions',faq?[]:[['All topics',uniq(D.glossary.map(e=>e.category))]],faq?'Download FAQs (CSV)':'Download terms (CSV)');
- if(faq)bindFilter(D.faq,[],l=>l.map(r=>`<details><summary>${safe(r.question)}</summary><p>${safe(r.answer)}</p>${link('training/'+r.lesson,'Read the lesson and sources')}</details>`).join(''),'questions',rows=>csv('ALS-questions.csv',[['Question','Answer','Lesson and sources','Training scope'],...rows.map(r=>[r.question,r.answer,new URL(url('training/'+r.lesson),location.href).href,'Synthetic data only for exercises'])]));
+ if(faq)bindFilter(D.faq,[],l=>l.map(r=>`<details><summary>${safe(r.question)}</summary><p>${safe(r.answer)}</p>${link('training/'+r.lesson,'Read the lesson and sources')}</details>`).join(''),'questions',rows=>csv('ALS-questions.csv',[['Question','Answer','Lesson and sources','Training scope'],...rows.map(r=>[r.question,r.answer,publicUrl(url('training/'+r.lesson)),'Synthetic data only for exercises'])]));
  else bindFilter(D.glossary,['category'],l=>table(['Term','Meaning','Topic'],l.map(r=>[r.term,r.meaning,r.category])),'terms',l=>csv('ALS-glossary.csv',[['Term','Meaning','Topic'],...l.map(r=>[r.term,r.meaning,r.category])]))}
  $$('.tabs button').forEach((b,i)=>b.onclick=()=>show(i));show(location.hash==='#faq'?1:0);
 }
-const labs=[['cohort-lab','chart','Cohort explorer','Build Table 1 and a cohort flow diagram as you change eligibility and follow-up.'],['sql-lab','code','SQL lab','Query synthetic ALS records in a live SQLite database.'],['file-lab','list','File & field lab','Inspect source files, review unmapped records and estimate storage needs.'],['case-lab','paper','Clinical notes lab','Distinguish planned care, negated findings and actual events.']];
-const resources=[['ga4gh','data','ARC access & dictionaries','Request access and search the survey and OMOP field lists.'],['als-tdi-omop-data-set','list','ARC in OMOP','Read version 0.2.0 release notes, mappings and limitations.'],[forge,'code','Registry Forge','Explore the open-source pipeline for participant-shared health records.'],['mapping','map','Geography & GIS','Explore ARC maps and environmental health data sources.'],['data-guide','paper','Files, mapping & quality','Trace clinical records, genomic files and digital measures from source to analysis.'],['trial-data','flask','Trials & external comparisons','Review CDISC formats and assess whether two ALS cohorts can be compared.']];
-const planning=[['pilot','clock','90-day pilot','Check local and central access options, define responsibilities and test a study of ventilation records.'],['planner','list','Study planner','Build a feasibility plan with an editable budget and timeline.'],['readiness','net','STARDUSTT assessment','Review nine questions about your team’s readiness to work with OMOP.'],['worksheets','paper','Template library','Edit or download worksheets for grants, data requests, mapping and reporting.']];
-function toolsPage(){
- return intro('Tools & data','Tools & data','Find the right data for an ALS question, check what is available and practice an analysis. The labs use synthetic data only.',rowLinks([['#access','Find data'],['#practice','Try a lab'],['#plan','Plan a study'],[train+'/tools','Companion tools']]))+
- `<div class="wrap block"><section id="access">${section('Find and understand data')}${cards(resources)}</section><section id="practice" class="space">${section('Practice with synthetic data','cohort-discovery','Cohort Discovery guide')}${cards(labs,4)}</section><section id="plan" class="space">${section('Plan a study')}${cards(planning,4)}</section><section class="notice"><h2>Find a research resource</h2><p>Compare data sources, plan a study around an ALS research question or prepare a literature search.</p><div class="row">${minEc('directory','Compare resources')}${link('cohort-discovery','Cohort Discovery')}${minEc('journeys','Study guides')}${minEc('literature','Find literature')}${minEc('opportunities','Funding & venues')}</div></section></div>`
-}
+const labs=[['cohort-discovery','scope','Cohort Discovery','Follow a case definition from the first code to the final analysis. Compare your results with an answer key.'],['cohort-lab','chart','Cohort explorer','Build Table 1 and a cohort flow diagram as you change eligibility and follow-up.'],['sql-lab','code','SQL lab','Query synthetic ALS records in a live SQLite database.'],['file-lab','list','File & field lab','Inspect source files, review unmapped records and estimate storage needs.'],['signal-lab','pulse','Audio & wearable lab','Listen to a generated tone and inspect simulated wrist motion. See how clipping and gaps change a measurement.'],['case-lab','paper','Clinical notes lab','Distinguish planned care, negated findings and actual events.']];
+const planning=[['scoping-review','search','Scoping review toolkit','Write a protocol, plan a search and practice screening. Map the evidence by study and report.'],['case-study','book','One case, three measures','Examine a fictional timeline of speech, movement and self-reported function. Decide which visits can be compared.'],['pilot','clock','90-day pilot','Check local and central access options, define responsibilities and test a study of ventilation records.'],['planner','list','Study planner','Build a feasibility plan with an editable budget and timeline.'],['readiness','net','STARDUSTT assessment','Review nine questions about your team’s readiness to work with OMOP.'],['worksheets','paper','Template library','Edit or download worksheets for grants, data requests, mapping and reporting.']];
 function table(cols,rows){return `<div class="scroll"><table><thead><tr>${cols.map(h=>`<th scope="col">${safe(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${safe(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function dictionary(){
- return intro('Tools & data','ARC data access & dictionaries','The ALS Research Collaborative (ARC) collects information directly from participants. Use this guide to check what you need before requesting the data.',`<div class="row">${button(commons,'Request ARC data access')}${link('als-tdi-omop-data-set','OMOP release notes')}${link('https://www.youtube.com/watch?v=QrNcJS_XeMA','Watch the demo')}</div>`,'tools')+
+ return intro('Tools & data','ARC data access & dictionaries','The ALS Research Collaborative (ARC) collects information directly from participants. Use this guide to check what you need before requesting the data.',`<div class="row">${button(arcForm,'Request ARC data access')}${link(arcDoi,'ARC DOI 10.71944/C3NA-9124')}${link('als-tdi-omop-data-set','OMOP release notes')}${link('https://www.youtube.com/watch?v=QrNcJS_XeMA','Watch the demo')}</div>`,'tools')+
  `<div class="wrap block"><h2>Before you request data</h2><div class="columns"><p>ARC Data Commons access is free for nonprofit and academic researchers. For-profit partners pay a system maintenance fee. Confirm the data use agreement, approved uses and available files with the ARC team.</p><p>Specify the population, version, months of follow-up and data types. A variable listed in a survey may be absent from the OMOP release. The dictionaries contain field names and descriptions only.</p></div>
  <div class="space" id="dictionary"><h2>Search the dictionaries</h2><div class="tabs"><button>ARC surveys</button><button>OMOP fields</button></div><div id="dict"></div></div>
- <div class="notice"><h3>GA4GH Connect workshop resources</h3><p>Explore the April 2026 Montréal workshop topics with a synthetic participant narrative, the registry pipeline and guidance for comparing versions.</p>${rowLinks([['case-study','Participant example'],[forge,'Registry Forge'],['omop-2026-refresh','2026 refresh']])}</div>
- <h3>How to cite ARC</h3><p>ALS Therapy Development Institute (2023). ALS Research Collaborative (ARC) [Data set]. ${link('https://doi.org/10.71944/C3NA-9124','doi:10.71944/C3NA-9124')}</p></div>`
+ <div class="notice"><h3>Working with an approved ARC release</h3><p>Review release notes and document how identifiers, measurements and dates are carried into your analysis. A field list describes the structure of data, without displaying individual records.</p>${rowLinks([['omop-2026-refresh','2026 refresh'],[forge,'Registry Forge ALS'],['guid','Record linkage'],['cdisc','CDISC to OMOP']])}</div>
+ <h3>How to cite ARC</h3><p>${arcCitation} ${link(arcDoi,'doi:10.71944/C3NA-9124')}</p></div>`
 }
 function dictionaryEvents(){
  function show(i){
@@ -203,8 +219,8 @@ function dictionaryEvents(){
 }
 
 function mapping(){
- return intro('Our research','Geography and ALS','Where people live affects how they reach care and which environmental data can be linked to their history. Explore the ALS TDI and GeoALS collaboration.',rowLinks([['https://www.geoals.org/','GeoALS'],['https://home-geoals.hub.arcgis.com/','GeoALS Hub'],['https://www.als.net/als-town-hall/view-all-archives/','GIS Town Hall · August 25, 2026']]),'research')+
- `<div class="wrap block"><h2 id="als-geospatial-story-map">Mapping the ARC cohort</h2><p class="measure">These draft slides illustrate different ways to describe the cohort. A county where many people have enrolled may have better recruitment or access to care. The maps cannot establish ALS incidence or individual exposure.</p>
+ return intro('Our research','Geography and ALS','Where people live affects how they reach care and which environmental data can be linked to their history. Explore the ALS TDI and GeoALS collaboration.',rowLinks([['https://www.geoals.org/','GeoALS'],['https://home-geoals.hub.arcgis.com/','GeoALS Hub'],['#geoals-town-hall','GeoALS Town Hall']]),'research')+
+ `<div class="wrap block">${geoFeature()}<h2 id="als-geospatial-story-map">Mapping the ARC cohort</h2><p class="measure">These draft slides illustrate different ways to describe the cohort. A county where many people have enrolled may have better recruitment or access to care. The maps cannot establish ALS incidence or individual exposure.</p>
  <div class="tabs" id="maps">${['Current residence','Residential history','Travel time','Neighborhoods','California','Colorado'].map((t,i)=>`<button data-map="${i}">${t}</button>`).join('')}</div><figure id="figure"></figure>
  ${rowLinks([['risk-factors-vs-population','ARC cohort geography'],['training/exposures','Exposure lesson'],['https://experience.arcgis.com/experience/d190038833ec4b8d8fb706cbb339fa02','GeoALS interactive mortality map']])}
  <section class="space" id="publicly-available-environmental-health-data"><h2>Environmental health data</h2><p>These selected US tools describe places. Check the geographic unit, coverage period and underlying indicator before using any layer in an ALS study.</p>${filterbar('Search by state, tool or organization',[['All scales',['National','State']]],'Export resources (CSV)')}</section>
@@ -213,11 +229,11 @@ function mapping(){
 }
 function mapEvents(){
  const pics=[['geospatial/story-map-space-today.jpg','County of residence reported at the time of the ARC snapshot.'],['geospatial/story-map-time-ever-lived.jpg','Counties in reported residential histories. One person may have lived in several counties.'],['risk-factors/arc-drive-time-to-clinics.png','Modeled drive times to ALS clinics. Travel estimates depend on clinic locations and route assumptions.'],['risk-factors/arc-tapestry-segments.png','Esri Tapestry groups characterize neighborhoods. Avoid assigning a neighborhood profile to an individual.'],['geospatial/story-map-calenviroscreen.jpg','CalEnviroScreen illustrates cumulative pollution burden at the census tract level.'],['geospatial/story-map-colorado-enviroscreen.jpg','Colorado EnviroScreen illustrates local differences across census block groups.']];
- function show(i){const [p,t]=pics[i];$$('[data-map]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#figure').innerHTML=`<a href="${root}assets/${p}"><img src="${root}assets/${p}" alt="${safe(t)}"></a><figcaption>${safe(t)} Select the image for the full-size figure.</figcaption>`}
+ function show(i){const [p,t]=pics[i];$$('[data-map]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#figure').innerHTML=`<a href="${assetUrl(p)}"><img src="${assetUrl(p)}" alt="${safe(t)}"></a><figcaption>${safe(t)} Select the image for the full-size figure.</figcaption>`}
  $$('[data-map]').forEach((b,i)=>b.onclick=()=>show(i));show(0);
  bindFilter(D.gis,[0],a=>a.map(r=>`<div class="gis">${link(r[4],r[2])}<span>${safe(r[3])}</span><small>${safe(r[1]||r[0])}</small></div>`).join(''),'resources',a=>csv('ALS-GIS.csv',[['Scale','State','Tool','Organization','URL'],...a.map(r=>r.slice(0,5))]));
 }
-const topSearch=[['cohort-discovery','Cohort Discovery','synthetic data only training case validation examples SQL ATLAS cohort flow Table 1'],['training','ALS training course','lessons learning exercises'],['ga4gh','ARC access & data dictionaries','survey request fields data commons'],['sql-lab','ALS SQL lab','practice data SQLite queries'],['select-publications','Publications & presentations','articles papers manuscripts preprints posters'],['glossary','Glossary & FAQs','terms definitions questions'],['ecosystem','ALS/MND ecosystem','networks research cohorts data'],['file-lab','File & field lab','samples CDISC digital biomarker VCF OMOP audit'],['worksheets','Template library','download blank forms editable guides and examples'],['pilot','90-day feasibility pilot','work plan NIV data access timeline'],[train+'/slides','Instructor slide decks','presentations pptx kits'],['mapping','Geography & GIS','GeoALS environmental health maps']];
+const topSearch=[['tools','ARC study access & DOI','Request study data form and citation 10.71944/C3NA-9124 ARC Data Commons'],[url('mapping')+'#geoals-town-hall','GeoALS Town Hall','GIS and ALS Research Mapping Place Exposure and Risk August 25 2026 recording','Our research'],['guid','GUIDs & record linkage','NeuroGUID NeuroSTAmP global unique identifiers biobank study linkage crosswalk'],['cdisc','CDISC to OMOP','SDTM conversion mapper ADaM trial mapping standards SQL SAS Python R'],['signal-lab','Audio & wearable lab','synthetic data only speech digital voice clipping waveform WAV movement accelerometer accelerometry missingness nonwear sensor wrist wearables'],['scoping-review','Scoping review toolkit','PRISMA ScR PCC review protocol JBI PubMed dual screening evidence map extraction records study reports'],['regulatory','ALS regulatory precedents','FDA EMA decisions approval withdrawal clinical trial biomarker evidence external controls tofersen Qalsody edaravone Radicava Relyvrio Albrioza AMX0035 NeuRx registry expanded access'],['offline','Offline teaching edition','workshop teaching plans class facilitator guide download one file HTML slides internet connection'],['cohort-discovery','Cohort Discovery','synthetic data only training case validation examples SQL ATLAS cohort flow Table 1'],['training','ALS training course','lessons learning exercises'],['ga4gh','ARC access & data dictionaries','survey request fields data commons'],['sql-lab','ALS SQL lab','practice data SQLite queries'],['select-publications','Publications & presentations','articles papers manuscripts preprints posters'],['glossary','Glossary & FAQs','terms definitions questions'],['ecosystem','ALS/MND ecosystem','networks research cohorts data'],['file-lab','File & field lab','samples CDISC digital biomarker VCF OMOP audit'],['worksheets','Template library','download blank forms editable guides and examples'],['pilot','90-day feasibility pilot','work plan NIV data access timeline'],[train+'/slides','Instructor slide decks','presentations pptx kits'],['mapping','Geography & GIS','GeoALS environmental health maps']];
 function searchEvents(){
  const dialog=$('#searchBox');
  dialog.innerHTML=`<form method="dialog"><label class="field">${icon('search',22)}<input id="searchQ" autofocus type="search" placeholder="Search lessons, projects, tools and papers" aria-label="Search all resources"></label><button class="menu close" aria-label="Close search">${icon('close',23)}</button></form><div id="suggest"></div>`;
@@ -225,16 +241,16 @@ function searchEvents(){
  let index=[...topSearch,...Object.entries(D.index).filter(([p])=>p&&!topSearch.some(x=>x[0]===p)).map(([p,[t,d]])=>[p,t,d]),
  ...ecosystemViews.map(([k,n,d])=>[url('ecosystem')+'#'+k,'ALS/MND · '+n,d,'Interactive ecosystem']),
  ...D.journeys.map(([k,n,q,ids,d])=>[url('ecosystem')+'#guide-'+k,n,q+' '+d,'Study guide']),
- ...fieldLabLibrary.map((r,i)=>[fileUrl(fileKeys[i]),r.short+' · '+r.kind,r.topic+' '+r.story,'File lab']),
- ...planSheets.map(r=>[wsUrl(r.id),r.title,[r.category,r.summary,...r.items.flat()].join(' '),'Template']),
+ ...fieldLabLibrary.map((r,i)=>[fileUrl(fileKeys[i]),r.short+' · '+r.kind,r.topic+' '+r.story,'Training · Synthetic data only']),
+ ...planSheets.map(r=>[wsUrl(r.id),r.title,[r.category,r.summary,...r.items.flat()].join(' '),'Training · Template']),
  ...D.papers.map(r=>[r.url,r.title,[r.authors,r.year,r.topic,r.venue,r.summary].join(' '),'Publication · '+r.year]),
  ...D.ecosystem.map(r=>[url('ecosystem')+'#resource-'+r.id,r.name,[r.description,r.category,r.region,...r.topics].join(' '),r.description?'Ecosystem profile':'Directory lead']),
- ...D.glossary.map(r=>[url('glossary')+'?q='+encodeURIComponent(r.term),r.term,r.meaning,'Glossary']),
- ...D.faq.map(r=>[url('glossary')+'?q='+encodeURIComponent(r.question)+'#faq',r.question,r.answer,'FAQ']),
- ...D.cdm.map(r=>[url('ga4gh')+'?q='+encodeURIComponent(r[1])+'#omop',r[1],r[0],'OMOP dictionary · '+r[0]]),
- ...D.survey.map(r=>[url('ga4gh')+'?q='+encodeURIComponent(r[1]),r[1],r[0],'ARC dictionary · '+r[0]])];
+ ...D.glossary.map(r=>[queryUrl('glossary',r.term),r.term,r.meaning,'Glossary']),
+ ...D.faq.map(r=>[queryUrl('glossary',r.question)+'#faq',r.question,r.answer,'FAQ']),
+ ...D.cdm.map(r=>[queryUrl('ga4gh',r[1])+'#omop',r[1],r[0],'OMOP dictionary · '+r[0]]),
+ ...D.survey.map(r=>[queryUrl('ga4gh',r[1]),r[1],r[0],'ARC dictionary · '+r[0]])];
  const show=()=>{const text=q.value.trim(),all=text?index.filter(([,t,d])=>matches(t+' '+d,text)).sort((a,b)=>Number(matches(b[1],text))-Number(matches(a[1],text))):topSearch;
- out.innerHTML=`<div class="searchlabel" role="status">${text?(all.length>60?'First 60 of ':'')+all.length+' results':'Quick links'}</div>`+all.slice(0,60).map(([p,t,d,g])=>`<a href="${safe(p.includes('?')||p.includes('#')?p:url(p))}"><span><small>${safe(g||nav.find(x=>x[0]===group(p))?.[1]||'Resource')}</small>${safe(t)}</span>${icon('arrow')}</a>`).join('')+(!all.length?'<p>Try “ALSFRS-R”, “wearables” or “data access”.</p>':'')};
+ out.innerHTML=`<div class="searchlabel" role="status">${text?(all.length>60?'First 60 of ':'')+all.length+' results':'Quick links'}</div>`+all.slice(0,60).map(([p,t,d,g])=>`<a href="${safe(p.includes('?')||p.includes('#')?p:url(p))}"><span><small>${safe(g||(group(p)==='training'?'Training · Synthetic exercises':nav.find(x=>x[0]===group(p))?.[1])||'Resource')}</small>${safe(t)}</span>${icon('arrow')}</a>`).join('')+(!all.length?'<p>Try “ALSFRS-R”, “wearables” or “data access”.</p>':'')};
  const open=()=>{q.value='';show();dialog.showModal();q.focus()};
  $('.search').onclick=open;q.oninput=show;dialog.onclick=e=>{if(e.target.closest('a')||e.target===dialog)dialog.close()};
  q.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();dialog.close();return}if(['Enter','ArrowDown'].includes(e.key)){e.preventDefault();let a=$('a',out);if(a)e.key==='Enter'?a.click():a.focus()}};
@@ -253,16 +269,21 @@ function article(){
  const toc=$$('h2',a);const list=toc.length>1?'<strong>On this page</strong>'+toc.map(h=>link('#'+h.id,h.textContent,'',false)).join(''):'';
  $$('table',a).forEach(t=>{let s=document.createElement('div');s.className='scroll';t.before(s);s.append(t)});
  $$('a[target="_blank"]',a).forEach(b=>b.rel='noopener noreferrer');
- const extra=folder?instructorLinks:path==='research'?[['research','Research overview'],['select-publications','Publications'],['ga4gh','ARC access']]:[['training','Training'],['tools','Tools & data'],['glossary','Glossary & FAQs']];
+ const extra=folder?instructorLinks:path==='tools'?[['tools','ARC access & DOI'],['ga4gh','Data dictionaries'],['cdisc','CDISC to OMOP'],['guid','GUIDs & linkage'],['regulatory','Regulatory precedents']]:path==='research'?[['research','Research overview'],['select-publications','Publications'],['ga4gh','ARC access']]:[['training','Training'],['tools','Tools & data'],['glossary','Glossary & FAQs']];
  return intro(label,title,'','',path)+`<div class="wrap block split"><aside><div class="sidetoc">${list}<strong>${folder?'Instructor materials':'Related resources'}</strong>${extra.filter(([p])=>p!==route).map(l=>link(...l)).join('')}<button class="textlink print" onclick="window.print()">Print this page</button></div></aside><article class="reading" id="guide">${a.innerHTML}</article></div>`
 }
 function boot(){
+ if(route==='tools'&&['#practice','#plan'].includes(location.hash)){
+  location.replace(url('training')+(location.hash==='#practice'?'#labs':'#study-practice'));return
+ }
  frame();searchEvents();
  const l=D.lessons.find(l=>lessonUrl(l)===route);
  const screens={
  '':[home,roleEvents],research:[research],training:[training,()=>{if($('#resetLearn'))$('#resetLearn').onclick=()=>{if(confirm('Clear completed lessons in this browser?')){done=[];saveProgress();location.reload()}}}],
- 'select-publications':[publications,pubEvents],glossary:[glossary,glossaryEvents],ecosystem:[ecosystem,ecoEvents],tools:[toolsPage],ga4gh:[dictionary,dictionaryEvents],mapping:[mapping,mapEvents],'site-map':[sitemap,sitemapEvents],
- 'sql-lab':[()=>intro('Tools & data','ALS SQL lab','Run queries on fictional ALS records and inspect the results. All calculations stay in your browser. Use fictional records only.','','tools')+'<div class="wrap block"><div id="sqlLab" aria-live="polite">Loading SQLite…</div></div>',()=>{const s=document.createElement('script');s.src=root+'assets/lab/lab.js?v=synthetic';s.onload=()=>window.openSqlLab();s.onerror=()=>$('#sqlLab').textContent='The lab could not load. Check your connection and reload.';document.body.appendChild(s)}],
+ 'select-publications':[publications,pubEvents],glossary:[glossary,glossaryEvents],ecosystem:[ecosystem,ecoEvents],tools:[toolsPage,toolsEvents],guid:[article,guidEvents],cdisc:[article,cdiscEvents],ga4gh:[dictionary,dictionaryEvents],mapping:[mapping,mapEvents],'site-map':[sitemap,sitemapEvents],
+ 'sql-lab':[()=>intro('Training','ALS SQL lab','Run queries on fictional ALS records and inspect the results. All calculations stay in your browser. Use fictional records only.','','training')+'<div class="wrap block"><div id="sqlLab" aria-live="polite">Loading SQLite…</div></div>',()=>{if(inBook){window.openSqlLab();return}const s=document.createElement('script');s.src=root+'assets/lab/lab.js?v=synthetic';s.onload=()=>window.openSqlLab();s.onerror=()=>$('#sqlLab').textContent='The lab could not load. Check your connection and reload.';document.body.appendChild(s)}],
+ 'signal-lab':[signalsLab,signalsEvents],regulatory:[precedentsPage,precedentsEvents],
+ 'scoping-review':[reviewPage,reviewEvents],offline:[teachingPage,teachingEvents],
  ...window.toolPages,'file-lab':[fileLab,fileLabEvents],
  planner:[()=>planner(),()=>plannerEvents()],worksheets:[()=>templates(),()=>templatesEvents()]
  };

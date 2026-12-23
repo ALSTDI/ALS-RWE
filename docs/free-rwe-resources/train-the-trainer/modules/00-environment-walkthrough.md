@@ -60,7 +60,7 @@ library(Hades)
 
 ---
 
-Participants who are new to Git or to a terminal can use the [GitHub Starter Kit](https://www.boycedatascience.com/github-starter-kit){target="_blank"} and the [Command Line Starter Kit](https://www.boycedatascience.com/command-line-starter-kit){target="_blank"} before the session.
+Review [GitHub basics](https://docs.github.com/en/get-started/start-your-journey/hello-world) and the [command line introduction](https://docs.github.com/en/get-started/using-git/about-git) before the session.
 
 ## :material-checkbox-multiple-marked: Environment Checklist Template
 

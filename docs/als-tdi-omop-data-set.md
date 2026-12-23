@@ -6,7 +6,7 @@ title: ALS TDI OMOP Data Set
 
 **Release notes for version 0.2.0 · 2026 refresh**
 
-[Request access and browse fields](ga4gh.md) · [Compare releases](omop-2026-refresh.md) · [Try the synthetic SQL lab](sql-lab/index.md)
+[Request access and browse fields](ga4gh.md) · [Compare releases](omop-2026-refresh.md)
 
 Counts below describe this release. They do not represent current ARC enrollment or the number of clinically confirmed ALS cases.
 

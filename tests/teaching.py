@@ -1,0 +1,165 @@
+"""Run after mkdocs build. Requires the optional Playwright Python package and Chromium."""
+import csv
+import io
+import os
+import wave
+from pathlib import Path
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright
+
+site = Path(__file__).resolve().parents[1] / 'site'
+book = (site / 'ALS-RWE.html').as_uri()
+label = 'Synthetic data only'
+
+
+def exercise(page, base):
+    def go(name):
+        page.goto(base + name + ('' if base == book + '?page=' else '/'))
+        page.wait_for_selector('#nav')
+
+    def click(selector):
+        page.locator(selector).click()
+
+    def save(selector):
+        with page.expect_download() as event:
+            click(selector)
+        data = event.value.path().read_bytes()
+        assert b'file:///' not in data
+        return data
+
+    def rows(selector):
+        return list(csv.reader(io.StringIO(save(selector).decode('utf-8-sig'))))
+
+    go('tools')
+    assert '10.71944/C3NA-9124' in page.inner_text('.mast')
+    assert 'Request ARC data access' in page.inner_text('.mast')
+    assert page.locator('a[href="https://www.als.net/arc/data-commons/contact-us/"]').count()
+    assert 'synthetic' not in page.inner_text('#main').lower()
+    go('guid')
+    page.select_option('#guid-system', '2')
+    assert 'crosswalk' in page.inner_text('#guid-actions')
+    for selector in ['#guid-export', '#guid-blank']:
+        assert {len(row) for row in rows(selector)} == {7}
+    go('cdisc')
+    click('[data-cd-set="3"]')
+    plan = rows('#cd-plan')
+    assert len(plan) == 18 and {len(row) for row in plan} == {15}
+    for language in ['SQL', 'R', 'Python', 'SAS']:
+        page.select_option('#cd-language', language)
+        assert len(save('#cd-download')) > 130
+    go('mapping')
+    assert page.locator('#geoals-town-hall').is_visible()
+    go('training')
+    assert label in page.inner_text('.synthetic-note')
+    for width in [320, 1001, 1280]:
+        page.set_viewport_size({'width': width, 'height': 850})
+        assert page.locator('.train-mobile' if width < 1001 else '#nav .train-tab').is_visible()
+    go('offline')
+    for n in range(4):
+        click(f'[data-lesson-plan="{n}"]')
+        assert label.encode() in save('#tc-student')
+        assert b'Discussion notes' in save('#tc-key')
+    if base.startswith('http'):
+        assert save('#teach-download') == (site/'ALS-RWE.html').read_bytes()
+    go('signal-lab')
+    assert label in page.locator('.synthetic-note').inner_text()
+    assert not page.locator('input[type="file"]').count()
+    assert page.locator('#sg-player').evaluate('el=>el.play().then(()=>el.duration)') == 4
+    assert '2.60 s' in page.inner_text('#sg-audio-values')
+    click('#sg-gap')
+    assert '3.00 s' in page.inner_text('#sg-audio-values')
+    click('#sg-clip')
+    assert '0.0%' not in page.inner_text('#sg-audio-values')
+    assert '75.0%' in page.inner_text('#sg-wear-values')
+    click('#sg-off')
+    assert '50 s' in page.inner_text('#sg-wear-values')
+    click('#sg-reset')
+    wav = save('#sg-wav')
+    assert label.encode() in wav
+    with wave.open(io.BytesIO(wav)) as recording:
+        assert (recording.getnframes(), recording.getframerate(), recording.getnchannels()) == (64000, 16000, 1)
+    for name, length in [('samples', 64000), ('motion', 1500), ('epochs', 60), ('report', 13)]:
+        data = rows('#sg-' + name)
+        assert len(data) == length + 1 and all(row[0] == label for row in data[1:])
+    for topic, answer in [('audio', 1), ('wear', 2)]:
+        click(f'input[name="sg-{topic}-choice"][value="{answer}"]')
+        click(f'#sg-{topic}-check')
+        assert page.inner_text(f'#sg-{topic}-answer')
+    go('scoping-review')
+    page.select_option('#rv-topic', '1')
+    assert b'speech' in save('#rv-protocol')
+    click('.rv-nav a[href="#review-search"]')
+    assert b'speech' in save('#rv-strategy')
+    click('.rv-nav a[href="#review-screen"]')
+    click('[data-merge="R02"]')
+    click('[data-rate="seek"]')
+    click('[data-rate="include"]')
+    assert '1 of 9' in page.inner_text('#rv-progress')
+    click('#review-screen details summary')
+    click('#rv-key')
+    page.wait_for_selector('#rv-chart')
+    flow = rows('#rv-flow')
+    assert ['Included reports', '5', label] in flow and ['Distinct included studies', '4', label] in flow
+    for name in ['chart', 'matrix']:
+        assert all(r[-1] == label for r in rows('#rv-' + name)[1:])
+    click('.rv-nav a[href="#review-report"]')
+    for n in range(5):
+        assert len(rows(f'#rv-form-{n}')) == 1
+    go('regulatory')
+    assert not page.locator('.synthetic-note').count()
+    assert len(rows('#rg-results-csv')) == 10
+    for n in range(5):
+        click(f'[data-rg-pair="{n}"]')
+        assert len(rows('#rg-pair-csv')) == 3
+    page.fill('#q', 'PRO-ACT')
+    assert page.locator('.rg-entry').count() == 1
+    go('sql-lab')
+    page.wait_for_selector('#sl-results table')
+    assert page.locator('#sl-results tbody td').all_text_contents() == ['11', '6', '8']
+    if base.startswith('file:'):
+        assert save('#sl-license') == (site / 'assets/lab/sql-js-license.txt').read_bytes()
+    print('Passed', base)
+
+
+def check_book(page):
+    errors = []
+    page.set_default_timeout(8000)
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('request', lambda r: errors.append(r.url[:120]) if r.url.startswith(('https:', 'http:')) else None)
+    page.goto(book)
+    assert page.locator('#book-strip').is_visible()
+    page.click('#main a[href="?page="]')
+    page.wait_for_selector('.hero')
+    page.click('.search')
+    page.fill('#searchQ', 'audio & wearable')
+    page.click('#suggest a[href="?page=signal-lab"]')
+    page.wait_for_selector('#sg-player')
+    exercise(page, book + '?page=')
+    files = sorted(site.rglob('index.html'))
+    for path in files:
+        slug = path.parent.relative_to(site).as_posix()
+        page.goto(book + '?page=' + ('' if slug == '.' else slug))
+        assert page.locator('h1').count() == 1, slug
+        assert page.locator('#nav').is_visible(), slug
+        assert page.evaluate('Array.from(document.images).every(i=>i.naturalWidth>0)'), slug
+        for link in page.locator('a[href]').evaluate_all('nodes=>nodes.map(n=>n.href)'):
+            if link.startswith('file:'):
+                assert urlsplit(link).path == urlsplit(book).path, (slug,link)
+        for w in [320, 1280]:
+            page.set_viewport_size({'width': w, 'height': 820})
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), (slug,w)
+    page.goto(book + '?page=free-rwe-resources/train-the-trainer/slides')
+    with page.expect_download() as event:
+        page.locator('#guide a[download$=".pptx"]').first.click()
+    assert event.value.path().read_bytes().startswith(b'PK')
+    assert not errors, errors
+    print('Offline routes checked without network access', len(files))
+
+
+if __name__ == '__main__':
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+        if os.getenv('SITE_URL'):
+            exercise(browser.new_page(), os.environ['SITE_URL'].rstrip('/') + '/')
+        check_book(browser.new_page(offline=True))
+        browser.close()
