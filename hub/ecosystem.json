@@ -10,8 +10,20 @@
     "url": "https://doi.org/10.21203/rs.3.rs-8272744/v1",
     "related": [
       "commons",
+      "als-tdi",
+      "alsfrs-r",
+      "forge",
+      "neuromine",
       "all-als",
-      "mindaus"
+      "mindaus",
+      "cde",
+      "speech"
+    ],
+    "topics": [
+      "Real world evidence",
+      "Digital health",
+      "Patient-reported data",
+      "Biomarkers"
     ]
   },
   {
@@ -26,7 +38,18 @@
     "related": [
       "cdc-samples",
       "geoals",
-      "focus"
+      "focus",
+      "resdac",
+      "champion-insights",
+      "ecto",
+      "cdc-svi"
+    ],
+    "topics": [
+      "Epidemiology",
+      "Environmental exposure",
+      "Real world evidence",
+      "Data access",
+      "Geospatial / GIS"
     ]
   },
   {
@@ -41,7 +64,13 @@
     "related": [
       "ampals",
       "biosend",
-      "arc"
+      "arc",
+      "capture"
+    ],
+    "topics": [
+      "Genetics",
+      "Biomarkers",
+      "Clinical care"
     ]
   },
   {
@@ -56,7 +85,13 @@
     "related": [
       "all-als",
       "target-als",
-      "biosend"
+      "biosend",
+      "jacals"
+    ],
+    "topics": [
+      "Multi-omics",
+      "Imaging",
+      "Data access"
     ]
   },
   {
@@ -71,7 +106,12 @@
     "related": [
       "ireland",
       "mindaus",
-      "cran"
+      "cran",
+      "funding-mnda"
+    ],
+    "topics": [
+      "Epidemiology",
+      "Real world evidence"
     ]
   },
   {
@@ -86,6 +126,9 @@
     "related": [
       "mnd-register",
       "jacals"
+    ],
+    "topics": [
+      "Epidemiology"
     ]
   },
   {
@@ -100,6 +143,10 @@
     "related": [
       "arc",
       "mnd-register"
+    ],
+    "topics": [
+      "Clinical trials",
+      "Real world evidence"
     ]
   },
   {
@@ -115,6 +162,10 @@
       "ireland",
       "capture",
       "mine"
+    ],
+    "topics": [
+      "Epidemiology",
+      "Genetics"
     ]
   },
   {
@@ -129,7 +180,13 @@
     "related": [
       "target-als",
       "clingen",
-      "hpo"
+      "hpo",
+      "ecas"
+    ],
+    "topics": [
+      "ALS-FTD spectrum",
+      "Genetics",
+      "Biomarkers"
     ]
   },
   {
@@ -144,7 +201,15 @@
     "related": [
       "arc",
       "neuromine",
-      "forge"
+      "forge",
+      "speech",
+      "als-tdi",
+      "alsfrs-r"
+    ],
+    "topics": [
+      "Data access",
+      "Digital health",
+      "Real world evidence"
     ]
   },
   {
@@ -159,7 +224,14 @@
     "related": [
       "commons",
       "target-als",
-      "rdca"
+      "rdca",
+      "arc",
+      "ampals"
+    ],
+    "topics": [
+      "Data access",
+      "Multi-omics",
+      "Informatics"
     ]
   },
   {
@@ -175,6 +247,10 @@
       "all-als",
       "biosend",
       "neuromine"
+    ],
+    "topics": [
+      "Genetics",
+      "Data access"
     ]
   },
   {
@@ -190,6 +266,10 @@
       "allftd",
       "capture",
       "neuromine"
+    ],
+    "topics": [
+      "Multi-omics",
+      "Data access"
     ]
   },
   {
@@ -205,6 +285,10 @@
       "neuromine",
       "omop",
       "cdisc"
+    ],
+    "topics": [
+      "Data access",
+      "Real world evidence"
     ]
   },
   {
@@ -220,6 +304,10 @@
       "cdc",
       "record",
       "clinics"
+    ],
+    "topics": [
+      "Real world evidence",
+      "Epidemiology"
     ]
   },
   {
@@ -234,7 +322,12 @@
     "related": [
       "commons",
       "arc",
-      "focus"
+      "focus",
+      "alsfrs-r"
+    ],
+    "topics": [
+      "Digital health",
+      "Speech and voice"
     ]
   },
   {
@@ -249,7 +342,16 @@
     "related": [
       "neals",
       "external",
-      "cdisc"
+      "cdisc",
+      "trials",
+      "alsfrs-r",
+      "neals-meeting"
+    ],
+    "topics": [
+      "Data access",
+      "Clinical trials",
+      "AI / machine learning",
+      "Real world evidence"
     ]
   },
   {
@@ -264,7 +366,12 @@
     "related": [
       "proact",
       "trials",
-      "external"
+      "external",
+      "neals-meeting"
+    ],
+    "topics": [
+      "Clinical trials",
+      "Data access"
     ]
   },
   {
@@ -280,6 +387,11 @@
       "trials",
       "tricals",
       "geoals"
+    ],
+    "topics": [
+      "Clinical trials",
+      "Education",
+      "Digital health"
     ]
   },
   {
@@ -294,7 +406,14 @@
     "related": [
       "navigator",
       "proact",
-      "healey"
+      "healey",
+      "neals",
+      "tricals"
+    ],
+    "topics": [
+      "Clinical trials",
+      "Data access",
+      "Informatics"
     ]
   },
   {
@@ -309,7 +428,11 @@
     "related": [
       "trials",
       "external",
-      "tricals"
+      "tricals",
+      "neals-meeting"
+    ],
+    "topics": [
+      "Clinical trials"
     ]
   },
   {
@@ -324,7 +447,12 @@
     "related": [
       "navigator",
       "trials",
-      "alliance"
+      "alliance",
+      "healey",
+      "encals-meeting"
+    ],
+    "topics": [
+      "Clinical trials"
     ]
   },
   {
@@ -339,7 +467,13 @@
     "related": [
       "proact",
       "neals",
-      "record"
+      "record",
+      "healey"
+    ],
+    "topics": [
+      "Real world evidence",
+      "Regulatory",
+      "Clinical trials"
     ]
   },
   {
@@ -355,6 +489,10 @@
       "clingen",
       "clinvar",
       "jacals"
+    ],
+    "topics": [
+      "Genetics",
+      "Data access"
     ]
   },
   {
@@ -369,7 +507,11 @@
     "related": [
       "mine",
       "clinvar",
-      "mondo"
+      "mondo",
+      "allftd"
+    ],
+    "topics": [
+      "Genetics"
     ]
   },
   {
@@ -385,6 +527,9 @@
       "clingen",
       "mine",
       "phenopackets"
+    ],
+    "topics": [
+      "Genetics"
     ]
   },
   {
@@ -399,7 +544,12 @@
     "related": [
       "all-als",
       "ampals",
-      "cdc-samples"
+      "cdc-samples",
+      "capture"
+    ],
+    "topics": [
+      "Biomarkers",
+      "Data access"
     ]
   },
   {
@@ -414,6 +564,11 @@
     "related": [
       "cdc",
       "biosend"
+    ],
+    "topics": [
+      "Environmental exposure",
+      "Multi-omics",
+      "Data access"
     ]
   },
   {
@@ -429,6 +584,10 @@
       "cran",
       "cdc",
       "speech"
+    ],
+    "topics": [
+      "Patient-reported data",
+      "Data access"
     ]
   },
   {
@@ -444,6 +603,9 @@
       "focus",
       "mnd-register",
       "alliance"
+    ],
+    "topics": [
+      "Community"
     ]
   },
   {
@@ -459,6 +621,10 @@
       "cran",
       "tricals",
       "clinics"
+    ],
+    "topics": [
+      "Community",
+      "Policy"
     ]
   },
   {
@@ -473,7 +639,16 @@
     "related": [
       "clinics",
       "cdc",
-      "navigator"
+      "navigator",
+      "als-tdi",
+      "champion-insights",
+      "ecto",
+      "cdc-svi"
+    ],
+    "topics": [
+      "Geospatial / GIS",
+      "Epidemiology",
+      "Environmental exposure"
     ]
   },
   {
@@ -489,6 +664,9 @@
       "geoals",
       "resdac",
       "alliance"
+    ],
+    "topics": [
+      "Clinical care"
     ]
   },
   {
@@ -503,7 +681,15 @@
     "related": [
       "cdisc",
       "omop",
-      "hpo"
+      "hpo",
+      "arc",
+      "alsfrs-r",
+      "ecas",
+      "linkml"
+    ],
+    "topics": [
+      "Data standards",
+      "Clinical trials"
     ]
   },
   {
@@ -518,7 +704,16 @@
     "related": [
       "fhir",
       "omop",
-      "phenopackets"
+      "phenopackets",
+      "arc",
+      "commons",
+      "als-tdi",
+      "ohdsi"
+    ],
+    "topics": [
+      "Data standards",
+      "Informatics",
+      "Open source"
     ]
   },
   {
@@ -533,7 +728,17 @@
     "related": [
       "forge",
       "rdca",
-      "cde"
+      "cde",
+      "fhir",
+      "cdisc",
+      "record",
+      "ohdsi",
+      "linkml"
+    ],
+    "topics": [
+      "Data standards",
+      "Real world evidence",
+      "Informatics"
     ]
   },
   {
@@ -547,7 +752,12 @@
     "url": "https://hl7.org/fhir/R4/observation.html",
     "related": [
       "forge",
-      "omop"
+      "omop",
+      "ohdsi"
+    ],
+    "topics": [
+      "Data standards",
+      "Informatics"
     ]
   },
   {
@@ -562,7 +772,13 @@
     "related": [
       "proact",
       "cde",
-      "omop"
+      "omop",
+      "rdca"
+    ],
+    "topics": [
+      "Data standards",
+      "Clinical trials",
+      "Regulatory"
     ]
   },
   {
@@ -577,7 +793,13 @@
     "related": [
       "mondo",
       "phenopackets",
-      "allftd"
+      "allftd",
+      "cde",
+      "ecas",
+      "linkml"
+    ],
+    "topics": [
+      "Data standards"
     ]
   },
   {
@@ -593,6 +815,9 @@
       "hpo",
       "clingen",
       "phenopackets"
+    ],
+    "topics": [
+      "Data standards"
     ]
   },
   {
@@ -607,7 +832,16 @@
     "related": [
       "hpo",
       "mondo",
-      "forge"
+      "forge",
+      "clinvar",
+      "linkml",
+      "ecto"
+    ],
+    "topics": [
+      "Data standards",
+      "Genetics",
+      "Environmental exposure",
+      "Informatics"
     ]
   },
   {
@@ -622,7 +856,262 @@
     "related": [
       "resdac",
       "omop",
-      "external"
+      "external",
+      "ohdsi",
+      "symposium-als-mnd"
+    ],
+    "topics": [
+      "Real world evidence"
+    ]
+  },
+  {
+    "id": "als-tdi",
+    "name": "ALS Therapy Development Institute",
+    "category": "Research organizations",
+    "region": "United States",
+    "description": "ALS TDI is a nonprofit biotech that conducts ALS research. The institute studies disease progression through the ALS Research Collaborative.",
+    "use": "How do longitudinal reports, laboratory values and digital measurements complement one another?",
+    "access": "Start with the ARC dictionaries. Check the release and measurement dates before comparing variables.",
+    "url": "https://www.als.net/About-ALS-TDI/ALS-TDI-History/",
+    "related": [
+      "arc",
+      "commons",
+      "forge",
+      "alsfrs-r",
+      "champion-insights",
+      "geoals"
+    ],
+    "topics": [
+      "Real world evidence",
+      "Digital health",
+      "Biomarkers",
+      "Genetics"
+    ]
+  },
+  {
+    "id": "champion-insights",
+    "name": "Champion Insights",
+    "category": "Registries & cohorts",
+    "region": "United States",
+    "description": "ALS TDI, Answer ALS and Augie’s Quest announced this initiative to investigate ALS risk in groups with particular occupational or athletic histories.",
+    "use": "What defines exposure and how will the comparison population be selected?",
+    "access": "Consult the research announcement for scope. Confirm the protocol and availability of any data separately.",
+    "url": "https://www.als.net/news/united-for-answers-champion-insights/",
+    "related": [
+      "als-tdi",
+      "cdc",
+      "geoals"
+    ],
+    "topics": [
+      "Veterans",
+      "Environmental exposure",
+      "Multi-omics",
+      "Genetics",
+      "Digital health"
+    ]
+  },
+  {
+    "id": "alsfrs-r",
+    "name": "ALS Functional Rating Scale Revised (ALSFRS-R)",
+    "category": "Clinical measures",
+    "region": "International",
+    "description": "A measure of function across daily activities that includes respiratory items. Distinguish the instrument version, individual items and total score.",
+    "use": "Can two observations with the same total have different item scores?",
+    "access": "The original article describes the revised scale. Confirm administration mode, scoring rules and permitted use for each source.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10540002/",
+    "related": [
+      "arc",
+      "commons",
+      "proact",
+      "ecas",
+      "cde",
+      "speech",
+      "als-tdi"
+    ],
+    "topics": [
+      "Clinical care",
+      "Patient-reported data",
+      "Clinical trials"
+    ]
+  },
+  {
+    "id": "ecas",
+    "name": "Edinburgh Cognitive and Behavioural ALS Screen (ECAS)",
+    "category": "Clinical measures",
+    "region": "International",
+    "description": "The ECAS is an ALS-specific screening instrument for cognitive and behavioral changes. A screening result alone cannot establish a diagnosis.",
+    "use": "Was the same language version used, and which sections were completed?",
+    "access": "Review the instrument paper. Check the local version, scoring rules and permissions before use.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23781974/",
+    "related": [
+      "alsfrs-r",
+      "allftd",
+      "hpo",
+      "cde"
+    ],
+    "topics": [
+      "ALS-FTD spectrum",
+      "Clinical care"
+    ]
+  },
+  {
+    "id": "ohdsi",
+    "name": "OHDSI",
+    "category": "Standards & methods",
+    "region": "International",
+    "description": "Observational Health Data Sciences and Informatics develops shared methods and tools for observational research using the OMOP Common Data Model.",
+    "use": "Can each contributing site run the same cohort definition and explain its exclusions?",
+    "access": "Start with the common data model and study documentation. Data access arrangements vary by network.",
+    "url": "https://www.ohdsi.org/",
+    "related": [
+      "omop",
+      "forge",
+      "athena",
+      "record",
+      "fhir"
+    ],
+    "topics": [
+      "Data standards",
+      "Real world evidence",
+      "Open source",
+      "Informatics"
+    ]
+  },
+  {
+    "id": "linkml",
+    "name": "LinkML",
+    "category": "Standards & methods",
+    "region": "International",
+    "description": "A schema language for specifying fields, types, relationships and constraints across data sources.",
+    "use": "Can a validator distinguish a missing visit date from a date in the wrong format?",
+    "access": "Use an example schema with fictional records first. Record both the schema version and any exceptions.",
+    "url": "https://linkml.io/",
+    "related": [
+      "phenopackets",
+      "hpo",
+      "omop",
+      "cde"
+    ],
+    "topics": [
+      "Data standards",
+      "Informatics",
+      "Open source"
+    ]
+  },
+  {
+    "id": "ecto",
+    "name": "Environmental Conditions, Treatments and Exposures Ontology (ECTO)",
+    "category": "Standards & methods",
+    "region": "International",
+    "description": "A vocabulary for describing exposures. The exposure term is only one component of a time-specific exposure record.",
+    "use": "Are the exposure route, time period and source of the estimate recorded separately?",
+    "access": "Check the definition and identifier in the ontology release used for the study.",
+    "url": "https://obofoundry.org/ontology/ecto.html",
+    "related": [
+      "geoals",
+      "cdc",
+      "phenopackets",
+      "epa-tri"
+    ],
+    "topics": [
+      "Data standards",
+      "Environmental exposure"
+    ]
+  },
+  {
+    "id": "cdc-svi",
+    "name": "CDC/ATSDR Social Vulnerability Index (SVI)",
+    "category": "Geography & exposure",
+    "region": "United States",
+    "description": "The index summarizes characteristics of geographic areas. Its geography, release year and comparison population belong in the analysis plan.",
+    "use": "Does the geographic boundary file correspond to the selected SVI release and address period?",
+    "access": "Download the data and documentation for the chosen year. Keep personal addresses in the approved study environment.",
+    "url": "https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html",
+    "related": [
+      "geoals",
+      "cdc",
+      "adi",
+      "census-tiger"
+    ],
+    "topics": [
+      "Geospatial / GIS",
+      "Epidemiology"
+    ]
+  },
+  {
+    "id": "funding-mnda",
+    "name": "MND Association research funding",
+    "category": "Funding",
+    "region": "United Kingdom",
+    "description": "The MND Association describes research grants, training awards and application requirements for investigators.",
+    "use": "Which scheme fits the proposed work, career stage and host institution?",
+    "access": "Use the current call to check eligibility, preliminary deadlines and the full application process.",
+    "url": "https://www.mndassociation.org/research/for-researchers/apply-for-funding",
+    "related": [
+      "symposium-als-mnd",
+      "mnd-register",
+      "encals-meeting"
+    ],
+    "topics": [
+      "Funding"
+    ]
+  },
+  {
+    "id": "symposium-als-mnd",
+    "name": "International Symposium on ALS/MND",
+    "category": "Meetings",
+    "region": "International",
+    "description": "The symposium brings together clinical and basic research in ALS and MND. The abstract instructions are a starting point for planning a submission.",
+    "use": "Which topic area and presentation format best fit a study of ALS progression?",
+    "access": "Check the current abstract call, word count, disclosure requirements and rules on prior publication.",
+    "url": "https://symposium.mndassociation.org/abstracts/",
+    "related": [
+      "funding-mnda",
+      "neals-meeting",
+      "encals-meeting",
+      "record"
+    ],
+    "topics": [
+      "Education"
+    ]
+  },
+  {
+    "id": "encals-meeting",
+    "name": "ENCALS Meeting",
+    "category": "Meetings",
+    "region": "Europe",
+    "description": "The European Network to Cure ALS lists its scientific meetings and past programs.",
+    "use": "Which earlier presentations used comparable cohorts or outcomes?",
+    "access": "Consult the organizer for the current program and submission dates.",
+    "url": "https://www.encals.eu/meetings",
+    "related": [
+      "encals",
+      "symposium-als-mnd",
+      "tricals",
+      "funding-mnda"
+    ],
+    "topics": [
+      "Education"
+    ]
+  },
+  {
+    "id": "neals-meeting",
+    "name": "NEALS Annual Meeting",
+    "category": "Meetings",
+    "region": "United States",
+    "description": "The Northeast ALS Consortium meeting is a source of ALS trial methods and research presentations.",
+    "use": "Which earlier abstracts describe comparable trial inclusion rules or visit schedules?",
+    "access": "Check the current meeting site for submission instructions and eligibility.",
+    "url": "https://meeting.neals.org/",
+    "related": [
+      "neals",
+      "proact",
+      "healey",
+      "symposium-als-mnd"
+    ],
+    "topics": [
+      "Clinical trials",
+      "Education"
     ]
   }
 ]

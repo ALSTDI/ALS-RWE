@@ -260,7 +260,7 @@ ORDER BY registry_id;`,
   function renderTable(container, columns, values, label) {
     const table = document.createElement('table');
     const caption = table.createCaption();
-    caption.textContent = label;
+    caption.textContent = label + ' · Synthetic data only';
     caption.className = 'sl-visually-hidden';
     const head = table.createTHead().insertRow();
     for (const column of columns) {
@@ -300,7 +300,7 @@ ORDER BY registry_id;`,
     host.innerHTML = `
       <p class="sl-intro">Choose an exercise to see its results. Edit the SQL and run it again to test a different rule. These six simplified tables contain eight fictional participants and use a shared <code>person_id</code>. They are for teaching only and do not reproduce the ARC or OMOP schema.</p>
       <details class="sl-explore">
-        <summary>Explore the tables and sample records</summary>
+        <summary>Explore the tables and sample records · Synthetic data only</summary>
         <div class="sl-explore-inner">
           <label for="sl-source">Table</label>
           <select id="sl-source"></select>
@@ -320,10 +320,10 @@ ORDER BY registry_id;`,
         <button id="sl-reset" type="button">Reset example</button>
         <button id="sl-export" type="button" disabled>Export CSV</button>
       </div>
-      <p class="sl-small" id="sl-help">Run one SELECT or WITH query with Ctrl + Enter or ⌘ + Enter. Results and exports include up to 200 rows. NULL values export as blank fields.</p>
+      <p class="sl-small" id="sl-help">Run one SELECT or WITH query with Ctrl + Enter or ⌘ + Enter. Results and exports include up to 200 rows. NULL values export as blank fields. Each exported row includes a synthetic data label.</p>
       <div role="status" id="sl-status" aria-live="polite"></div>
       <div class="sl-scroll" id="sl-results" tabindex="0" role="region" aria-label="Query results" hidden></div>
-      <div class="sl-note" id="sl-note" hidden><strong>Reading the results</strong><p></p></div>
+      <div class="sl-note" id="sl-note" hidden><strong>Reading the results · Synthetic data only</strong><p></p></div>
       <p class="sl-small">Queries run in this browser on a fresh copy of the synthetic data. Keep real health information out of the editor. <a id="sl-license" target="_blank" rel="noopener">SQLite via sql.js · License</a></p>`;
     const el = id => host.querySelector('#sl-' + id);
     const exercise = el('exercise'), editor = el('code'), output = el('results');
@@ -396,8 +396,8 @@ ORDER BY registry_id;`,
           release();
           result = data;
           const count = data.rows.length;
-          status.textContent = data.trimmed ? 'Showing the first 200 rows. Narrow your query for a smaller result.' :
-            count ? count + (count === 1 ? ' row returned' : ' rows returned') : 'No matching rows. Check the filters or join conditions.';
+          status.textContent = 'Synthetic data only · ' + (data.trimmed ? 'Showing the first 200 rows. Narrow your query for a smaller result.' :
+            count ? count + (count === 1 ? ' row returned' : ' rows returned') : 'No matching rows. Check the filters or join conditions.');
           renderTable(output, data.columns, data.rows, 'SQL result');
           output.hidden = false;
           el('export').disabled = !count;
@@ -430,7 +430,7 @@ ORDER BY registry_id;`,
     el('reset').addEventListener('click', reset);
     el('export').addEventListener('click', () => {
       if (!result) return;
-      const file = [result.columns, ...result.rows].map(row => row.map(csvCell).join(',')).join('\r\n');
+      const file = [result.columns, ...result.rows].map((row,i) => [...row, i ? 'Synthetic data only' : 'Data status'].map(csvCell).join(',')).join('\r\n');
       downloadFile(new Blob(['\uFEFF', file, '\r\n'], {type:'text/csv;charset=utf-8'}),'als-synthetic-results.csv');
     });
     reset();

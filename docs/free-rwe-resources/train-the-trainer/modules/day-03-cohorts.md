@@ -30,7 +30,7 @@ ATLAS is the graphical interface for cohort building. The typical flow:
 2. Define the entry event using a concept set (for example new use of riluzole).
 3. Set the required prior observation (ATLAS offers this in the entry event section) and add inclusion criteria, each as its own named rule with its temporal window.
 4. Define the exit.
-5. Save, generate against a CDM, and review the counts and attrition at each inclusion step.
+5. Save, generate against a synthetic training CDM, and review the counts and attrition at each inclusion step.
 
 The attrition report shows how many people each rule removed, which helps you find a rule that is stricter or looser than you intended.
 

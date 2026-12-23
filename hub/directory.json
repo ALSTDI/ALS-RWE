@@ -1,0 +1,2031 @@
+[
+  {
+    "id": "encals",
+    "name": "ENCALS (European Network to Cure ALS)",
+    "category": "Research organizations",
+    "region": "Europe",
+    "url": "https://www.encals.eu",
+    "topics": [
+      "Clinical trials",
+      "Epidemiology",
+      "Education"
+    ],
+    "related": [
+      "encals-meeting"
+    ]
+  },
+  {
+    "id": "project-mine",
+    "name": "Project MinE",
+    "category": "Research organizations",
+    "region": "International",
+    "url": "https://www.projectmine.com",
+    "topics": [
+      "Genetics",
+      "Multi-omics",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "create",
+    "name": "CReATe Consortium",
+    "category": "Research organizations",
+    "region": "United States",
+    "url": "https://create.rarediseasesnetwork.org/",
+    "topics": [
+      "Biomarkers",
+      "Genetics",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "amp-als",
+    "name": "Accelerating Medicines Partnership in ALS (AMP ALS)",
+    "category": "Research organizations",
+    "region": "United States",
+    "url": "https://fnih.org/our-programs/accelerating-medicines-partnership-amp/amyotrophic-lateral-sclerosis/",
+    "topics": [
+      "Data access",
+      "Multi-omics",
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "nygc-als",
+    "name": "New York Genome Center (NYGC) ALS Consortium",
+    "category": "Research organizations",
+    "region": "United States",
+    "url": "https://www.nygenome.org/science-technology/collaborative-research-programs/neurodegenerative-disease-research/als-consortium/",
+    "topics": [
+      "Multi-omics",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "mnd-net",
+    "name": "MND-NET (German MND network)",
+    "category": "Research organizations",
+    "region": "Germany",
+    "url": "https://www.mnd-als.de",
+    "topics": [
+      "Clinical trials",
+      "Epidemiology"
+    ],
+    "related": []
+  },
+  {
+    "id": "ga4gh",
+    "name": "Global Alliance for Genomics and Health",
+    "category": "Research organizations",
+    "region": "International",
+    "url": "https://www.ga4gh.org",
+    "topics": [
+      "Data standards",
+      "Genetics",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "monarch",
+    "name": "Monarch Initiative",
+    "category": "Research organizations",
+    "region": "International",
+    "url": "https://monarchinitiative.org",
+    "topics": [
+      "Data standards",
+      "Informatics",
+      "Open source"
+    ],
+    "related": []
+  },
+  {
+    "id": "obo-foundry",
+    "name": "OBO Foundry",
+    "category": "Research organizations",
+    "region": "International",
+    "url": "https://obofoundry.org",
+    "topics": [
+      "Data standards",
+      "Open source"
+    ],
+    "related": []
+  },
+  {
+    "id": "pcornet",
+    "name": "PCORnet",
+    "category": "Research organizations",
+    "region": "United States",
+    "url": "https://pcornet.org",
+    "topics": [
+      "Real world evidence",
+      "Data standards"
+    ],
+    "related": []
+  },
+  {
+    "id": "encepp",
+    "name": "European Network of Centres for Pharmacoepidemiology and Pharmacovigilance (ENCePP)",
+    "category": "Research organizations",
+    "region": "Europe",
+    "url": "https://encepp.europa.eu/about-us_en",
+    "topics": [
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "ninds",
+    "name": "NINDS (National Institute of Neurological Disorders and Stroke)",
+    "category": "Research organizations",
+    "region": "United States",
+    "url": "https://www.ninds.nih.gov",
+    "topics": [
+      "Funding",
+      "Data standards"
+    ],
+    "related": []
+  },
+  {
+    "id": "ncats",
+    "name": "NCATS (National Center for Advancing Translational Sciences)",
+    "category": "Research organizations",
+    "region": "United States",
+    "url": "https://ncats.nih.gov",
+    "topics": [
+      "Funding",
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "nlm",
+    "name": "National Library of Medicine",
+    "category": "Research organizations",
+    "region": "United States",
+    "url": "https://www.nlm.nih.gov",
+    "topics": [
+      "Informatics",
+      "Funding",
+      "Data standards"
+    ],
+    "related": []
+  },
+  {
+    "id": "atsdr",
+    "name": "ATSDR / CDC",
+    "category": "Research organizations",
+    "region": "United States",
+    "url": "https://www.atsdr.cdc.gov",
+    "topics": [
+      "Epidemiology",
+      "Environmental exposure",
+      "Funding",
+      "Real world evidence",
+      "Geospatial / GIS"
+    ],
+    "related": []
+  },
+  {
+    "id": "als-association",
+    "name": "The ALS Association",
+    "category": "Research organizations",
+    "region": "United States",
+    "url": "https://www.als.org/research",
+    "topics": [
+      "Funding",
+      "Clinical care",
+      "Patient-reported data",
+      "Policy",
+      "Community"
+    ],
+    "related": []
+  },
+  {
+    "id": "mda",
+    "name": "Muscular Dystrophy Association",
+    "category": "Research organizations",
+    "region": "United States",
+    "url": "https://www.mda.org",
+    "topics": [
+      "Funding",
+      "Clinical care",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "project-als",
+    "name": "Project ALS",
+    "category": "Research organizations",
+    "region": "United States",
+    "url": "https://www.projectals.org",
+    "topics": [
+      "Funding"
+    ],
+    "related": []
+  },
+  {
+    "id": "als-canada",
+    "name": "ALS Society of Canada",
+    "category": "Research organizations",
+    "region": "Canada",
+    "url": "https://www.als.ca",
+    "topics": [
+      "Funding",
+      "Clinical care"
+    ],
+    "related": []
+  },
+  {
+    "id": "mnd-australia",
+    "name": "MND Australia and MND Research Australia",
+    "category": "Research organizations",
+    "region": "Australia",
+    "url": "https://www.mndaustralia.org.au",
+    "topics": [
+      "Funding",
+      "Clinical care"
+    ],
+    "related": []
+  },
+  {
+    "id": "fightmnd",
+    "name": "FightMND",
+    "category": "Research organizations",
+    "region": "Australia",
+    "url": "https://fightmnd.org.au",
+    "topics": [
+      "Funding",
+      "Clinical trials"
+    ],
+    "related": []
+  },
+  {
+    "id": "mnda",
+    "name": "MND Association (England, Wales and Northern Ireland)",
+    "category": "Research organizations",
+    "region": "United Kingdom",
+    "url": "https://www.mndassociation.org/research/for-researchers",
+    "topics": [
+      "Funding",
+      "Clinical care",
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "als-network",
+    "name": "ALS Network",
+    "category": "Research organizations",
+    "region": "United States",
+    "url": "https://alsnetwork.org",
+    "topics": [
+      "Clinical care",
+      "Community"
+    ],
+    "related": []
+  },
+  {
+    "id": "healey-center",
+    "name": "Sean M. Healey & AMG Center for ALS at Mass General Brigham",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://research.massgeneralbrigham.org/en/institutes-centers/neuroscience-institute/department-of-neurology/sean-healey-amg-center-for-als",
+    "topics": [
+      "Clinical trials",
+      "Biomarkers",
+      "Digital health"
+    ],
+    "related": []
+  },
+  {
+    "id": "emory-als",
+    "name": "Emory ALS Center",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://med.emory.edu/departments/neurology/programs_centers/emory_als_center/index.html",
+    "topics": [
+      "Clinical care",
+      "Clinical trials",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "jhu-als",
+    "name": "Robert Packard Center for ALS Research at Johns Hopkins",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://packardcenter.org/organization/",
+    "topics": [
+      "Funding",
+      "iPSC models",
+      "Genetics"
+    ],
+    "related": []
+  },
+  {
+    "id": "jhu-bids",
+    "name": "Johns Hopkins Biomedical Informatics & Data Science (BIDS)",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://bids.jhmi.edu/",
+    "topics": [
+      "Informatics",
+      "Education",
+      "Data standards"
+    ],
+    "related": []
+  },
+  {
+    "id": "columbia-als",
+    "name": "Eleanor and Lou Gehrig ALS Center, Columbia University",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://www.alscenter.cuimc.columbia.edu/research",
+    "topics": [
+      "Clinical care",
+      "Epidemiology"
+    ],
+    "related": []
+  },
+  {
+    "id": "miami-als",
+    "name": "ALS Center at the University of Miami",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://med.miami.edu/departments/neurology/divisions/neuromuscular-division",
+    "topics": [
+      "Biomarkers",
+      "Genetics",
+      "Clinical trials"
+    ],
+    "related": []
+  },
+  {
+    "id": "washu-als",
+    "name": "Washington University Neuromuscular Division",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://neuro.wustl.edu",
+    "topics": [
+      "Clinical trials",
+      "Genetics",
+      "Biomarkers"
+    ],
+    "related": []
+  },
+  {
+    "id": "michigan-als",
+    "name": "Scott Pranger ALS Center, University of Michigan",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://medresearch.umich.edu/labs-departments/centers/als/about-als",
+    "topics": [
+      "Environmental exposure",
+      "Epidemiology",
+      "Multi-omics",
+      "Geospatial / GIS"
+    ],
+    "related": []
+  },
+  {
+    "id": "dartmouth-als",
+    "name": "Dartmouth Health and Geisel School of Medicine ALS program",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://geiselmed.dartmouth.edu",
+    "topics": [
+      "Geospatial / GIS",
+      "Environmental exposure",
+      "Epidemiology"
+    ],
+    "related": []
+  },
+  {
+    "id": "northwestern-lt",
+    "name": "Les Turner ALS Center at Northwestern University",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://www.feinberg.northwestern.edu/sites/alsresearch/",
+    "topics": [
+      "Genetics",
+      "Clinical care"
+    ],
+    "related": []
+  },
+  {
+    "id": "temple-als",
+    "name": "MDA/ALS Center of Hope at Temple Health",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://www.templehealth.org/services/neurosciences/patient-care/programs/mda-als-center-of-hope",
+    "topics": [
+      "Clinical care",
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "penn-state-als",
+    "name": "Penn State Hershey ALS Center",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://www.pennstatehealth.org",
+    "topics": [
+      "Clinical care",
+      "Digital health"
+    ],
+    "related": []
+  },
+  {
+    "id": "duke-als",
+    "name": "Duke ALS Clinic",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://neurology.duke.edu",
+    "topics": [
+      "Clinical care",
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "barrow",
+    "name": "Gregory W. Fulton ALS Center, Barrow Neurological Institute",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://www.barrowneuro.org",
+    "topics": [
+      "Biomarkers",
+      "Clinical trials"
+    ],
+    "related": []
+  },
+  {
+    "id": "houston-methodist",
+    "name": "Houston Methodist Neurological Institute",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://www.houstonmethodist.org",
+    "topics": [
+      "Clinical trials"
+    ],
+    "related": []
+  },
+  {
+    "id": "cedars",
+    "name": "Cedars-Sinai Board of Governors Regenerative Medicine Institute",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://www.cedars-sinai.org",
+    "topics": [
+      "iPSC models",
+      "Clinical trials"
+    ],
+    "related": []
+  },
+  {
+    "id": "gladstone",
+    "name": "Gladstone Institutes",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://gladstone.org",
+    "topics": [
+      "iPSC models",
+      "AI / machine learning"
+    ],
+    "related": []
+  },
+  {
+    "id": "mayo-jax",
+    "name": "Mayo Clinic Florida",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://www.mayo.edu",
+    "topics": [
+      "Genetics",
+      "ALS-FTD spectrum"
+    ],
+    "related": []
+  },
+  {
+    "id": "broad-als",
+    "name": "Broad Institute",
+    "category": "Research centers",
+    "region": "United States",
+    "url": "https://www.broadinstitute.org",
+    "topics": [
+      "Genetics",
+      "Informatics",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "kcl-mnd",
+    "name": "King's College London MND Care and Research Centre",
+    "category": "Research centers",
+    "region": "United Kingdom",
+    "url": "https://www.kcl.ac.uk",
+    "topics": [
+      "Genetics",
+      "Epidemiology",
+      "Real world evidence",
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "ucl-mnd",
+    "name": "UCL Queen Square Motor Neuron Disease Centre",
+    "category": "Research centers",
+    "region": "United Kingdom",
+    "url": "https://www.ucl.ac.uk/brain-sciences/ion/research/research-centres/motor-neuron-disease-centre",
+    "topics": [
+      "Genetics"
+    ],
+    "related": []
+  },
+  {
+    "id": "sheffield-sitran",
+    "name": "Sheffield Institute for Translational Neuroscience (SITraN)",
+    "category": "Research centers",
+    "region": "United Kingdom",
+    "url": "https://www.sheffield.ac.uk/sitran",
+    "topics": [
+      "Clinical trials",
+      "Genetics"
+    ],
+    "related": []
+  },
+  {
+    "id": "edinburgh-euan",
+    "name": "Euan MacDonald Centre for MND Research, University of Edinburgh",
+    "category": "Research centers",
+    "region": "United Kingdom",
+    "url": "https://www.euanmacdonaldcentre.org",
+    "topics": [
+      "Clinical trials",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "oxford-mnd",
+    "name": "Oxford MND Centre",
+    "category": "Research centers",
+    "region": "United Kingdom",
+    "url": "https://www.ndcn.ox.ac.uk/research/oxford-motor-neuron-disease-centre",
+    "topics": [
+      "Imaging",
+      "Biomarkers"
+    ],
+    "related": []
+  },
+  {
+    "id": "umcu-als",
+    "name": "ALS Centre Netherlands, UMC Utrecht",
+    "category": "Research centers",
+    "region": "Netherlands",
+    "url": "https://www.als-centrum.nl",
+    "topics": [
+      "Clinical trials",
+      "Genetics",
+      "Epidemiology",
+      "Digital health"
+    ],
+    "related": []
+  },
+  {
+    "id": "tcd-als",
+    "name": "Trinity College Dublin Academic Unit of Neurology",
+    "category": "Research centers",
+    "region": "Ireland",
+    "url": "https://www.tcd.ie/medicine/neurology/",
+    "topics": [
+      "Epidemiology",
+      "Real world evidence",
+      "Genetics",
+      "Geospatial / GIS"
+    ],
+    "related": []
+  },
+  {
+    "id": "turin-als",
+    "name": "ALS Centre, University of Turin",
+    "category": "Research centers",
+    "region": "Italy",
+    "url": "https://www.unito.it",
+    "topics": [
+      "Epidemiology",
+      "Genetics"
+    ],
+    "related": []
+  },
+  {
+    "id": "leuven-als",
+    "name": "KU Leuven / VIB Center for Brain and Disease Research",
+    "category": "Research centers",
+    "region": "Belgium",
+    "url": "https://www.kuleuven.be",
+    "topics": [
+      "Clinical trials",
+      "Genetics"
+    ],
+    "related": []
+  },
+  {
+    "id": "ulm-als",
+    "name": "Ulm University Department of Neurology",
+    "category": "Research centers",
+    "region": "Germany",
+    "url": "https://www.uni-ulm.de",
+    "topics": [
+      "Epidemiology",
+      "Biomarkers",
+      "Clinical trials"
+    ],
+    "related": []
+  },
+  {
+    "id": "antwerp-vib",
+    "name": "VIB-UAntwerp Center for Molecular Neurology",
+    "category": "Research centers",
+    "region": "Belgium",
+    "url": "https://cmn.sites.vib.be",
+    "topics": [
+      "Genetics",
+      "ALS-FTD spectrum"
+    ],
+    "related": []
+  },
+  {
+    "id": "sydney-bmc",
+    "name": "University of Sydney Brain and Mind Centre",
+    "category": "Research centers",
+    "region": "Australia",
+    "url": "https://www.sydney.edu.au",
+    "topics": [
+      "Clinical trials"
+    ],
+    "related": []
+  },
+  {
+    "id": "macquarie-mnd",
+    "name": "Macquarie University MND Research Centre",
+    "category": "Research centers",
+    "region": "Australia",
+    "url": "https://www.mq.edu.au/research/research-centres-institutes-and-initiatives/motor-neuron-disease",
+    "topics": [
+      "Genetics",
+      "Clinical care"
+    ],
+    "related": []
+  },
+  {
+    "id": "montreal-neuro",
+    "name": "Montreal Neurological Institute-Hospital (The Neuro)",
+    "category": "Research centers",
+    "region": "Canada",
+    "url": "https://www.mcgill.ca/neuro",
+    "topics": [
+      "Clinical trials",
+      "Multi-omics",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "sunnybrook",
+    "name": "Sunnybrook Health Sciences Centre ALS Clinic",
+    "category": "Research centers",
+    "region": "Canada",
+    "url": "https://sunnybrook.ca",
+    "topics": [
+      "Clinical trials",
+      "Imaging"
+    ],
+    "related": []
+  },
+  {
+    "id": "ucalgary-als",
+    "name": "University of Calgary ALS and Motor Neuron Disease Clinic",
+    "category": "Research centers",
+    "region": "Canada",
+    "url": "https://www.ucalgary.ca",
+    "topics": [
+      "Real world evidence",
+      "Clinical care"
+    ],
+    "related": []
+  },
+  {
+    "id": "nagoya-jacals",
+    "name": "Nagoya University (JaCALS coordinating center)",
+    "category": "Research centers",
+    "region": "Japan",
+    "url": "https://www.med.nagoya-u.ac.jp",
+    "topics": [
+      "Genetics",
+      "Epidemiology"
+    ],
+    "related": []
+  },
+  {
+    "id": "pumch-als",
+    "name": "Peking Union Medical College Hospital ALS program",
+    "category": "Research centers",
+    "region": "China",
+    "url": "https://www.pumch.cn",
+    "topics": [
+      "Epidemiology",
+      "Genetics"
+    ],
+    "related": []
+  },
+  {
+    "id": "hanyang-als",
+    "name": "Hanyang University ALS/MND Center",
+    "category": "Research centers",
+    "region": "South Korea",
+    "url": "https://www.hanyang.ac.kr",
+    "topics": [
+      "Clinical trials",
+      "Biomarkers"
+    ],
+    "related": []
+  },
+  {
+    "id": "care-mnd",
+    "name": "Scottish MND Register / CARE-MND",
+    "category": "Registries & cohorts",
+    "region": "United Kingdom",
+    "url": "https://euanmacdonaldcentre.org/research/research-case-studies/mnd-register",
+    "topics": [
+      "Epidemiology",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "swedish-mnd-registry",
+    "name": "Swedish MND Quality Registry and national registers",
+    "category": "Registries & cohorts",
+    "region": "Sweden",
+    "url": "https://www.neuroreg.se",
+    "topics": [
+      "Epidemiology",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "cndr",
+    "name": "Canadian Neuromuscular Disease Registry",
+    "category": "Registries & cohorts",
+    "region": "Canada",
+    "url": "https://www.cndr.org",
+    "topics": [
+      "Real world evidence",
+      "Clinical trials"
+    ],
+    "related": []
+  },
+  {
+    "id": "movr",
+    "name": "MDA MOVR Data Hub (legacy study)",
+    "category": "Registries & cohorts",
+    "region": "United States",
+    "url": "https://www.mda.org/science/movr-legacy",
+    "topics": [
+      "Real world evidence",
+      "Clinical care"
+    ],
+    "related": []
+  },
+  {
+    "id": "pre-fals",
+    "name": "Pre-symptomatic Familial ALS (Pre-fALS) Study",
+    "category": "Registries & cohorts",
+    "region": "United States",
+    "url": "https://med.miami.edu/departments/neurology/divisions/neuromuscular-division/research",
+    "topics": [
+      "Genetics",
+      "Biomarkers"
+    ],
+    "related": []
+  },
+  {
+    "id": "create-pgb",
+    "name": "CReATe Phenotype, Genotype & Biomarkers in ALS and Related Disorders (PGB)",
+    "category": "Registries & cohorts",
+    "region": "United States",
+    "url": "https://create.rarediseasesnetwork.org/research-study/8001",
+    "topics": [
+      "Genetics",
+      "Biomarkers"
+    ],
+    "related": []
+  },
+  {
+    "id": "genfi",
+    "name": "GENFI (Genetic FTD Initiative)",
+    "category": "Registries & cohorts",
+    "region": "Europe",
+    "url": "https://www.genfi.org",
+    "topics": [
+      "ALS-FTD spectrum",
+      "Genetics",
+      "Imaging"
+    ],
+    "related": []
+  },
+  {
+    "id": "uk-biobank",
+    "name": "UK Biobank",
+    "category": "Registries & cohorts",
+    "region": "United Kingdom",
+    "url": "https://www.ukbiobank.ac.uk",
+    "topics": [
+      "Genetics",
+      "Environmental exposure",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "mvp",
+    "name": "VA Million Veteran Program",
+    "category": "Registries & cohorts",
+    "region": "United States",
+    "url": "https://www.mvp.va.gov",
+    "topics": [
+      "Veterans",
+      "Genetics",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "dbgap",
+    "name": "NIH dbGaP",
+    "category": "Data platforms",
+    "region": "United States",
+    "url": "https://www.ncbi.nlm.nih.gov/gap",
+    "topics": [
+      "Genetics",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "ega",
+    "name": "European Genome-phenome Archive",
+    "category": "Data platforms",
+    "region": "Europe",
+    "url": "https://ega-archive.org",
+    "topics": [
+      "Genetics",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "synapse",
+    "name": "Synapse (Sage Bionetworks)",
+    "category": "Data platforms",
+    "region": "United States",
+    "url": "https://www.synapse.org",
+    "topics": [
+      "Data access",
+      "AI / machine learning"
+    ],
+    "related": []
+  },
+  {
+    "id": "darwin-eu",
+    "name": "DARWIN EU",
+    "category": "Data platforms",
+    "region": "Europe",
+    "url": "https://www.darwin-eu.org",
+    "topics": [
+      "Real world evidence",
+      "Data standards",
+      "Regulatory"
+    ],
+    "related": []
+  },
+  {
+    "id": "sentinel",
+    "name": "FDA Sentinel Initiative",
+    "category": "Data platforms",
+    "region": "United States",
+    "url": "https://www.sentinelinitiative.org",
+    "topics": [
+      "Real world evidence",
+      "Regulatory"
+    ],
+    "related": []
+  },
+  {
+    "id": "va-cdw",
+    "name": "VA Corporate Data Warehouse / VINCI",
+    "category": "Data platforms",
+    "region": "United States",
+    "url": "https://www.hsrd.research.va.gov/for_researchers/vinci",
+    "topics": [
+      "Real world evidence",
+      "Veterans"
+    ],
+    "related": []
+  },
+  {
+    "id": "orphanet",
+    "name": "Orphanet / ORDO",
+    "category": "Data platforms",
+    "region": "Europe",
+    "url": "https://www.orpha.net",
+    "topics": [
+      "Data standards",
+      "Clinical care"
+    ],
+    "related": []
+  },
+  {
+    "id": "nhcdr",
+    "name": "NINDS Human Cell and Data Repository",
+    "category": "Genetics & samples",
+    "region": "United States",
+    "url": "https://nindsgenetics.org",
+    "topics": [
+      "iPSC models",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "neals-biorepository",
+    "name": "NEALS Sample Repository",
+    "category": "Genetics & samples",
+    "region": "United States",
+    "url": "https://neals-biorepository.smapply.org/",
+    "topics": [
+      "Biomarkers",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "target-als-tissue",
+    "name": "Target ALS Human Postmortem Tissue Core",
+    "category": "Genetics & samples",
+    "region": "United States",
+    "url": "https://targetals.org/research/human-postmortem-tissue-core/",
+    "topics": [
+      "Multi-omics",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "alsod",
+    "name": "ALSoD (ALS Online Genetics Database)",
+    "category": "Genetics & samples",
+    "region": "United Kingdom",
+    "url": "https://alsod.ac.uk",
+    "topics": [
+      "Genetics",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "snomed",
+    "name": "SNOMED CT",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://www.snomed.org",
+    "topics": [
+      "Data standards"
+    ],
+    "related": []
+  },
+  {
+    "id": "icd",
+    "name": "WHO ICD classification",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://icd.who.int",
+    "topics": [
+      "Data standards",
+      "Real world evidence",
+      "Epidemiology"
+    ],
+    "related": []
+  },
+  {
+    "id": "loinc",
+    "name": "LOINC",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://loinc.org",
+    "topics": [
+      "Data standards"
+    ],
+    "related": []
+  },
+  {
+    "id": "rxnorm",
+    "name": "RxNorm",
+    "category": "Standards & methods",
+    "region": "United States",
+    "url": "https://www.nlm.nih.gov/research/umls/rxnorm",
+    "topics": [
+      "Data standards",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "umls",
+    "name": "UMLS Metathesaurus",
+    "category": "Standards & methods",
+    "region": "United States",
+    "url": "https://www.nlm.nih.gov/research/umls",
+    "topics": [
+      "Data standards",
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "mesh",
+    "name": "Medical Subject Headings (MeSH)",
+    "category": "Standards & methods",
+    "region": "United States",
+    "url": "https://meshb.nlm.nih.gov",
+    "topics": [
+      "Data standards",
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "sssom",
+    "name": "SSSOM (Simple Standard for Sharing Ontological Mappings)",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://mapping-commons.github.io/sssom",
+    "topics": [
+      "Data standards",
+      "Open source"
+    ],
+    "related": []
+  },
+  {
+    "id": "athena",
+    "name": "OHDSI Standardized Vocabularies (Athena)",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://athena.ohdsi.org",
+    "topics": [
+      "Data standards",
+      "Real world evidence",
+      "Informatics"
+    ],
+    "related": [
+      "ohdsi"
+    ]
+  },
+  {
+    "id": "chebi",
+    "name": "ChEBI (Chemical Entities of Biological Interest)",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://www.ebi.ac.uk/chebi",
+    "topics": [
+      "Data standards",
+      "Multi-omics",
+      "Environmental exposure"
+    ],
+    "related": []
+  },
+  {
+    "id": "hgnc",
+    "name": "HGNC gene nomenclature",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://www.genenames.org",
+    "topics": [
+      "Data standards",
+      "Genetics"
+    ],
+    "related": []
+  },
+  {
+    "id": "hgvs-vrs",
+    "name": "HGVS nomenclature",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://hgvs-nomenclature.org",
+    "topics": [
+      "Data standards",
+      "Genetics"
+    ],
+    "related": []
+  },
+  {
+    "id": "beacon",
+    "name": "GA4GH Beacon v2",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://beacon-project.io",
+    "topics": [
+      "Data standards",
+      "Genetics",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "meddra",
+    "name": "MedDRA",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://www.meddra.org",
+    "topics": [
+      "Data standards",
+      "Clinical trials",
+      "Regulatory"
+    ],
+    "related": []
+  },
+  {
+    "id": "atc",
+    "name": "ATC drug classification (WHO)",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://www.who.int/tools/atc-ddd-toolkit",
+    "topics": [
+      "Data standards",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "ucum",
+    "name": "UCUM (Unified Code for Units of Measure)",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://ucum.org",
+    "topics": [
+      "Data standards"
+    ],
+    "related": []
+  },
+  {
+    "id": "uscdi",
+    "name": "US Core Data for Interoperability (USCDI)",
+    "category": "Standards & methods",
+    "region": "United States",
+    "url": "https://www.healthit.gov/isp/united-states-core-data-interoperability-uscdi",
+    "topics": [
+      "Data standards",
+      "Real world evidence",
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "eu-rd-cdes",
+    "name": "EU Rare Disease Platform common data elements",
+    "category": "Standards & methods",
+    "region": "Europe",
+    "url": "https://eu-rd-platform.jrc.ec.europa.eu",
+    "topics": [
+      "Data standards",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "dicom",
+    "name": "DICOM",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://www.dicomstandard.org",
+    "topics": [
+      "Data standards",
+      "Imaging"
+    ],
+    "related": []
+  },
+  {
+    "id": "dcat",
+    "name": "Data Catalog Vocabulary (DCAT)",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://www.w3.org/TR/vocab-dcat-3",
+    "topics": [
+      "Data standards",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "duo",
+    "name": "GA4GH Data Use Ontology",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://github.com/EBISPOT/DUO",
+    "topics": [
+      "Data standards",
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "fair",
+    "name": "FAIR data principles",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://www.go-fair.org",
+    "topics": [
+      "Data access",
+      "Data standards"
+    ],
+    "related": []
+  },
+  {
+    "id": "fda-rwe-framework",
+    "name": "FDA real world evidence framework and guidance",
+    "category": "Standards & methods",
+    "region": "United States",
+    "url": "https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence",
+    "topics": [
+      "Real world evidence",
+      "Regulatory"
+    ],
+    "related": []
+  },
+  {
+    "id": "strobe",
+    "name": "STROBE",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://www.strobe-statement.org",
+    "topics": [
+      "Real world evidence",
+      "Epidemiology"
+    ],
+    "related": []
+  },
+  {
+    "id": "redcap",
+    "name": "REDCap",
+    "category": "Standards & methods",
+    "region": "United States",
+    "url": "https://projectredcap.org",
+    "topics": [
+      "Informatics",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "ohdsi-tutorials",
+    "name": "The Book of OHDSI",
+    "category": "Standards & methods",
+    "region": "International",
+    "url": "https://ohdsi.github.io/TheBookOfOhdsi/",
+    "topics": [
+      "Education",
+      "Data standards"
+    ],
+    "related": []
+  },
+  {
+    "id": "geojson",
+    "name": "GeoJSON",
+    "category": "Geography & exposure",
+    "region": "International",
+    "url": "https://geojson.org",
+    "topics": [
+      "Data standards",
+      "Geospatial / GIS"
+    ],
+    "related": []
+  },
+  {
+    "id": "als-geospatial-hub",
+    "name": "GeoALS geospatial hub",
+    "category": "Geography & exposure",
+    "region": "International",
+    "url": "https://home-geoals.hub.arcgis.com/",
+    "topics": [
+      "Geospatial / GIS",
+      "Data access",
+      "Clinical care",
+      "Policy"
+    ],
+    "related": []
+  },
+  {
+    "id": "census-tiger",
+    "name": "US Census TIGER/Line geographies",
+    "category": "Geography & exposure",
+    "region": "United States",
+    "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+    "topics": [
+      "Geospatial / GIS",
+      "Epidemiology"
+    ],
+    "related": [
+      "cdc-svi"
+    ]
+  },
+  {
+    "id": "epa-tri",
+    "name": "EPA Toxics Release Inventory",
+    "category": "Geography & exposure",
+    "region": "United States",
+    "url": "https://www.epa.gov/toxics-release-inventory-tri-program",
+    "topics": [
+      "Geospatial / GIS",
+      "Environmental exposure"
+    ],
+    "related": [
+      "ecto"
+    ]
+  },
+  {
+    "id": "epa-airdata",
+    "name": "EPA Air Quality System and AirData",
+    "category": "Geography & exposure",
+    "region": "United States",
+    "url": "https://www.epa.gov/outdoor-air-quality-data",
+    "topics": [
+      "Geospatial / GIS",
+      "Environmental exposure"
+    ],
+    "related": []
+  },
+  {
+    "id": "usgs-pesticide",
+    "name": "USGS Pesticide National Synthesis Project",
+    "category": "Geography & exposure",
+    "region": "United States",
+    "url": "https://water.usgs.gov/nawqa/pnsp",
+    "topics": [
+      "Geospatial / GIS",
+      "Environmental exposure"
+    ],
+    "related": []
+  },
+  {
+    "id": "adi",
+    "name": "Area Deprivation Index (ADI)",
+    "category": "Geography & exposure",
+    "region": "United States",
+    "url": "https://www.neighborhoodatlas.medicine.wisc.edu",
+    "topics": [
+      "Geospatial / GIS",
+      "Epidemiology"
+    ],
+    "related": [
+      "cdc-svi"
+    ]
+  },
+  {
+    "id": "degauss",
+    "name": "DeGAUSS (Decentralized Geomarker Assessment for Multi-Site Studies)",
+    "category": "Geography & exposure",
+    "region": "United States",
+    "url": "https://degauss.org",
+    "topics": [
+      "Geospatial / GIS",
+      "Environmental exposure",
+      "Open source",
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "satscan",
+    "name": "SaTScan",
+    "category": "Geography & exposure",
+    "region": "International",
+    "url": "https://www.satscan.org",
+    "topics": [
+      "Geospatial / GIS",
+      "Epidemiology"
+    ],
+    "related": []
+  },
+  {
+    "id": "grants-gov",
+    "name": "Grants.gov",
+    "category": "Funding",
+    "region": "United States",
+    "url": "https://www.grants.gov/search-grants/",
+    "topics": [
+      "Funding"
+    ],
+    "related": []
+  },
+  {
+    "id": "nih-reporter",
+    "name": "NIH RePORTER · funded projects",
+    "category": "Funding",
+    "region": "United States",
+    "url": "https://reporter.nih.gov",
+    "topics": [
+      "Funding",
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "dod-alsrp",
+    "name": "DoD CDMRP ALS Research Program",
+    "category": "Funding",
+    "region": "United States",
+    "url": "https://cdmrp.health.mil/alsrp",
+    "topics": [
+      "Funding",
+      "Clinical trials",
+      "Veterans"
+    ],
+    "related": []
+  },
+  {
+    "id": "horizon-europe",
+    "name": "Horizon Europe (European Commission)",
+    "category": "Funding",
+    "region": "Europe",
+    "url": "https://research-and-innovation.ec.europa.eu",
+    "topics": [
+      "Funding"
+    ],
+    "related": []
+  },
+  {
+    "id": "mrc-uk",
+    "name": "UK Medical Research Council (UKRI)",
+    "category": "Funding",
+    "region": "United Kingdom",
+    "url": "https://www.ukri.org/councils/mrc",
+    "topics": [
+      "Funding"
+    ],
+    "related": []
+  },
+  {
+    "id": "nihr",
+    "name": "NIHR (National Institute for Health and Care Research)",
+    "category": "Funding",
+    "region": "United Kingdom",
+    "url": "https://www.nihr.ac.uk",
+    "topics": [
+      "Funding",
+      "Clinical trials"
+    ],
+    "related": []
+  },
+  {
+    "id": "cihr",
+    "name": "Canadian Institutes of Health Research",
+    "category": "Funding",
+    "region": "Canada",
+    "url": "https://cihr-irsc.gc.ca",
+    "topics": [
+      "Funding"
+    ],
+    "related": []
+  },
+  {
+    "id": "brain-canada",
+    "name": "Brain Canada Foundation",
+    "category": "Funding",
+    "region": "Canada",
+    "url": "https://braincanada.ca",
+    "topics": [
+      "Funding"
+    ],
+    "related": []
+  },
+  {
+    "id": "nhmrc",
+    "name": "NHMRC and Medical Research Future Fund (Australia)",
+    "category": "Funding",
+    "region": "Australia",
+    "url": "https://www.nhmrc.gov.au",
+    "topics": [
+      "Funding"
+    ],
+    "related": []
+  },
+  {
+    "id": "amed",
+    "name": "AMED (Japan Agency for Medical Research and Development)",
+    "category": "Funding",
+    "region": "Japan",
+    "url": "https://www.amed.go.jp",
+    "topics": [
+      "Funding"
+    ],
+    "related": []
+  },
+  {
+    "id": "research-ireland",
+    "name": "Research Ireland (formerly Science Foundation Ireland)",
+    "category": "Funding",
+    "region": "Ireland",
+    "url": "https://www.researchireland.ie",
+    "topics": [
+      "Funding"
+    ],
+    "related": []
+  },
+  {
+    "id": "lifearc",
+    "name": "LifeArc",
+    "category": "Funding",
+    "region": "United Kingdom",
+    "url": "https://www.lifearc.org",
+    "topics": [
+      "Funding",
+      "iPSC models"
+    ],
+    "related": []
+  },
+  {
+    "id": "pcori",
+    "name": "PCORI (Patient-Centered Outcomes Research Institute)",
+    "category": "Funding",
+    "region": "United States",
+    "url": "https://www.pcori.org",
+    "topics": [
+      "Funding",
+      "Real world evidence",
+      "Patient-reported data"
+    ],
+    "related": []
+  },
+  {
+    "id": "aan-annual",
+    "name": "AAN Annual Meeting",
+    "category": "Meetings",
+    "region": "United States",
+    "url": "https://www.aan.com/events/annual-meeting",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "mda-conference",
+    "name": "MDA Clinical and Scientific Conference",
+    "category": "Meetings",
+    "region": "United States",
+    "url": "https://www.mdaconference.org/",
+    "topics": [
+      "Clinical care",
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "alstdi-summit",
+    "name": "ALS TDI Summit · 2026 research highlights",
+    "category": "Meetings",
+    "region": "United States",
+    "url": "https://www.als.net/news/key-insights-from-the-2026-als-tdi-summit/",
+    "topics": [
+      "Community",
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "als-canada-forum",
+    "name": "ALS Canada · ALS Advance National Meetings",
+    "category": "Meetings",
+    "region": "Canada",
+    "url": "https://als.ca/research/als-advance-national-meetings/",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "amia-symposium",
+    "name": "AMIA Annual Symposium",
+    "category": "Meetings",
+    "region": "United States",
+    "url": "https://amia.org/education-events/annual-symposium",
+    "topics": [
+      "Informatics",
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "ispor-annual",
+    "name": "ISPOR Annual Meeting · 2027",
+    "category": "Meetings",
+    "region": "United States",
+    "url": "https://www.ispor.org/conferences-education/event/2027/05/23/default-calendar/ispor-2027",
+    "topics": [
+      "Health economics",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "ohdsi-symposium",
+    "name": "OHDSI Global Symposium",
+    "category": "Meetings",
+    "region": "United States",
+    "url": "https://www.ohdsi.org/global-events/",
+    "topics": [
+      "Data standards",
+      "Real world evidence",
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "ismb",
+    "name": "ISMB (Intelligent Systems for Molecular Biology)",
+    "category": "Meetings",
+    "region": "International",
+    "url": "https://www.iscb.org/conferences-events/about-ismb",
+    "topics": [
+      "Multi-omics",
+      "AI / machine learning"
+    ],
+    "related": []
+  },
+  {
+    "id": "sfn",
+    "name": "Society for Neuroscience Annual Meeting",
+    "category": "Meetings",
+    "region": "United States",
+    "url": "https://www.sfn.org/meetings",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "wms-congress",
+    "name": "World Muscle Society Congress",
+    "category": "Meetings",
+    "region": "International",
+    "url": "https://www.worldmusclesociety.org/m/events/future-wms-congresses",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "target-als-meeting",
+    "name": "Target ALS Annual Meeting",
+    "category": "Meetings",
+    "region": "United States",
+    "url": "https://targetals.org/annual-meeting/",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "icnmd",
+    "name": "International Congress on Neuromuscular Diseases (ICNMD)",
+    "category": "Meetings",
+    "region": "International",
+    "url": "https://icnmd.org/about-icnmd/",
+    "topics": [
+      "Clinical care",
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "ean-congress",
+    "name": "European Academy of Neurology Congress",
+    "category": "Meetings",
+    "region": "Europe",
+    "url": "https://www.ean.org/meet/congresses",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "ashg",
+    "name": "ASHG Annual Meeting",
+    "category": "Meetings",
+    "region": "United States",
+    "url": "https://www.ashg.org/meetings/",
+    "topics": [
+      "Genetics"
+    ],
+    "related": []
+  },
+  {
+    "id": "amia-summit",
+    "name": "AMIA Informatics Summit",
+    "category": "Meetings",
+    "region": "United States",
+    "url": "https://amia.org/education-events/informatics-summit",
+    "topics": [
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "ispor-europe",
+    "name": "ISPOR Europe · 2027",
+    "category": "Meetings",
+    "region": "Europe",
+    "url": "https://www.ispor.org/conferences-education/event/2027/11/14/default-calendar/ispor-europe-2027",
+    "topics": [
+      "Health economics",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "ga4gh-connect",
+    "name": "GA4GH Connect and Plenary",
+    "category": "Meetings",
+    "region": "International",
+    "url": "https://www.ga4gh.org/news-events/events/",
+    "topics": [
+      "Data standards",
+      "Genetics"
+    ],
+    "related": []
+  },
+  {
+    "id": "mnd-australia-symposium",
+    "name": "Australian and New Zealand MND Research Symposium · 2024 report",
+    "category": "Meetings",
+    "region": "Australia",
+    "url": "https://www.mndaustralia.org.au/articles/world-leading-researchers-gather-at-mnd-symposium/",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-als-ftd",
+    "name": "Amyotrophic Lateral Sclerosis and Frontotemporal Degeneration",
+    "category": "Journals",
+    "region": "International",
+    "url": "https://www.tandfonline.com/journals/iafd20",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-jnnp",
+    "name": "Journal of Neurology, Neurosurgery and Psychiatry",
+    "category": "Journals",
+    "region": "United Kingdom",
+    "url": "https://jnnp.bmj.com",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-lancet-neurol",
+    "name": "The Lancet Neurology",
+    "category": "Journals",
+    "region": "United Kingdom",
+    "url": "https://www.thelancet.com/journals/laneur",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-brain",
+    "name": "Brain",
+    "category": "Journals",
+    "region": "United Kingdom",
+    "url": "https://academic.oup.com/brain",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-annals",
+    "name": "Annals of Neurology",
+    "category": "Journals",
+    "region": "United States",
+    "url": "https://onlinelibrary.wiley.com/journal/15318249",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-muscle-nerve",
+    "name": "Muscle & Nerve",
+    "category": "Journals",
+    "region": "United States",
+    "url": "https://onlinelibrary.wiley.com/journal/10974598",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-neurology",
+    "name": "Neurology",
+    "category": "Journals",
+    "region": "United States",
+    "url": "https://www.neurology.org",
+    "topics": [
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-jnd",
+    "name": "Journal of Neuromuscular Diseases",
+    "category": "Journals",
+    "region": "International",
+    "url": "https://journals.sagepub.com/home/jnd",
+    "topics": [
+      "Real world evidence",
+      "Education"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-jamia",
+    "name": "Journal of the American Medical Informatics Association",
+    "category": "Journals",
+    "region": "United States",
+    "url": "https://academic.oup.com/jamia",
+    "topics": [
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-jbi",
+    "name": "Journal of Biomedical Informatics",
+    "category": "Journals",
+    "region": "International",
+    "url": "https://www.sciencedirect.com/journal/journal-of-biomedical-informatics",
+    "topics": [
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-sci-data",
+    "name": "Scientific Data",
+    "category": "Journals",
+    "region": "International",
+    "url": "https://www.nature.com/sdata",
+    "topics": [
+      "Data access",
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-plos-dh",
+    "name": "PLOS Digital Health",
+    "category": "Journals",
+    "region": "International",
+    "url": "https://journals.plos.org/digitalhealth",
+    "topics": [
+      "Digital health",
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-ojrd",
+    "name": "Orphanet Journal of Rare Diseases",
+    "category": "Journals",
+    "region": "Europe",
+    "url": "https://ojrd.biomedcentral.com",
+    "topics": [
+      "Real world evidence",
+      "Epidemiology"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-pds",
+    "name": "Pharmacoepidemiology and Drug Safety",
+    "category": "Journals",
+    "region": "International",
+    "url": "https://onlinelibrary.wiley.com/journal/10991557",
+    "topics": [
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "j-value-health",
+    "name": "Value in Health",
+    "category": "Journals",
+    "region": "International",
+    "url": "https://www.valueinhealthjournal.com",
+    "topics": [
+      "Health economics",
+      "Real world evidence"
+    ],
+    "related": []
+  },
+  {
+    "id": "ror",
+    "name": "Research Organization Registry (ROR)",
+    "category": "Research discovery",
+    "region": "International",
+    "url": "https://ror.org",
+    "topics": [
+      "Data access",
+      "Open source"
+    ],
+    "related": []
+  },
+  {
+    "id": "pubmed",
+    "name": "PubMed and NCBI E-utilities",
+    "category": "Research discovery",
+    "region": "United States",
+    "url": "https://pubmed.ncbi.nlm.nih.gov",
+    "topics": [
+      "Education",
+      "Informatics"
+    ],
+    "related": []
+  },
+  {
+    "id": "europe-pmc",
+    "name": "Europe PMC",
+    "category": "Research discovery",
+    "region": "Europe",
+    "url": "https://europepmc.org",
+    "topics": [
+      "Education",
+      "Informatics",
+      "Funding"
+    ],
+    "related": []
+  },
+  {
+    "id": "openalex",
+    "name": "OpenAlex",
+    "category": "Research discovery",
+    "region": "International",
+    "url": "https://openalex.org",
+    "topics": [
+      "Informatics",
+      "Data access",
+      "Open source"
+    ],
+    "related": []
+  },
+  {
+    "id": "datacite",
+    "name": "DataCite",
+    "category": "Research discovery",
+    "region": "International",
+    "url": "https://datacite.org",
+    "topics": [
+      "Data access"
+    ],
+    "related": []
+  },
+  {
+    "id": "orcid",
+    "name": "ORCID",
+    "category": "Research discovery",
+    "region": "International",
+    "url": "https://orcid.org",
+    "topics": [
+      "Data access"
+    ],
+    "related": []
+  }
+]

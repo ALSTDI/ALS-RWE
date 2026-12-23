@@ -30,6 +30,6 @@ For studies using the ARC data set, follow the [ARC citation instructions](ga4gh
 
 This work was supported in part by the Centers for Disease Control and Prevention, grant R01-TS000341.
 
-The [ALS/MND directory](ecosystem/index.md) draws on the MND Ecosystem Atlas, ALS Therapy Development Institute, v0.4.1, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selection, descriptions and topic links have been revised. The interactive views come from [BoyceLab](https://boycelab.github.io/MND-ecosystem/#v=network). Third-party resources have their own review procedures and terms.
+The [ALS/MND directory](ecosystem/index.md) draws on the MND Ecosystem Atlas, ALS Therapy Development Institute, v0.4.1, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). ALS TDI hosts this edition of the network, profiles, study guides and timeline. Selection, descriptions and topic associations have been revised. See [sources and downloads](ecosystem/index.md#quality) for coverage and limitations. External data providers set their own access terms.
 
 The home page uses an AI-generated motor neuron illustration. It is a visual interpretation. The labs use fictional data. The [SQLite lab](sql-lab/index.md) uses [sql.js](assets/lab/sql-js-license.txt). [DM Sans](assets/hub/dm-sans-license.txt) and [Lora](assets/hub/lora-license.txt) are served locally.

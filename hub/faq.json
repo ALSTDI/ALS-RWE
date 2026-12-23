@@ -108,5 +108,45 @@
     "question": "What belongs in a research summary or teaching slide?",
     "answer": "Give the study question, data source, time period and outcome definition. Show the eligible count alongside the number with usable measurements. Explain the main uncertainty and state whether the example comes from a peer-reviewed study, a preprint or fictional teaching data.",
     "lesson": "communication"
+  },
+  {
+    "question": "Does a speech feature table give us permission to use the recordings?",
+    "answer": "Check each data type and intended use with the data steward. Verify whether the original files exist, who may process them and whether derived outputs can leave the approved environment.",
+    "lesson": "access-review"
+  },
+  {
+    "question": "How do I determine whether a local FVC label belongs in my concept set?",
+    "answer": "Confirm the test name, units, method, posture and source workflow with the site. Review unmapped and unexpected mappings. Keep percent predicted separate from volume and compare counts before and after each change.",
+    "lesson": "site-audit"
+  },
+  {
+    "question": "Why review notes with no keyword hits?",
+    "answer": "That is where missed cases appear. Review a sample of both hits and misses using a written event definition. Report the sampling method so another analyst can estimate sensitivity correctly.",
+    "lesson": "note-validation"
+  },
+  {
+    "question": "Can I map a trial visit label directly to a registry assessment date?",
+    "answer": "Check the actual assessment date, visit window, time origin and any imputation or substitution rules. Preserve the planned visit label for traceability and distinguish observed measurements from derived analysis values.",
+    "lesson": "trial-reuse"
+  },
+  {
+    "question": "Can we assign a personal transportation barrier from a neighborhood index?",
+    "answer": "Use a neighborhood measure to describe area context. To code an individual barrier, look for a dated screen, response or other documented evidence. Keep missing screening information separate from a recorded negative response.",
+    "lesson": "social-context"
+  },
+  {
+    "question": "Can a file pass a schema check and still contain an invalid ALSFRS-R total?",
+    "answer": "Yes. A file can contain valid individual responses and still have a duplicate, a missing item or an incorrect scoring branch. Reconcile item identities and the total at the assessment level.",
+    "lesson": "schema-checks"
+  },
+  {
+    "question": "Why keep all recordings from one person in the same model evaluation group?",
+    "answer": "A model may recognize a speaker or a recording setup it has already seen. If the intended use involves new people, keep each person’s recordings together and check for overlap across data sources.",
+    "lesson": "model-validation"
+  },
+  {
+    "question": "How should an implementation pilot distinguish adoption from data quality?",
+    "answer": "Count which eligible clinics used the workflow. Then measure coverage and accuracy among the records at those clinics. An accurate export from one site can coexist with low adoption across the network.",
+    "lesson": "implementation"
   }
 ]

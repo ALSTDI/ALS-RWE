@@ -30,7 +30,7 @@ Prediction estimates a person's risk of an outcome. It does not estimate the eff
 | 9:50 – 10:30 | The PatientLevelPrediction workflow: data, population, model, evaluation |
 | 10:30 – 10:45 | Break |
 | 10:45 – 11:15 | Live demo |
-| 11:15 – 12:15 | Lab: run a model against your CDM, or use the Colab notebook with synthetic data |
+| 11:15 – 12:15 | Lab: run a model against a synthetic training CDM or use the synthetic Colab notebook |
 | 12:15 – 12:45 | Interpreting discrimination and calibration |
 | 12:45 – 1:00 | Recap and next steps |
 

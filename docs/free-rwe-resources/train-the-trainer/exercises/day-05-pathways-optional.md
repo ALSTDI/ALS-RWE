@@ -45,7 +45,7 @@ If you already have some of these concept sets from Day 2, build cohorts from th
 4. Add each **event cohort** and give it a short label (e.g., "Riluzole," "Edaravone").
 5. Configure analysis settings:
     - **Combination window** (labeled Collapse Days in some ATLAS versions): 30 days (events that start within 30 days of each other are shown as a combination).
-    - **Minimum cell count:** 5 for synthetic practice. Follow local disclosure rules for actual data.
+    - **Minimum cell count:** 5 for synthetic practice. Use only the training source.
     - **Maximum path length:** 5 (traces up to 5 steps per person).
     - **Allow repeats:** off for the first run.
 6. Save and **Generate** against your training CDM.

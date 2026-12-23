@@ -649,8 +649,364 @@
     ]
   },
   {
+    "id": "access-review",
+    "track": "Applied methods",
+    "title": "Plan access to ALS speech recordings",
+    "minutes": 8,
+    "intro": "A research team can already analyze speaking rates. It now wants to measure pause duration from the original audio. What changes in the data request?",
+    "sections": [
+      {
+        "heading": "Trace the files behind a number",
+        "body": "A row with words per minute could come from a recording, a transcript or manual timing. Request a file inventory with the study key, session, task, language, recording format, sample rate, quality flags and feature extraction version. Count unique people, sessions and files separately. Confirm which team can reopen a source recording to investigate a discrepancy."
+      },
+      {
+        "heading": "Review access for each type of file",
+        "body": "Compare the scope of the proposed analysis with consent, ethics review, data use terms and the approved computing environment. A voice or spoken name can identify someone even after the filename changes. Document who can hear recordings, where processing occurs, what outputs can leave and when copies expire. If raw transfer is outside scope, ask whether approved local processing could produce the necessary measures."
+      },
+      {
+        "heading": "Check what survives processing",
+        "body": "Test the workflow on fictional audio. Compare duration, sample rate and channel count before and after conversion. A process that removes pauses can invalidate an analysis of pause duration. Record software settings, failed sessions and any restrictions on reuse of the derived features."
+      }
+    ],
+    "exercise": "In a fictional study, 60 sessions have a speech rate. The recording inventory lists 48 files, one per session. Four recordings failed quality review. Only the rate table is approved for the central team. How many sessions can the team reprocess today?",
+    "solution": "None centrally under the stated scope. The inventory identifies 44 potentially usable recordings out of 60 sessions (73%). Confirm local processing authority or obtain approval for the new use before reprocessing. Account separately for 12 absent files and four quality failures.",
+    "question": "Which step could change a pause duration measure even if the study key stays correct?",
+    "options": [
+      "Sorting the inventory by session",
+      "Trimming silent intervals during conversion",
+      "Renaming the project folder"
+    ],
+    "correct": 1,
+    "feedback": "Removing silence changes the signal used to calculate pauses. Preserve the original processing history and test the effect of conversion.",
+    "sources": [
+      {
+        "label": "NIH guidance on protecting privacy when sharing scientific data",
+        "url": "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-22-213.html"
+      },
+      {
+        "label": "Bridge2AI example of separate access to audio and derived features",
+        "url": "https://physionet.org/news/post/bridge2ai-adult-voice-data-on-synapse/"
+      },
+      {
+        "label": "Motor and speech measures in ALS progression research",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31947236/"
+      }
+    ]
+  },
+  {
+    "id": "site-audit",
+    "track": "Applied methods",
+    "title": "Investigate an unmapped respiratory test across sites",
+    "minutes": 10,
+    "intro": "An analyst receives one OMOP extract per hospital. At one site, a query finds almost no forced vital capacity (FVC) results after a software change. Where did the measurements go?",
+    "sections": [
+      {
+        "heading": "Compare the source and the export",
+        "body": "Keep the hospital, extract date, source system and vocabulary version on the audit log. By site and month, count eligible people, people with a pulmonary test, raw result rows and results returned by the standard concept set. Ask the site to distinguish a test that was never collected from a report stored outside the structured export."
+      },
+      {
+        "heading": "Inspect source values before remapping",
+        "body": "In OMOP MEASUREMENT, inspect measurement_source_value and unit_source_value alongside measurement_concept_id. A concept ID of 0 flags a missing standard mapping. Search both unmapped rows and rows mapped to unexpected concepts. Review local labels such as “FVC seated L” and “FVC % pred” with the site. Separate volume, percent predicted, posture and test method. Keep ambiguous labels in a review queue."
+      },
+      {
+        "heading": "Reconcile the change",
+        "body": "Save each mapping decision, rationale and reviewer. Run the revised mapping on a test extract, repeat the same counts and compare the units, value distributions and distinct people before and after. A general data quality dashboard can flag anomalies. A study-specific audit tests whether the recovered observations answer this ALS question."
+      }
+    ],
+    "exercise": "A fictional hospital exports 120 test rows. The volume query returns 70. Of 50 unmapped rows, review confirms 30 FVC results in liters, 12 percent predicted and eight unclear. All 30 volume rows are valid and unique. How many can the revised volume query return?",
+    "solution": "The revised query can return 100 volume results. Route the 12 percent predicted results to a separate measure and hold eight for review. All 120 rows are accounted for. Count distinct people separately because several tests can belong to one person.",
+    "question": "A second site exports no structured FVC rows. What should the analyst check first?",
+    "options": [
+      "Whether testing appears in a separate report system or excluded table",
+      "Whether the site can be assigned the network average",
+      "Whether missing FVC values should be set to zero"
+    ],
+    "correct": 0,
+    "feedback": "Inspect the path from the clinic to the extract. A missing table and a missing mapping require different fixes.",
+    "sources": [
+      {
+        "label": "OHDSI OMOP CDM v5.4 field conventions",
+        "url": "https://ohdsi.github.io/CommonDataModel/cdm54.html"
+      },
+      {
+        "label": "OHDSI Data Quality Dashboard",
+        "url": "https://ohdsi.github.io/DataQualityDashboard/"
+      }
+    ]
+  },
+  {
+    "id": "note-validation",
+    "track": "Applied methods",
+    "title": "Validate a search for ventilation use in notes",
+    "minutes": 10,
+    "intro": "A note search finds “NIV ordered” and “uses NIV nightly.” Only one states current use of noninvasive ventilation. How well does a natural language processing (NLP) rule distinguish them?",
+    "sections": [
+      {
+        "heading": "Set one target and one counting unit",
+        "body": "For this exercise, count one person per index visit. A positive label requires explicit documentation of current home use at that visit. Classify orders, planned trials, past use, negated mentions and family history separately. Keep documentation of nonuse distinct from missing evidence. Save the note date and supporting words inside the approved review environment."
+      },
+      {
+        "heading": "Find candidates, then read the context",
+        "body": "A starter regular expression such as \\b(NIV|BiPAP|noninvasive ventilation)\\b with case ignored finds mentions. Review spelling variants, copied text and references to other people. Test how the rule handles “no NIV yet,” “father used NIV” and “started nocturnal ventilation.” The last example illustrates a wording the starter pattern misses."
+      },
+      {
+        "heading": "Check performance on unseen records",
+        "body": "Have reviewers independently label a sample that includes both search hits and misses. Resolve differences using the written definition. Keep all notes from each person together when separating development and testing. Calculate positive predictive value and sensitivity by site. If sampling rates differ for hits and misses, account for that design when estimating performance."
+      }
+    ],
+    "exercise": "Reviewers label all 100 fictional index visits. A rule flags 30, of which 24 meet the definition. Reviewers find eight additional positives among the 70 unflagged visits. Calculate positive predictive value and sensitivity.",
+    "solution": "Positive predictive value is 24 of 30 flagged visits (80%). Sensitivity is 24 of the 32 visits with documented use (75%). Inspect the six false positives and eight missed positives before revising the rule. Use a fresh test set for the next evaluation.",
+    "question": "Which note meets the exercise definition?",
+    "options": [
+      "NIV ordered today for home delivery",
+      "NIV discussed at last visit",
+      "Currently using NIV at home every night"
+    ],
+    "correct": 2,
+    "feedback": "The final note documents current home use. It still leaves the date of first use uncertain.",
+    "sources": [
+      {
+        "label": "ConText and the interpretation of clinical mentions",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19435614/"
+      },
+      {
+        "label": "An ALS example of retrospective clinical note review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18985465/"
+      }
+    ]
+  },
+  {
+    "id": "trial-reuse",
+    "track": "Applied methods",
+    "title": "Trace an ALS trial outcome through CDISC files",
+    "minutes": 12,
+    "intro": "An ALS trial and a registry both list a week 24 ALSFRS-R score. Before proposing an external comparison, establish which scores were observed and which were derived.",
+    "sections": [
+      {
+        "heading": "Inventory the trial package",
+        "body": "Look for the protocol, statistical analysis plan, annotated case report form, data dictionary, reviewer guides and Define-XML metadata. Some releases include CDISC Study Data Tabulation Model (SDTM) files and Analysis Data Model (ADaM) files. Others use custom tables. Inventory what the release actually contains and check its permitted uses before planning a conversion."
+      },
+      {
+        "heading": "Follow one score back to its source",
+        "body": "In a CDISC package, check the SDTM questionnaires domain (QS) for item results if the study stored them there. Find the analysis population in the subject-level ADaM file (ADSL) and the outcome in the documented analysis table. Use study and subject identifiers, questionnaire version, item, actual assessment date, visit window and derivation flags to reconcile one total. Look for imputation, replacement visits and changes to baseline rules."
+      },
+      {
+        "heading": "Decide whether the comparison is defensible",
+        "body": "Before mapping to OMOP, retain original variables, record identifiers and derivations in a crosswalk. Preserve observed items separately from imputed analysis values. Reproduce the trial counts before applying common rules. Compare eligibility, onset duration, baseline function, visit windows, care era and handling of death. If the groups lack overlap, report feasibility and explain why an effect estimate would be unreliable."
+      }
+    ],
+    "exercise": "A fictional trial analysis includes 90 week 24 totals among 100 eligible people. Fifteen totals were carried forward from prior visits. A registry has 60 observed totals among 100 eligible people. All actual week 24 assessments meet the same window. What observed coverage can you compare?",
+    "solution": "The trial has 75 observed totals among 100 eligible people (75%). The registry has 60 of 100 (60%). Keep the 15 carried-forward values identified for reproducing the trial analysis. These percentages describe coverage and cannot establish a treatment effect.",
+    "question": "Which document is most useful for decoding a study-specific analysis variable alongside the analysis plan?",
+    "options": [
+      "A list of trial sites",
+      "The release’s Define-XML metadata or data dictionary",
+      "The publication abstract alone"
+    ],
+    "correct": 1,
+    "feedback": "Study metadata describe variables and their origins. Trace the derivation against the analysis plan and actual records before pooling values.",
+    "sources": [
+      {
+        "label": "CDISC overview of ADaM and traceability",
+        "url": "https://www.cdisc.org/standards/foundational/adam/primer"
+      },
+      {
+        "label": "CDISC Define-XML metadata",
+        "url": "https://www.cdisc.org/standards/data-exchange/define-xml"
+      },
+      {
+        "label": "CDISC questionnaire mapping supplements",
+        "url": "https://www.cdisc.org/faq/qrs/what-included-qrs-supplement"
+      },
+      {
+        "label": "Eligibility criteria in ALS clinical trials",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30626653/"
+      }
+    ]
+  },
+  {
+    "id": "social-context",
+    "track": "Applied methods",
+    "title": "Study access to ALS clinics without assuming why visits were missed",
+    "minutes": 9,
+    "intro": "A map shows longer journeys to multidisciplinary ALS clinics in some areas. Can the study measure whether travel affected attendance? Start by separating the evidence available about people, places and visits.",
+    "sections": [
+      {
+        "heading": "Define access and attendance separately",
+        "body": "Choose the relevant visit type, clinic location and scheduling period. Distinguish completed visits, cancellations, rescheduled appointments and unknown status. Decide whether a switch to telehealth counts as a completed visit. For social determinants of health (SDOH), inspect dated screening responses, social work notes and coded observations. Track whether screening took place before interpreting an absent transportation code."
+      },
+      {
+        "heading": "Select a geographic measure",
+        "body": "Within the approved environment, link the residence at the time of scheduling to the appropriate boundary year. For a US study, a CDC/ATSDR Social Vulnerability Index (SVI) tract ranking describes relative vulnerability among areas. The Area Deprivation Index (ADI) offers neighborhood rankings at the census block group level. Record the index year, geography and comparison population. Keep these area measures separate from individual reports of transportation difficulty."
+      },
+      {
+        "heading": "Audit missing locations",
+        "body": "Calculate travel time to the scheduled clinic and, if relevant, the nearest eligible clinic. Record travel mode, routing assumptions and geocoding quality. Compare the share of usable addresses by site and visit status. Document any changes after excluding low-quality matches. Review small cells and avoid displaying home locations."
+      }
+    ],
+    "exercise": "In a fictional study, 100 people each have one scheduled in-person visit. Of 80 with a mapped residence, 60 attend. Of 20 without a usable location, 10 attend. What does a map-only analysis leave out?",
+    "solution": "Attendance is 60 of 80 (75%) in the mapped subset, 10 of 20 (50%) in the unmapped subset and 70 of 100 (70%) overall. The mapped subset has higher observed attendance. The study still lacks travel estimates for 20 people and cannot infer why anyone missed a visit.",
+    "question": "A residence falls in a tract with a high national SVI ranking. What can the study report?",
+    "options": [
+      "The tract ranks relatively high in the selected national release",
+      "The household lacked a vehicle",
+      "Transportation caused the missed visit"
+    ],
+    "correct": 0,
+    "feedback": "The rank characterizes an area. Individual access barriers and reasons for a missed visit require separate evidence.",
+    "sources": [
+      {
+        "label": "CDC/ATSDR guidance on SVI rankings and geography",
+        "url": "https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html"
+      },
+      {
+        "label": "University of Wisconsin guide to ADI rankings",
+        "url": "https://www.neighborhoodatlas.medicine.wisc.edu/faq"
+      },
+      {
+        "label": "US study of geographic proximity to ALS clinics",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29262737/"
+      }
+    ]
+  },
+  {
+    "id": "schema-checks",
+    "track": "Applied methods",
+    "title": "Test an ALSFRS-R data dictionary with LinkML",
+    "minutes": 9,
+    "intro": "Two clinics send monthly functional assessments. Both files load successfully, but one stores a missing item as 9. How could a shared schema catch the error before scoring?",
+    "sections": [
+      {
+        "heading": "Describe one response",
+        "body": "LinkML lets a team describe classes of records and their fields, called slots. For this exercise, define one row per assessment and item. Require a study key, assessment ID, instrument version, item code and response status. Allow an integer score from 0 to 4. Specify a missing reason separately so the valid score 0 retains its meaning."
+      },
+      {
+        "heading": "Test valid and invalid examples",
+        "body": "Run linkml validate with a versioned schema and fictional examples. Include a valid zero, an out-of-range score, an absent assessment ID and an unsupported status. In a separate consistency check, require a score for an answered item and a reason for a missing item. Preserve original source values when converting documented local missing codes."
+      },
+      {
+        "heading": "Check the entire assessment",
+        "body": "Group responses by study key, assessment ID and instrument version. Verify the expected item set, detect duplicate entries and apply the appropriate branching rules. Recalculate complete totals and compare them with the submitted total. A valid integer range alone cannot detect two copies of the same response."
+      }
+    ],
+    "exercise": "A fictional assessment has 12 rows with scores between 0 and 4. Two represent the same swallowing item and one required item is absent. The submitted total is 36. Does the record pass the study’s complete-form rule?",
+    "solution": "No. The file contains 11 distinct items. Check whether the duplicate is a correction and whether the missing item exists in the source. Retain the submitted total as supplied and flag it for review. Do not manufacture the missing response by subtraction.",
+    "question": "How should a documented local code of 9 for an unanswered item be represented?",
+    "options": [
+      "A score of 0",
+      "A score of 4",
+      "An absent score with a missing status and retained source code"
+    ],
+    "correct": 2,
+    "feedback": "Zero is a valid response. Preserving the reason and raw code makes the transformation auditable.",
+    "sources": [
+      {
+        "label": "LinkML fields and constraints",
+        "url": "https://linkml.io/linkml/schemas/slots.html"
+      },
+      {
+        "label": "LinkML validation command",
+        "url": "https://linkml.io/linkml/cli/validate.html"
+      },
+      {
+        "label": "Harmonized ALSFRS-R administration procedures",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37728307/"
+      }
+    ]
+  },
+  {
+    "id": "model-validation",
+    "track": "Applied methods",
+    "title": "Evaluate an ALS prediction model at a new clinic",
+    "minutes": 11,
+    "intro": "A model estimates whether a six-month ALSFRS-R will be recorded. A second clinic uses a different follow-up schedule. How can the research team test whether the predictions still hold?",
+    "sections": [
+      {
+        "heading": "Define what the model predicts",
+        "body": "For this fictional project, predict the probability of a complete assessment on days 150 to 210 after entry. Define eligibility and the observation period before extracting predictors. Count a documented death before the window separately in reporting and specify how it contributes to the target. Distinguish a missing visit from an incomplete data feed. This model predicts documentation, so interpreting its output as disease progression would change the question."
+      },
+      {
+        "heading": "Prevent information leakage",
+        "body": "Freeze the model, preprocessing and outcome definition before testing. Use only information available at entry. Exclude future appointments booked after entry and summaries calculated from later visits. Keep repeated recordings from each person together. Reserve an independent clinic for evaluation. If a team adjusts the model using that clinic, reserve new data to evaluate the revision."
+      },
+      {
+        "heading": "Compare predictions with observations",
+        "body": "Assess discrimination, the ability to rank outcomes, and calibration, the agreement between probabilities and observed rates. Compare average predictions with observed proportions across the range of risk, with uncertainty. Inspect missing inputs and errors by clinic and baseline function. Repeat checks after changes in documentation or visit scheduling. Apply the same scrutiny to regression and machine learning models."
+      }
+    ],
+    "exercise": "In a fictional validation group of 100 people with complete ascertainment, mean predicted follow-up is 80%. Sixty people have a recorded score in the window. What can you say about performance?",
+    "solution": "The model predicts 80 documented follow-ups in aggregate. The observed count is 60. The average prediction exceeds the observed proportion by 20 percentage points. This comparison alone cannot tell whether the model ranks people accurately. Inspect calibration across risk groups and check how the new clinic records visits.",
+    "question": "Which predictor would leak future information into an entry-time model?",
+    "options": [
+      "Baseline ALSFRS-R",
+      "Number of clinic visits completed in the next three months",
+      "Time from diagnosis to study entry"
+    ],
+    "correct": 1,
+    "feedback": "Visits completed later are unavailable at entry. Including them can make a retrospective test look better than a prospective application.",
+    "sources": [
+      {
+        "label": "TRIPOD+AI reporting guidance",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38626948/"
+      },
+      {
+        "label": "BMJ guide to external validation",
+        "url": "https://www.bmj.com/content/384/bmj-2023-074820"
+      },
+      {
+        "label": "Published ALS example of developing and validating a prognostic model",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29598923/"
+      }
+    ]
+  },
+  {
+    "id": "implementation",
+    "track": "Applied methods",
+    "title": "Test whether clinics can repeat a data workflow",
+    "minutes": 9,
+    "intro": "A pilot adds the testing position to FVC results. A second clinic documents position in a different system. How can the project tell whether the workflow will transfer?",
+    "sections": [
+      {
+        "heading": "Find the gap in each clinic",
+        "body": "Follow a test from the respiratory therapist’s entry through the local system, export and research table. Identify who can check the original result and who maintains the mapping. If posture exists in the source and disappears during export, repair the extraction. If the clinical form lacks a field, review the documentation workflow with the clinical lead."
+      },
+      {
+        "heading": "Match the response to the cause",
+        "body": "Use the Consolidated Framework for Implementation Research (CFIR) to organize observations about the task, local setting and available resources. Pilot one change at a time. Record staff minutes, exceptions and any new errors. Assign responsibility for resolving ambiguous entries and revisiting the process after software changes."
+      },
+      {
+        "heading": "Measure adoption and fidelity",
+        "body": "Define adoption as the share of eligible clinics using the workflow. For this pilot, measure fidelity as the share of reviewed tests with a documented posture that matches the exported value at adopting clinics. Track the share of eligible tests with any documented posture separately. Repeat the audit after initial support ends and compare sites before scaling."
+      }
+    ],
+    "exercise": "Four fictional clinics agree to a pilot. Three use the revised workflow. Reviewers assess all 100 eligible tests at those three clinics. Ninety tests have a documented posture in the source and 81 of those export it correctly. The remaining ten exports have a blank posture. Calculate adoption, coverage and fidelity.",
+    "solution": "Adoption is 3 of 4 clinics (75%). Source coverage is 90 of 100 tests (90%). For a fidelity check requiring a documented, matching value, 81 of 100 tests pass (81%). Among tests with source documentation, 81 of 90 export correctly (90%). Separate nine export discrepancies from ten missing source values.",
+    "question": "One clinic records posture consistently, but the exported column is always empty. Which change directly addresses this finding?",
+    "options": [
+      "Check the source-to-export mapping and rerun the audit",
+      "Train staff to type faster",
+      "Replace missing values with the most common posture"
+    ],
+    "correct": 0,
+    "feedback": "A populated source and empty export point to a problem between entry and delivery. Trace one record with the local technical team and check the fix across the full extract.",
+    "sources": [
+      {
+        "label": "CFIR and implementation planning",
+        "url": "https://cfirguide.org/cfir-implementation-planning"
+      },
+      {
+        "label": "Proctor and colleagues on implementation outcomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20957426/"
+      },
+      {
+        "label": "Seated and supine FVC in ALS",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11468332/"
+      }
+    ]
+  },
+  {
     "id": "capstone",
-    "track": "Study design",
+    "track": "Applied methods",
     "title": "Capstone · Plan an ALS study from question to report",
     "minutes": 15,
     "intro": "Can a study pair repeated blood creatinine measurements with functional assessments often enough to examine how they change together? Build a one-page feasibility plan using the fictional counts below.",

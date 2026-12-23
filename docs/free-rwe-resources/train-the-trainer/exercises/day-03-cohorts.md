@@ -2,7 +2,7 @@
 
 !!! info "Primary tool: Atlas"
     These exercises use **Atlas** for cohort building and generation. Open Atlas and confirm you can
-    create a new cohort definition and generate it against a CDM before starting.
+    create a new cohort definition and generate it against a synthetic training CDM before starting.
 
 !!! note "No CDM access? Colab fallback"
     If you don't yet have a CDM connection, a synthetic-data companion notebook is available:
@@ -36,8 +36,10 @@ A retrospective registry history can span 365 days without documenting every pre
 
 ## Step 3: Generate and read attrition
 1. Define the exit (for example, end of continuous riluzole exposure).
-2. Save and **generate** against your training CDM.
+2. Verify the source name, then **generate** against the synthetic training CDM. If the source is uncertain, stop and use the notebook above.
 3. Open the **attrition** report. Note how many people each inclusion rule removed. A rule that removes almost everyone, or no one, is a prompt to recheck the window and the logic.
+
+Label each saved report **Synthetic data only**. These counts are for practicing cohort logic.
 
 ## Step 4: Export and validate the SQL
 1. Export the cohort definition SQL from ATLAS (Export tab, SQL, your dialect). The exported SQL has parameters such as the CDM schema, the target cohort table, and the cohort ID that you fill in before running it.

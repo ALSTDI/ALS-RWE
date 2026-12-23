@@ -2,6 +2,8 @@
 
 **A hands-on, multi-session curriculum for analysts, researchers, and trainers** building expertise in the OHDSI ecosystem — from data model fundamentals to advanced analytics.
 
+[Cohort Discovery · synthetic data only](../../cohort-discovery.md){ .md-button }
+
 !!! tip "New here? Start with **Feasibility First** — is my question even answerable?"
 
     A 30-minute exemplar that takes the position of a researcher with a real question but no idea who to contact, what to ask, or whether the data can answer it. It walks from zero to a go/no-go decision on the public ATLAS demo, and it comes with a slide deck and script, a data-steward worksheet, and a checks-to-tools appendix.

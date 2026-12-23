@@ -5,13 +5,13 @@ Use the same source, vocabulary release and run date when comparing ATLAS result
 
 ## Prerequisites
 
-- An authorized training CDM, ATLAS access and a SQL client.
+- An authorized synthetic training CDM, ATLAS access and a SQL client.
 - Read access is sufficient to inspect existing results. Running generation scripts also requires a dedicated writable training schema. Never target the shared ATLAS cohort table.
 - Review the [SQL examples](omop-vocab-sql-cheat-sheet.md). Adjust the schema and replace ID lists in the templates before execution.
 
 ## Lab submission
 
-Keep work in an approved local project folder. Submit the cohort logic, query versions and permitted aggregate comparisons. Use only synthetic examples in public repositories. Exclude person identifiers, raw results, credentials and internal connection details.
+Keep work in an approved local project folder. Submit the cohort logic, query versions and permitted aggregate comparisons. Use synthetic records for every query, screenshot and submission. Exclude person identifiers, raw results, credentials and internal connection details.
 
 ---
 

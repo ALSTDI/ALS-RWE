@@ -8,7 +8,7 @@ Open the [ALS SQL lab](sql-lab/index.md) and [fictional participant case](case-s
 
 Form small groups. Invite one person to explain the clinical question, one to inspect the records and one to check the interpretation against the source data. Let people choose a role, respond in writing or use a communication device. Allow time to respond and avoid requiring personal disclosure. A single learner can take the roles in sequence.
 
-Use only the supplied fictional examples. The SQL data set and Sam’s case are independent exercises. Keep the case discussion below the timeline out of view until groups have made their decisions.
+Begin by saying “Synthetic data only.” Repeat this label on each worksheet, slide and exported table. Use only the supplied fictional examples. The SQL data set and Sam’s case are independent exercises. Keep the case discussion below the timeline out of view until groups have made their decisions.
 
 ## Run the hour
 

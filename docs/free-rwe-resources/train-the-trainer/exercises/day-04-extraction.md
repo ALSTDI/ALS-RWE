@@ -8,21 +8,21 @@
 
 !!! warning "Setup and extraction are site specific"
     These steps assume you have a generated cohort from Day 3 and read access to
-    your CDM. The method (ATLAS-exported SQL or a local pipeline) and
+    your synthetic training CDM. The method (ATLAS-exported SQL or a local pipeline) and
     the client (Databricks, DBeaver, Snowflake, Postgres, BigQuery, SQL Server,
     other) are whatever your site uses. Not everyone uses Databricks.
 
 ---
 
 ## Step 1: Pick a cohort
-Use the new-user riluzole cohort generated in Day 3 (or any small generated
-cohort you have access to). Record its `cohort_definition_id`.
+Use the new-user riluzole cohort generated in Day 3 (or another cohort generated
+from synthetic training records). Record its `cohort_definition_id`.
 
 ## Step 2: Extract using your site's method
 Choose the path that matches your site:
 
 - **SQL:** use the generated cohort as the starting table for a separate extraction query. An ATLAS cohort generation script alone returns membership and dates, without the detailed clinical events.
-- **Local pipeline:** request or trigger the extract through your site's process.
+- **Local pipeline:** request a synthetic training extract using the practice workflow.
 
 Pull, at minimum, the cohort's drug exposures and condition occurrences within a
 defined window around cohort entry.

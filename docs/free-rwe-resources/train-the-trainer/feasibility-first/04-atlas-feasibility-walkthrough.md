@@ -6,7 +6,7 @@ Use the [public ATLAS demo](https://atlas-demo.ohdsi.org/) for synthetic example
 
 ## What you are working with
 
-When available, choose SynPUF, a synthetic Medicare claims source. A claims extract can include diagnoses and billed services while omitting the numerical result of a functional assessment. Record the actual counts, including zeros, and the source and date.
+When available, choose SynPUF, a synthetic Medicare claims source. A claims extract can include diagnoses and billed services while omitting the numerical result of a functional assessment. Record the synthetic counts, including zeros, and the source and date. Label every export “Synthetic data only.”
 
 !!! tip "Practice before class"
     Use the [instructor kit](../training/feasibility-first/kit/README.md) to prepare the cohort. Save the definition and compare the entry, diagnosis and outcome counts separately.
@@ -61,13 +61,13 @@ When a cohort comes back empty, several causes look the same on screen and call 
 
 - **A logic or timing problem.** Verify the index date, date filters, observation requirements and domain. Compare counts before and after applying the window.
 
-At your own site, use the [ALS use case](../als-use-case.md) to count structured totals and, where approved, look for notes mentioning the scale.
+Use the [ALS use case](../als-use-case.md) to count structured totals in a synthetic training database. For the text exercise, use fictional notes.
 
 ## Step 6 — Take the definition with you
 
 The public ATLAS demo cannot run your study, and the definition you built there can be used elsewhere:
 
-- **Export the cohort definition** (JSON) and import it into your institution's ATLAS, where it runs against your data.
+- **Export the cohort definition** (JSON) for reuse in an ATLAS training environment with synthetic records only.
 - Use the exported JSON and SQL with the **HADES R packages** (for example CohortGenerator), after checking the package version, SQL dialect, permissions and source conventions. The Book of OHDSI (chapter 8) describes designing an analysis in a public ATLAS and running the exported code where the data are.
 
 ## What you showed in this walkthrough
@@ -77,4 +77,4 @@ The public ATLAS demo cannot run your study, and the definition you built there 
 - You can build a cohort and see each requirement narrow it.
 - You can tell a concept problem, a population problem, and a data capture problem apart, and act differently on each.
 
-Next: when your own instance has the population but not enough of it, you go to the [network](05-network-feasibility.md). To see which OHDSI tool answers each feasibility check, see the [checks-to-tools appendix](08-checks-to-tools.md).
+Next, explore [network feasibility](05-network-feasibility.md) as a planning exercise. To see which OHDSI tool answers each feasibility check, see the [checks-to-tools appendix](08-checks-to-tools.md).

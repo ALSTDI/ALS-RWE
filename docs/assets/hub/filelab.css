@@ -1,0 +1,75 @@
+#fl{padding-top:32px}
+#fl .fl-tools,#fl-audit-box label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+#fl-progress{font-weight:700;color:var(--deep)}
+#fl .fl-layout{display:grid;grid-template-columns:minmax(185px,23%) minmax(0,1fr);align-items:start;gap:clamp(22px,4vw,60px);margin:26px 0;border-top:1px solid var(--line);padding-top:28px}
+#fl .fl-list{display:grid;gap:4px}
+#fl .fl-list button{display:flex;align-items:baseline;gap:12px;text-align:left;font-size:16px;font-weight:700;line-height:1.35;padding:14px 11px;border-radius:9px}
+#fl .fl-list button>span:first-child{color:var(--purple);font-size:14px;min-width:19px}
+#fl .fl-list small{display:block;font-size:14px;font-weight:400;margin-top:3px}
+#fl .fl-list button:hover,#fl .fl-list button[aria-pressed=true]{background:var(--light);color:var(--deep)}
+#fl .fl-picker{display:none}
+#fl-case{min-width:0;font-size:16px}
+#fl-title{font-size:clamp(26px,2.6vw,35px);margin:10px 0 14px;outline:none}
+#fl .fl-frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:24px 0}
+#fl .fl-frame .fl-tools{padding:14px 18px;gap:10px}
+#fl .buttons{margin:0;align-items:center}
+#fl .buttons button{padding:8px 12px}
+#fl-preview pre,#fl-preview .scroll{margin:0;border-radius:0;max-height:345px}
+#fl-preview pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#fl-preview td,#fl-preview th{min-width:unset;white-space:nowrap;padding:11px 14px}
+#fl-preview th{font-family:monospace;font-size:14px}
+#fl-preview :focus-visible{outline-offset:-3px}
+#fl .fl-trace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:25px 0}
+#fl .fl-trace div{border-left:3px solid #dab8dc;padding-left:14px}
+#fl .fl-trace dt{font-size:14px;font-weight:bold;color:var(--deep)}
+#fl .fl-trace dd{margin:4px 0 0;font-size:15px;line-height:1.5}
+#fl fieldset{background:#faf7fc;border-radius:14px;padding:clamp(16px,2vw,26px);margin:12px 0 22px}
+#fl legend{float:left;font:400 23px/1.35 var(--serif);margin-bottom:15px}
+#fl .choice{clear:both;line-height:1.4}
+#fl-feedback:not(:empty){margin-top:15px}
+#fl-feedback strong,#fl-size strong{color:var(--deep)}
+#fl .fl-refs{margin-top:24px}
+#fl-audit-box,#fl-size{padding:18px 22px;background:#fbf8fc;border-radius:12px}
+#fl-bars>div{display:grid;grid-template-columns:50px minmax(0,1fr) 60px;align-items:center;gap:12px;font-size:15px;margin:10px 0}
+#fl-bars .fl-track{height:10px;background:#e9ddee;border-radius:6px}
+#fl-bars .fl-track span{display:block;height:100%;border-radius:6px;background:var(--purple)}
+#fl-storage{margin:30px 0 20px;border-bottom:1px solid var(--line)}
+#fl .fl-params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,166px),1fr));gap:14px}
+#fl .fl-params label,#fl .fl-picker{font-size:15px;font-weight:700;min-width:0}
+#fl .fl-params select,#fl .fl-picker select{display:block;width:100%;margin-top:6px;font-weight:400}
+#fl-size{margin:20px 0}
+@media(max-width:880px){
+ #fl .fl-layout{grid-template-columns:minmax(0,1fr);gap:24px}
+ #fl .fl-list{display:none}
+ #fl .fl-picker{display:block}
+}
+@media(max-width:600px){
+ #fl .fl-trace{grid-template-columns:minmax(0,1fr);gap:12px}
+ #fl .buttons{gap:5px}
+ #fl .buttons button{font-size:14px;padding:10px 8px}
+ #fl .fl-frame .fl-tools{padding:12px}
+ #fl-audit-box,#fl-size{padding:15px}
+ #fl-audit{width:100%;font-size:14px}
+ #fl-preview pre{font-size:13px;padding:14px}
+}
+@media print{
+ #fl .fl-list,#fl .fl-tools,#fl .fl-picker{display:none}
+ #fl .fl-layout{display:block}
+ #fl-preview pre,#fl-preview .scroll{max-height:none}
+ #fl-preview td,#fl-preview th{white-space:normal;font-size:11px;padding:5px}
+}
+.cohort .flowrow small{display:block;font-size:13px;line-height:1.35;margin-top:3px}
+.cohort-baseline{margin:12px 0 44px}
+#cohortTable .scroll{margin-bottom:16px}
+#cohortTable th[scope=row]{background:transparent;color:var(--ink);font-weight:500}
+#cohortTable table{min-width:610px;font-variant-numeric:tabular-nums}
+#cohortTable td,#cohortTable th:not(:first-child){text-align:right}
+#cohortTable td{white-space:nowrap}
+#cohortTable tbody tr:first-child{font-weight:bold}
+#cohortTable tbody tr:is(:nth-child(4),:nth-child(7),:nth-child(9)) th{border-left:3px solid #d6a8da}
+#cohortTable tbody tr:is(:nth-child(4),:nth-child(7),:nth-child(9))>*{border-top:2px solid #ddd0e4}
+@media(max-width:760px){
+ #cohortTable td,#cohortTable th{padding:10px}
+ #cohortTable tr>*:first-child{position:sticky;left:0;background:#f9f6fb;max-width:138px}
+ .cohort .flowrow small{font-size:12px}
+}

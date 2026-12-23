@@ -1,10 +1,13 @@
 # Feasibility First slide script
 
-This script goes with `Feasibility-Instructor-Deck-with-Notes.pptx`. Use these updated prompts alongside the slide headlines. Substitute the observed demo counts when presenting. The follow-along pages start at [Feasibility First](../../../feasibility-first/index.md).
+> **Synthetic data only**
+> Use only a confirmed synthetic source such as SynPUF for cohort discovery, rehearsal and classroom demonstrations. Never upload patient records or connect to a clinical database. Label all displayed counts and screenshots as synthetic. They do not represent ARC or ALS TDI study results. Published studies and source documentation are separate references.
+
+This script goes with `Feasibility-Instructor-Deck-with-Notes.pptx`. Use these updated prompts alongside the slide headlines. Use the counts from the verified synthetic demonstration when presenting. The follow-along pages start at [Feasibility First](../../../feasibility-first/index.md).
 
 ## Slide 1: Is My Question Feasible?
 
-This is a 30-minute walkthrough for researchers new to OMOP and OHDSI. It goes from a question to a go or no-go decision, using the public ATLAS demo so nobody needs institutional access yet. The running example is the ALS use case used across this program: motor neuron disease, riluzole, and the ALS Functional Rating Scale - Revised, the ALSFRS-R. The workflow is the same for any disease area, so invite people to keep their own question in mind.
+This is a 30-minute walkthrough for researchers new to OMOP and OHDSI. It goes from a question to a go or no-go decision, using a confirmed synthetic source in the public ATLAS demo. The running example is the ALS use case used across this program: motor neuron disease, riluzole, and the ALS Functional Rating Scale - Revised, the ALSFRS-R. The workflow is the same for any disease area, so invite people to keep their own question in mind.
 
 ## Slide 2: Every study starts with a question and an unfamiliar data source
 
@@ -34,7 +37,9 @@ List the checks, which the later segments answer. Do the concepts exist, as stan
 
 This is the part of the question that will take real work. The scale has a LOINC code for the panel, 82954-9, for the total score, 82953-1, and for each item, so check which codes are present in the local vocabulary release. At many sites the scores are written in clinic notes and never reach a structured table, so a query on standard concepts finds nothing. That is not a reason to abandon the question. It is a reason to learn early where the scores are kept and what it would take to use them: text extraction, chart abstraction, or a source such as a registry that collects the scale directly.
 
-## Slide 9: Find the people who run your OMOP instance
+## Slide 9: Identify who manages a study database
+
+Use slides 9 and 10 for a role-play with a fictional institution. Keep data access questions hypothetical.
 
 Suggest where to look, in rough order: the informatics core of the clinical and translational science institute, the enterprise data warehouse or research analytics team, the department of biomedical informatics, the honest broker or research data request service, and the health sciences library's data services. Tell people to ask for the OMOP CDM instance and ATLAS access by name, because institutions often have several research data platforms, such as TriNetX or Epic Cosmos, with different tools and governance. A colleague who has published a cohort study with local data is often the fastest route to a name.
 
@@ -48,11 +53,11 @@ This is the idea the demo depends on. Existence depends on the installed vocabul
 
 ## Slide 12: The domain tells you which table to look in
 
-A short point for people new to the model. Motor neuron disease is in the Condition domain and its records are in the condition occurrence table. Riluzole is in the Drug domain and its records are in drug exposure. ALSFRS-R scores, where they are structured, are in observation or measurement, depending on how the site mapped them; the ALS TDI data set stores them in observation. Looking in the wrong table and finding nothing is a common false alarm, so identify the domain first.
+A short point for people new to the model. Motor neuron disease is in the Condition domain and its records are in the condition occurrence table. Riluzole is in the Drug domain and its records are in drug exposure. ALSFRS-R scores, where they are structured, are in observation or measurement, depending on the mapping. Check the synthetic source’s documentation before selecting a table. Looking in the wrong table and finding nothing is a common false alarm, so identify the domain first.
 
-## Slide 13: The public ATLAS demo runs on synthetic Medicare claims
+## Slide 13: Confirm a synthetic source before generating the cohort
 
-Check which sources the demo offers. If SynPUF is available, describe its synthetic Medicare claims. Explain why claims may omit functional scores. Record actual counts and the date during rehearsal.
+Verify the source label and documentation before running a query. If SynPUF is unavailable and you cannot confirm another synthetic source, use the [Day 3 synthetic notebook](../../../notebooks/Day3-Cohort-Building.ipynb) to demonstrate cohort logic instead. Its inclusion rules differ from this exercise. Explain why claims may omit functional scores. Record the synthetic source and rehearsal date alongside any counts.
 
 ## Slide 14: Search, build concept sets, define the cohort, generate
 
@@ -60,15 +65,15 @@ Describe the sequence, and show a cohort that was built and saved before class. 
 
 ## Slide 15: Read the observed counts
 
-A zero outcome count is a teaching scenario. Show the results from the selected source. If the entry count is zero, discuss what the group can still learn. If records remain, check that they contain valid totals and calculate the percentage with a follow-up result.
+A zero outcome count is a teaching scenario. Show only results from the confirmed synthetic source. If the entry count is zero, discuss what the group can still learn. If records remain, check that they contain valid totals and calculate the percentage with a follow-up result.
 
 ## Slide 16: Work out which kind of empty it is
 
 After checking the dates and cohort rules, three possible causes can look the same on screen and call for different next steps. A concept problem: the codes are in the source and were left unmapped, which a steward may be able to fix. A population problem: the people are not in this source, so the question goes elsewhere. A data capture problem: the people are there and the information exists, but it was never recorded as structured data, which is the ALSFRS-R at many sites. For that one, find out where the scores are kept and what extraction would take.
 
-## Slide 17: The definition can be exported and run where the data are
+## Slide 17: Inspect the cohort definition separately from its results
 
-The public demo cannot run the study, and the work done there is not wasted. Export the cohort definition as JSON and import it into your institution's ATLAS. The exported JSON and SQL can also be run with the HADES R packages in any environment with a CDM. The Book of OHDSI describes designing an analysis in a public ATLAS and running the exported code where the data are.
+Discuss how a cohort definition can describe criteria without including clinical records. If export is available, inspect the synthetic demonstration definition and identify the entry event, time window and inclusion rules. Keep all runs in the synthetic environment. The next slides describe research planning decisions for discussion only.
 
 ## Slide 18: When one site is not enough, the study runs at each site and returns results
 
@@ -80,4 +85,4 @@ State the possible decisions. Feasible here: the population and the outcome are 
 
 ## Slide 20: Check feasibility first
 
-Close on the habit. Point to the take-home pages: the checks, the steward questions and email, the ATLAS walkthrough, and the one-page worksheet. Encourage each person to run their own question through the worksheet.
+Close on the habit. Point to the take-home pages: the checks, the steward questions and email, the ATLAS walkthrough, and the one-page worksheet. Complete the worksheet with the fictional study question and synthetic counts. Discuss planning for a separate research study without accessing any clinical records.

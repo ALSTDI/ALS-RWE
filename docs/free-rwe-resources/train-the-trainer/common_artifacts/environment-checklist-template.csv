@@ -1,4 +1,5 @@
 Area,Task,Verified (Y/N),Notes
+Training scope,Synthetic data only. Verify the source before running any cohort query.,,
 ATLAS,Login successful and can save cohorts,,
 CDM Database,Confirmed SQL read access,,
 HADES,R environment installed and packages load,,

@@ -101,7 +101,7 @@ WHERE LOWER(note_text) LIKE '%alsfrs%';
 
 A zero count means this query found no qualifying totals. Check the vocabulary release, local codes, source fields, value types, domain mapping and extraction scope before concluding that scores were never collected. Review out-of-range values and distinguish missing totals from incomplete item sets. If both tables contain scores, look for duplicates before combining them.
 
-Run the note query only where permitted. A text match can be a template, reference to the original ALSFRS, or an earlier result copied into a later note. Validate the score, instrument version and assessment date against a reviewed sample before using extracted results.
+Run the note query only against a training table of synthetic notes. A text match can be a template, reference to the original ALSFRS, or an earlier result copied into a later note. Validate the score, instrument version and assessment date against a reviewed sample before using extracted results.
 
 ## How the ALS TDI OMOP data set records these
 

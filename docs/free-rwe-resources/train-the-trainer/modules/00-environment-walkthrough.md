@@ -36,7 +36,7 @@ By the end of this module, participants will be able to:
 - Verify cohort characterization jobs can run successfully.
 
 ### :material-database: OMOP CDM Access
-- Confirm **read access** to a sandbox or training CDM database (synthetic or de-identified).
+- Confirm **read access** to a training CDM populated exclusively with synthetic records.
 - Ensure network permissions and ODBC/connection strings are functional.
 - Optional: Run `SELECT COUNT(*) FROM person;` in the approved training schema.
 

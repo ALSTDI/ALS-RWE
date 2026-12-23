@@ -1,5 +1,25 @@
 [
   {
+    "term": "ADaM",
+    "meaning": "Analysis Data Model. A CDISC standard for organizing analysis data and tracing results back to their sources. A change from baseline is an example of a derived value.",
+    "category": "Standards"
+  },
+  {
+    "term": "ADI",
+    "meaning": "Area Deprivation Index. A neighborhood measure of socioeconomic disadvantage. US national percentile ranks describe census block groups and cannot establish a household’s circumstances.",
+    "category": "Measures"
+  },
+  {
+    "term": "ADLB",
+    "meaning": "A common name for an ADaM laboratory analysis data set. It can include an observed result, the selected baseline and a calculated change. Verify the derivations in the trial documentation.",
+    "category": "Standards"
+  },
+  {
+    "term": "ADSL",
+    "meaning": "Subject-level analysis data set in ADaM. It has one row per study participant and can include treatment assignments and flags identifying analysis populations.",
+    "category": "Standards"
+  },
+  {
     "term": "ALS",
     "meaning": "Amyotrophic lateral sclerosis. A progressive disease that damages motor neurons, affecting abilities such as moving, speaking, swallowing and breathing.",
     "category": "ALS and MND"
@@ -23,6 +43,11 @@
     "term": "ARC Data Commons",
     "meaning": "A platform for researchers to explore ALS Research Collaborative data. Confirm which fields and releases are available for the proposed project.",
     "category": "Data sources"
+  },
+  {
+    "term": "Assertion status",
+    "meaning": "How a clinical note presents a finding, such as confirmed, negated or possible. An NLP rule also needs to identify whose history is described and when the event occurred.",
+    "category": "Study methods"
   },
   {
     "term": "Athena",
@@ -55,13 +80,28 @@
     "category": "ALS and MND"
   },
   {
+    "term": "Calibration",
+    "meaning": "Agreement between predicted probabilities and observed rates. With good calibration, about 70% of people assigned a 70% chance of follow-up will return.",
+    "category": "Study methods"
+  },
+  {
     "term": "Case definition",
     "meaning": "The criteria a study uses to decide who has the condition of interest. A rule based on billing codes can be tested against clinical review.",
     "category": "Study methods"
   },
   {
+    "term": "CDISC",
+    "meaning": "Clinical Data Interchange Standards Consortium. Its standards help study teams collect, organize, describe and analyze clinical research data consistently.",
+    "category": "Standards"
+  },
+  {
     "term": "Censoring",
     "meaning": "In time-to-event analysis, follow-up ends before the event is observed. The person contributes the time during which their status is known.",
+    "category": "Study methods"
+  },
+  {
+    "term": "CFIR",
+    "meaning": "Consolidated Framework for Implementation Research. A framework for investigating what helps or hinders adoption of a practice, such as exporting respiratory test results at a new clinic.",
     "category": "Study methods"
   },
   {
@@ -85,6 +125,11 @@
     "category": "Study methods"
   },
   {
+    "term": "Concept ID 0",
+    "meaning": "In an OMOP standard concept field, zero indicates that no matching standard concept was assigned. Inspect the source value before concluding that an event is absent.",
+    "category": "Standards"
+  },
+  {
     "term": "Concept set",
     "meaning": "A named selection of coded concepts plus rules for including related terms or excluding specific ones. A study can use it to identify diagnoses or treatments.",
     "category": "Standards"
@@ -100,9 +145,19 @@
     "category": "Data sources"
   },
   {
+    "term": "Data leakage",
+    "meaning": "Information reaches a prediction model that would be unavailable at the intended time of use. For example, a model at study entry might accidentally use later visit counts.",
+    "category": "Study methods"
+  },
+  {
     "term": "Data use agreement (DUA)",
     "meaning": "An agreement setting the conditions under which a recipient may access, use, protect and share data for an approved purpose.",
     "category": "Data sources"
+  },
+  {
+    "term": "Define-XML",
+    "meaning": "A CDISC standard for describing data sets, variables, controlled terms and derivations. A trial’s define.xml file can clarify how an analysis value was produced.",
+    "category": "Standards"
   },
   {
     "term": "Delayed entry",
@@ -123,6 +178,11 @@
     "term": "Digital measure",
     "meaning": "A value derived from a digital device or recording, such as wrist movement over a specified period or speaking rate during a task.",
     "category": "Measures"
+  },
+  {
+    "term": "Discrimination",
+    "meaning": "A prediction model’s ability to rank people who experience an outcome above those who do not. Check separately whether its estimated probabilities match observed rates.",
+    "category": "Study methods"
   },
   {
     "term": "ECAS",
@@ -150,9 +210,19 @@
     "category": "Study methods"
   },
   {
+    "term": "External validation",
+    "meaning": "Testing a fixed rule or model on independent data, such as records from another ALS clinic, to assess performance beyond the development sample.",
+    "category": "Study methods"
+  },
+  {
     "term": "FHIR",
     "meaning": "Fast Healthcare Interoperability Resources. An HL7 standard for exchanging health information as structured resources such as an Observation.",
     "category": "Standards"
+  },
+  {
+    "term": "Fidelity",
+    "meaning": "How closely a team follows the planned workflow. An audit might check how often a respiratory test’s position is recorded and exported as specified.",
+    "category": "Study methods"
   },
   {
     "term": "FTD",
@@ -168,6 +238,11 @@
     "term": "GA4GH",
     "meaning": "Global Alliance for Genomics and Health. A collaboration developing standards for responsible sharing and use of genomic and health information.",
     "category": "Standards"
+  },
+  {
+    "term": "Geocoding",
+    "meaning": "Matching a location description to coordinates or a geographic area. For a residential history, record the match quality and boundary year for each address interval.",
+    "category": "Study methods"
   },
   {
     "term": "GIS",
@@ -190,6 +265,11 @@
     "category": "Study methods"
   },
   {
+    "term": "Imputation",
+    "meaning": "Replacing a missing value with an estimate under stated assumptions. Flag imputed ALSFRS-R scores so analysts can distinguish them from observed assessments.",
+    "category": "Study methods"
+  },
+  {
     "term": "Index date",
     "meaning": "The event date chosen to start an analysis for each person, such as the first qualifying medication dispensing.",
     "category": "Study methods"
@@ -198,6 +278,11 @@
     "term": "Informative dropout",
     "meaning": "Loss of follow-up related to the outcome under study. Increasing weakness may make a person less able to return a questionnaire.",
     "category": "Study methods"
+  },
+  {
+    "term": "LB",
+    "meaning": "Laboratory Test Results domain in CDISC SDTM. A laboratory row can include the test, specimen, collection date, result and units.",
+    "category": "Standards"
   },
   {
     "term": "Limb onset",
@@ -210,9 +295,19 @@
     "category": "Study methods"
   },
   {
+    "term": "LinkML",
+    "meaning": "Linked Data Modeling Language. Describes the structure of records and rules for their fields, such as the permitted range of scores for an ALSFRS-R item.",
+    "category": "Standards"
+  },
+  {
     "term": "LOINC",
     "meaning": "A standard for identifying health measurements, tests and other observations. A code identifies what was measured. The value and unit describe the result.",
     "category": "Standards"
+  },
+  {
+    "term": "Manifest",
+    "meaning": "An inventory of files or samples and their identifiers, versions and status. A listed speech recording still needs a quality check before analysis.",
+    "category": "Data sources"
   },
   {
     "term": "MND",
@@ -320,6 +415,16 @@
     "category": "Measures"
   },
   {
+    "term": "QS",
+    "meaning": "Questionnaires domain in CDISC SDTM. Check the study documentation for the instrument, items and response values included in this domain.",
+    "category": "Standards"
+  },
+  {
+    "term": "Quality flag",
+    "meaning": "A marker of whether a record meets a defined check. A flag for clipped audio can explain why a reading task was excluded from an analysis.",
+    "category": "Measures"
+  },
+  {
     "term": "Registry Forge ALS",
     "meaning": "An ALS TDI tool for transforming electronic health record exports into a form researchers can analyze with the OMOP Common Data Model.",
     "category": "Data sources"
@@ -337,6 +442,26 @@
   {
     "term": "RxNorm",
     "meaning": "A US National Library of Medicine vocabulary that gives clinical drugs consistent names and identifiers.",
+    "category": "Standards"
+  },
+  {
+    "term": "Sampling rate",
+    "meaning": "Number of measurements taken per unit of time. A wrist sensor recording every 40 milliseconds samples 25 times per second, or 25 Hz.",
+    "category": "Measures"
+  },
+  {
+    "term": "Schema",
+    "meaning": "A description of how records are organized, including field names, types and rules. A file can pass a schema check and still contain a score linked to the wrong visit.",
+    "category": "Standards"
+  },
+  {
+    "term": "SDOH",
+    "meaning": "Social determinants of health. Conditions where people live, learn and work that can influence health and access to care, including housing and transportation.",
+    "category": "Study methods"
+  },
+  {
+    "term": "SDTM",
+    "meaning": "Study Data Tabulation Model. A CDISC standard that organizes study data into domains such as demographics, laboratory results and questionnaires.",
     "category": "Standards"
   },
   {
@@ -380,6 +505,11 @@
     "category": "Standards"
   },
   {
+    "term": "SVI",
+    "meaning": "Social Vulnerability Index. CDC/ATSDR rankings compare areas on social conditions related to vulnerability. Check the geography, release year and state or national reference group.",
+    "category": "Measures"
+  },
+  {
     "term": "Symptom onset",
     "meaning": "When a person first experienced symptoms attributed to the disease. The date may be an estimate recorded long after symptoms started.",
     "category": "ALS and MND"
@@ -390,13 +520,33 @@
     "category": "Study methods"
   },
   {
+    "term": "Traceability",
+    "meaning": "The ability to follow a result back through every calculation, mapping and selection rule to its source records.",
+    "category": "Study methods"
+  },
+  {
     "term": "UCUM",
     "meaning": "Unified Code for Units of Measure. A standard way to represent measurement units so software can interpret them consistently.",
+    "category": "Standards"
+  },
+  {
+    "term": "USUBJID",
+    "meaning": "Unique subject identifier in a CDISC trial package. Verify its scope before joining tables. An identifier from one release may have a different meaning in another.",
+    "category": "Standards"
+  },
+  {
+    "term": "VCF",
+    "meaning": "Variant Call Format. A file format for genomic variants. Check the assay’s scope before interpreting an absent C9orf72 repeat expansion result.",
     "category": "Standards"
   },
   {
     "term": "VUS",
     "meaning": "Variant of uncertain significance. A genetic change for which current evidence cannot establish whether it contributes to disease.",
     "category": "ALS and MND"
+  },
+  {
+    "term": "Wear time",
+    "meaning": "Time a sensor is estimated to have been worn. A day with little recorded movement may reflect short wear time, so check coverage before summarizing activity.",
+    "category": "Measures"
   }
 ]

@@ -12,7 +12,7 @@ A one-page participant handout to confirm you are ready before Day 1. For the fu
 | Item | What to confirm | Site specific? |
 |---|---|---|
 | **ATLAS** | You can log in, and create, save, and export a cohort definition (JSON). | URL is local to your site |
-| **OMOP CDM database** | You have read access to a training or sandbox CDM (synthetic or de-identified). | Warehouse and schema are local |
+| **OMOP CDM database** | You have read access to a training CDM populated exclusively with synthetic records. | Warehouse and schema are local |
 | **Athena** | You can browse vocabularies at https://athena.ohdsi.org. | No, shared by everyone |
 | **SQL client** | You can connect to the CDM and run `SELECT`. | Your client (Databricks, DBeaver, or other) |
 | **Extraction method** | You know how your site pulls cohort data (exported ATLAS SQL or a local pipeline). | Yes, varies widely |

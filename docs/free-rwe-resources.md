@@ -17,6 +17,13 @@ New to amyotrophic lateral sclerosis (ALS) research? Start with the [ALS trainin
 3. Use the [SQL lab](sql-lab/index.md) to count people with two complete assessments. Compare that number with the number of qualifying assessments. Document missing follow-up.
 4. Open [ATLAS](https://atlas-demo.ohdsi.org/) and follow [Feasibility First](free-rwe-resources/train-the-trainer/feasibility-first/index.md). Check what is available in the demo before drawing conclusions from a zero count.
 
+## Plan an ALS study
+
+- Follow a [90-day feasibility pilot](pilot.md) from the first data request to a decision on the next phase.
+- Pick a [study guide](ecosystem/index.md#journeys) to connect an ALS research question to data sources, a lesson and an editable worksheet.
+- Use the [template library](worksheets/index.md) to document a grant, file request, analysis or manuscript review.
+- Compare a [fictional source file](file-lab/index.md) with its field map and [build Table 1](cohort-lab/index.md) for a separate fictional cohort.
+
 ## Work with data
 
 - [ALS data and file guide](data-guide.md), [Registry Forge](https://alstdi.github.io/RegistryForgeALS/) and [ARC dictionaries](ga4gh.md) for tracing source data.

@@ -31,6 +31,8 @@ Day 4 (data extraction) is site specific and has no deck. Build one from the [pl
 
 ## Day 3: Cohort Definition and Characterization
 
+**Synthetic data only.** Keep this label on slides and tables when reusing these materials.
+
 - [Instructor deck with notes](training/day-03-cohort-definitions/kit/Instructor-Deck-with-Notes.pptx) (PowerPoint)
 - [Participant workbook](training/day-03-cohort-definitions/kit/Participant-Workbook.pptx) (PowerPoint)
 - [Kahoot quiz](training/day-03-cohort-definitions/kit/Kahoot-Quiz.csv) (CSV)

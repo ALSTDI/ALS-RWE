@@ -2,7 +2,7 @@
 
 !!! info "Primary tool: Athena (no account needed)"
     This exercise runs entirely in [Athena](https://athena.ohdsi.org/) — no CDM credentials required.
-    For SQL practice, use your site's CDM connection and the [Day 1 Code Snippets](code_snippets/day-01-snippets.md).
+    For SQL practice, use a synthetic training CDM connection and the [Day 1 Code Snippets](code_snippets/day-01-snippets.md).
 
 !!! note "No CDM access? Colab fallback"
     If you don't yet have a CDM connection, a synthetic-data companion notebook is available:

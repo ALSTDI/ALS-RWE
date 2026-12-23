@@ -34,7 +34,7 @@
 |:--|:--|:--|:--|:--|
 | 2.1 | **Warehouse access** | Your site's warehouse (Databricks / Snowflake / Postgres / other) is reachable from your machine | ☐ Pass · ☐ Blocked | Warehouse type: |
 | 2.2 | **SQL Client** | Open your SQL client (Databricks notebook / DBeaver / other) and connect | ☐ Pass · ☐ Blocked | Client used: |
-| 2.3 | **CDM read access** | Run: `SELECT COUNT(*) FROM cdm.person;` using your training schema | ☐ Pass · ☐ Blocked | CDM schema: |
+| 2.3 | **CDM read access** | Run: `SELECT COUNT(*) FROM cdm.person;` using a confirmed synthetic training schema | ☐ Pass · ☐ Blocked | CDM schema: |
 | 2.4 | **Vocabulary tables** | Run: `SELECT COUNT(*) FROM cdm.concept;` using your vocabulary schema | ☐ Pass · ☐ Blocked | |
 | 2.5 | **Results schema write access** | Verify that ATLAS can generate cohorts. Request a separate writable training schema only for direct generation in SQL or R. | ☐ Pass · ☐ Blocked | Results schema: |
 
