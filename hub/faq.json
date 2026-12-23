@@ -1,0 +1,112 @@
+[
+  {
+    "question": "I’m new to ALS research. Can I start without knowing how to code?",
+    "answer": "Yes. Start with one decision someone needs to make. Name the group, the event you want to measure and the time period. Then try the medication example in the first lesson using only the numbers in the exercise.",
+    "lesson": "evidence"
+  },
+  {
+    "question": "How can someone with speech or hand weakness participate in study planning?",
+    "answer": "Offer several ways to contribute, including written feedback, eye-gaze communication and time to respond between meetings. Ask each person what works for them. Record whose views shaped the outcome and explain which changes the team made.",
+    "lesson": "priorities"
+  },
+  {
+    "question": "Which source should I explore first for an ALS study?",
+    "answer": "For repeated measures from volunteers, start with ARC. For US population surveillance, review the National ALS Registry. For prior clinical trial participants, look at PRO-ACT. Compare how each source identifies people before requesting data.",
+    "lesson": "sources"
+  },
+  {
+    "question": "Does every ARC participant have surveys, voice recordings, genetic results and laboratory data?",
+    "answer": "Check the specific release. The study can collect a type of information even when only some participants contribute it. Ask for counts of people with all required measures in the same time windows.",
+    "lesson": "sources"
+  },
+  {
+    "question": "Can I use a field from the ARC data dictionary in an OMOP analysis?",
+    "answer": "First confirm that the field appears in the release you received. Look up its table, concept, values, dates and source. A survey question can appear in a dictionary while remaining outside the mapped portion of the data.",
+    "lesson": "harmonization"
+  },
+  {
+    "question": "Can I treat the first ALS code as the diagnosis date?",
+    "answer": "Call it the first recorded code in that source. Check earlier coverage, referrals and clinical documentation for evidence of a prior diagnosis. If confirmation is unavailable, report that limitation and test how a different starting date changes the results.",
+    "lesson": "timeline"
+  },
+  {
+    "question": "Should I include everyone with a motor neuron disease code?",
+    "answer": "Define which diagnoses belong in your study. For an ALS-specific analysis, keep unspecified MND and other motor neuron diseases separate during review. Compare the people added by a broader rule and check a sample against clinical information.",
+    "lesson": "phenotype"
+  },
+  {
+    "question": "How do I know if my ALS identification rule works?",
+    "answer": "Compare the rule against independent assessment. Review both people who qualified and people who did not. Report how often flagged cases were confirmed and how many confirmed cases the rule missed. Repeat checks when coding systems or sites change.",
+    "lesson": "phenotype"
+  },
+  {
+    "question": "Does a mention of FTD in a clinical note establish that the participant has it?",
+    "answer": "Check who the note refers to, whether it describes a confirmed diagnosis and when the information was recorded. A relative’s diagnosis, a positive screen and a clinical diagnosis in the participant belong in separate fields.",
+    "lesson": "cognition"
+  },
+  {
+    "question": "Can I compare ALSFRS-R scores collected at different intervals?",
+    "answer": "Use actual dates and the same scale version. For a simple two-visit comparison, divide the change in points by elapsed time in the same units for everyone. Examine item scores, missing responses and changes in who answered.",
+    "lesson": "function"
+  },
+  {
+    "question": "Can I combine an FVC in liters with one reported as percent predicted?",
+    "answer": "Keep the original values and units. Verify the reference equation, position and test quality. If a consistent conversion cannot be supported, report the measures separately or restrict the comparison to compatible tests.",
+    "lesson": "breathing"
+  },
+  {
+    "question": "Does a ventilation order tell me when someone began using NIV?",
+    "answer": "An order establishes when a clinician requested the device. Look for a delivery record, a dated participant account or a device log, depending on the question. Distinguish missing transmission from a night with verified zero use.",
+    "lesson": "breathing"
+  },
+  {
+    "question": "What if an EHR connection works but a procedure is missing?",
+    "answer": "Review which health systems, years and record types the export covers. If authorized, compare claims, notes and participant reports. Keep an unknown category when the available records cannot establish whether the procedure occurred.",
+    "lesson": "capture"
+  },
+  {
+    "question": "Can I rely on an automated search of clinical notes?",
+    "answer": "Check examples with and without a search hit. Include negation, family history, planned procedures and prior events. Compare results with independent review on a separate sample and document which errors could change the analysis.",
+    "lesson": "capture"
+  },
+  {
+    "question": "Why do I get so many rows when I match two laboratory sources?",
+    "answer": "A shared test code can match every result for that test across people and dates. Match within person, check the specimen and units, define a time window and decide how to handle repeat draws and ties. Recount distinct participants after matching.",
+    "lesson": "harmonization"
+  },
+  {
+    "question": "If two studies share an identifier, may I link their records?",
+    "answer": "The identifier supports a technical match. Ask the responsible teams to confirm that the proposed purpose, fields and linkage are permitted by the applicable consent, review and agreements. Resolve ambiguous matches separately.",
+    "lesson": "linkage"
+  },
+  {
+    "question": "Does a missing genetic result mean the participant tested negative?",
+    "answer": "Keep untested, unavailable, uncertain and documented negative results separate. Check the assay’s coverage. For a C9orf72 repeat expansion question, look for evidence that the expansion itself was assessed.",
+    "lesson": "genetics"
+  },
+  {
+    "question": "How should I handle a week with no wearable data?",
+    "answer": "Check whether the device was worn, whether files arrived and whether they passed quality checks. Document the reason if known. Leave movement unknown when the recording is unavailable and report how many participants met the study’s coverage rule.",
+    "lesson": "digital"
+  },
+  {
+    "question": "Can a map of where people with ALS live identify a cause?",
+    "answer": "A map can suggest questions. To study risk, define the population at risk, relevant years before symptom onset and a suitable comparison. Consider residential moves and other exposures. Protect exact locations in any public display.",
+    "lesson": "exposures"
+  },
+  {
+    "question": "What should I do when a participant stops returning surveys?",
+    "answer": "Separate known deaths, missed visits while alive, uncertain status and forms that were not yet due. Compare earlier function across groups. State whose experience the remaining observations describe and explore how missing follow-up could affect the result.",
+    "lesson": "follow-up"
+  },
+  {
+    "question": "Can I use an older trial as the comparison group for an ARC study?",
+    "answer": "First compare eligibility, background care, calendar period, baseline function, assessment timing and follow-up. If differences make a treatment comparison unreliable, a descriptive comparison of which measures each source captures can still be useful.",
+    "lesson": "comparisons"
+  },
+  {
+    "question": "What should a research summary for the ALS community include?",
+    "answer": "Describe the question in everyday language. Show how many people were eligible, how many contributed and what happened over a stated period. Explain the biggest uncertainty, whether the work has been peer reviewed and what readers can conclude for an individual.",
+    "lesson": "communication"
+  }
+]

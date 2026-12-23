@@ -1,20 +1,14 @@
-# :material-clock-time-four: Office Hours
+# Office hours template
 
-Office hours are open, drop-in sessions where participants can get one-on-one help from a program facilitator or experienced OHDSI analyst. No appointment needed during the scheduled times.
+A facilitator can use this plan for an optional drop-in session. Check with your local organizer for any scheduled events.
 
----
+## Suggested 30-minute session
 
-## Scheduled Times
-
-| Day | Time (Eastern) | Format | Notes |
-|:--|:--|:--|:--|
-| Tuesdays | 12:00 – 1:00 PM | Video call (link in cohort channel) | General Q&A |
-| Thursdays | 3:00 – 4:00 PM | Video call (link in cohort channel) | SQL / technical focus |
-
-!!! info "Scheduling a dedicated slot"
-    If the open drop-in times don't work, email the program coordinator to schedule a 30-minute dedicated session. Include a brief description of your question so the facilitator can prepare.
-
----
+| Minutes | Activity |
+|---|---|
+| 0 to 5 | State the research question and identify where the problem arose. |
+| 5 to 20 | Reproduce it with synthetic data. For example, compare the number of ALSFRS-R items with the number of complete assessments. |
+| 20 to 30 | Agree on one test, who will run it and how to share the answer safely. |
 
 ## What Office Hours Are Good For
 
@@ -22,7 +16,7 @@ Office hours are open, drop-in sessions where participants can get one-on-one he
 - Reviewing a concept set or cohort definition before using it in an analysis
 - Getting help with environment setup (JDBC, R package installation, CDM connection)
 - Discussing how to adapt the program materials for your institution
-- Questions that didn't get fully answered during the weekly meeting
+- Questions left over from a group discussion
 
 ---
 
@@ -31,11 +25,7 @@ Office hours are open, drop-in sessions where participants can get one-on-one he
 !!! tip "Come with specifics"
     Vague questions ("I'm confused about vocabularies") take much longer to answer than specific ones ("My concept set returns 0 results when I query with the ancestor join — here is my SQL"). The more context you bring, the faster the session will go.
 
-**For SQL questions:** have your query open and ready to share your screen.
-
-**For Atlas questions:** save the concept set or cohort definition so the facilitator can open it.
-
-**For environment questions:** have the error message text copied — not just a screenshot, because error text is searchable.
+Share only synthetic examples, public definitions and redacted error messages. Keep clinical records, private connection details and screenshots from restricted systems in their approved environment.
 
 **For conceptual questions:** bring the relevant Book of OHDSI chapter open alongside your question.
 

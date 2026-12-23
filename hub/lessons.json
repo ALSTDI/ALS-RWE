@@ -1,0 +1,692 @@
+[
+  {
+    "id": "evidence",
+    "track": "Foundations",
+    "title": "From a care record to a research question",
+    "minutes": 6,
+    "intro": "A prescription in a chart is a clue. What would you need to know to say how often people with amyotrophic lateral sclerosis (ALS) started a medication?",
+    "sections": [
+      {
+        "heading": "What the record captures",
+        "body": "Real-world data (RWD) describe health and care in everyday settings. A clinic may record an order for riluzole, a pharmacy may record a fill and a participant may recall their first dose. Each source captures a different event. A study can use all three if the team preserves their meanings."
+      },
+      {
+        "heading": "What the analysis supports",
+        "body": "Real-world evidence (RWE) comes from analyzing those data to answer a question. In its regulatory definition, the US Food and Drug Administration focuses on medical product use, benefits and risks. Descriptive studies of ALS care and disease progression help researchers plan these analyses. An estimate of medication use alone cannot establish benefit."
+      }
+    ],
+    "exercise": "In a fictional clinic, 100 people with ALS have a new riluzole order. Eighty have linked pharmacy records covering the next 30 days. Of these, 60 have a fill. Write one result a family could interpret.",
+    "solution": "Among 80 people with linked pharmacy records in our data, 60 (75%) had a recorded fill within 30 days of the order. We lack pharmacy records for 20 others. We do not know who took a first dose.",
+    "question": "Which source most directly captures a participant’s reported first dose date?",
+    "options": [
+      "The clinician’s order date",
+      "A dated participant account",
+      "A paid pharmacy claim"
+    ],
+    "correct": 1,
+    "feedback": "The account directly addresses the question as phrased. Recall can still be uncertain, so keep both the date reported and the date of the interview.",
+    "sources": [
+      {
+        "label": "FDA guidance on real-world evidence",
+        "url": "https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence"
+      }
+    ]
+  },
+  {
+    "id": "priorities",
+    "track": "Foundations",
+    "title": "Choose an outcome with people living with ALS",
+    "minutes": 7,
+    "intro": "A fictional team plans to study access to communication devices. A person who uses eye gaze asks how long people wait before they can have a conversation at home.",
+    "sections": [
+      {
+        "heading": "Define success together",
+        "body": "Invite people who use different ways to communicate, care partners and clinicians to help choose the outcome. Offer written and asynchronous options, extra response time and compensation. Ask who needs to make a decision with the results and which experiences the proposed measure would miss."
+      },
+      {
+        "heading": "Separate access from use",
+        "body": "Referral, insurance authorization, delivery, setup and first successful conversation can fall on different dates. Ask how participants define a successful conversation. Agree on a short, accessible question and pilot it. Record who provided the answer. A person using a communication device to respond is speaking for themselves. Assistance entering an answer differs from a proxy giving their own assessment."
+      }
+    ],
+    "exercise": "In a fictional case, a device arrives on day 14. Setup is complete on day 25 and the participant reports a first conversation on day 29. A clinic log ends at delivery. Which questions can each source answer?",
+    "solution": "The log supports a 14-day interval from referral to delivery if referral was day zero. The participant adds 15 more days to first conversation. Ask partners whether to report both intervals to identify where delays occur.",
+    "question": "How should a researcher classify a response typed by a partner exactly as the participant directed?",
+    "options": [
+      "A participant response with assistance",
+      "A proxy’s independent rating",
+      "A missing response"
+    ],
+    "correct": 0,
+    "feedback": "Record the assistance separately. Preserving who chose the answer keeps the participant’s perspective visible.",
+    "sources": [
+      {
+        "label": "PCORI guidance on research partnerships",
+        "url": "https://www.pcori.org/resources/pcoris-foundational-expectations-partnerships-research"
+      }
+    ]
+  },
+  {
+    "id": "sources",
+    "track": "Foundations",
+    "title": "Find the right ALS data source",
+    "minutes": 7,
+    "intro": "Start with the people you want to learn about. Then ask what brings someone into each source and what might leave them out.",
+    "sections": [
+      {
+        "heading": "Compare the routes into a study",
+        "body": "The ALS Research Collaborative (ARC) at the ALS Therapy Development Institute follows volunteers over time. Participants can contribute surveys, voice recordings, movement data and biological samples. Check which measures overlap in your authorized release. The US National ALS Registry combines administrative case finding and voluntary enrollment. People who complete an optional survey are a subset of those identified."
+      },
+      {
+        "heading": "Recognize a trial population",
+        "body": "PRO-ACT pools data from ALS clinical trials. Scheduled assessments can help characterize change among people who met trial eligibility criteria. A common outcome name across a trial and a volunteer study still leaves differences in eligibility, assessment frequency, calendar period and loss to follow-up. Describe those differences before combining estimates."
+      }
+    ],
+    "exercise": "Your team wants to compare changes in voice and arm movement from the same people. Choose a starting source and request an aggregate feasibility count.",
+    "solution": "Start with ARC. Ask how many participants have both usable voice samples and arm recordings within a chosen time window at two visits. Ask how that group differs from everyone eligible. Obtain confirmation of which raw or derived measures can be accessed.",
+    "question": "Which source best fits a first look at function among historical ALS trial participants?",
+    "options": [
+      "An insurer’s equipment claims",
+      "An optional environmental survey",
+      "The PRO-ACT clinical trial database"
+    ],
+    "correct": 2,
+    "feedback": "Trial data allow you to inspect participants under particular study protocols. Generalizing to everyone with ALS requires additional evidence.",
+    "sources": [
+      {
+        "label": "ALS TDI’s ARC study",
+        "url": "https://www.als.net/arc/"
+      },
+      {
+        "label": "CDC on National ALS Registry case finding",
+        "url": "https://www.cdc.gov/als/php/olderpubs/quantifying-a-non-notifiable-disease-in-the-united-states-the-national-amyotrophic-lateral.html"
+      },
+      {
+        "label": "Design of the PRO-ACT database",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25298304/"
+      }
+    ]
+  },
+  {
+    "id": "timeline",
+    "track": "Foundations",
+    "title": "Put onset, diagnosis and study entry in order",
+    "minutes": 6,
+    "intro": "The first sign of weakness, the day a neurologist confirms ALS and the day someone joins a study answer different questions about time.",
+    "sections": [
+      {
+        "heading": "Draw the clinical timeline",
+        "body": "For each date, record the event, who supplied it and how precisely they knew it. A participant may recall the season when speech changed. A neurologist may document a diagnosis months later. A new clinic may enter its first ALS billing code years after diagnosis. Preserve all three pieces of information."
+      },
+      {
+        "heading": "Choose the clock for your question",
+        "body": "For diagnostic delay, measure time from first symptoms attributed to ALS to diagnosis under a stated definition. For change after study entry, choose enrollment or a defined baseline assessment. For survival starting at diagnosis, account for people who could only join later because they survived long enough to enroll."
+      }
+    ],
+    "exercise": "A fictional participant remembers first symptoms between January and March 2022. A neurologist confirmed ALS in October 2022. The participant enrolled in April 2023. Estimate both intervals using whole calendar months.",
+    "solution": "The delay from onset to diagnosis spans roughly seven to nine months. Enrollment followed diagnosis by about six months. Preserve the possible onset range and repeat the analysis with its earliest and latest months.",
+    "question": "The only available date is a first ALS code at a new health system. What should you call it?",
+    "options": [
+      "Symptom onset",
+      "First recorded ALS code in that system",
+      "Confirmed incident ALS"
+    ],
+    "correct": 1,
+    "feedback": "The person may have received care elsewhere. A longer local history can improve confidence, but confirming a new diagnosis requires additional information.",
+    "sources": [
+      {
+        "label": "Review of diagnostic delay in ALS",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32763509/"
+      },
+      {
+        "label": "Methods for analyzing delayed entry",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16011705/"
+      }
+    ]
+  },
+  {
+    "id": "phenotype",
+    "track": "Clinical measures",
+    "title": "Build and test an ALS case definition",
+    "minutes": 9,
+    "intro": "A computable phenotype is a rule that identifies people from recorded information. Define the clinical population before you select codes.",
+    "sections": [
+      {
+        "heading": "Check how a site uses MND",
+        "body": "Motor neuron disease (MND) can describe a group of disorders that includes ALS and primary lateral sclerosis. In US ICD-10-CM, G12.21 indicates ALS and G12.20 indicates unspecified MND. Confirm the country, code system and year. Keep uncertain diagnoses available for review. A search across the entire G12.2 family can identify people outside an ALS study’s scope."
+      },
+      {
+        "heading": "Test against independent review",
+        "body": "Compare a one-code screen with a rule that requires two encounters on separate dates. Define what qualifies as confirmation in a clinical record and have reviewers resolve disagreements. Sample people on both sides of the rule. Requiring a second encounter may miss people who transfer or die before returning."
+      }
+    ],
+    "exercise": "In a fictional review, 42 of 50 randomly selected people flagged by the rule have confirmed ALS. The other eight have an alternative diagnosis. What does this tell you?",
+    "solution": "The estimated positive predictive value is 42 divided by 50, or 84%. To estimate sensitivity, identify confirmed cases the rule missed as well. Account for different sampling probabilities when combining review groups.",
+    "question": "Which change would most directly test whether the rule misses people with ALS?",
+    "options": [
+      "Count duplicate claim lines",
+      "Exclude all uncertain diagnoses",
+      "Review a sample outside the rule"
+    ],
+    "correct": 2,
+    "feedback": "Sensitivity asks what share of all true cases the rule finds. Reviewing only flagged records leaves missed cases uncounted.",
+    "sources": [
+      {
+        "label": "Distinguishing ALS from other motor neuron diseases",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41517538/"
+      },
+      {
+        "label": "US ICD-10-CM tabular code examples, 2019",
+        "url": "https://www.cms.gov/files/document/icd2019-cm-tabular-list-disease-and-injuries-pdf.pdf#page=298"
+      },
+      {
+        "label": "CDC study of administrative case finding",
+        "url": "https://www.cdc.gov/als/php/olderpubs/feasibility-of-creating-a-national-als-registry-using-administrative-data-in-the-united-states.html"
+      }
+    ]
+  },
+  {
+    "id": "cognition",
+    "track": "Clinical measures",
+    "title": "Distinguish cognition, behavior and communication",
+    "minutes": 7,
+    "intro": "A missed verbal task could reflect difficulty speaking. A care partner’s observation could capture a change that a short clinic visit misses. Preserve the context of both.",
+    "sections": [
+      {
+        "heading": "Represent the ALS and FTD spectrum",
+        "body": "People living with ALS can experience changes in cognition, language or behavior. Some meet criteria for frontotemporal dementia (FTD). Keep clinical diagnoses, screening results and descriptions of symptoms in separate fields. A positive screen alone cannot establish FTD. A chart without an FTD code may have no cognitive assessment at all."
+      },
+      {
+        "heading": "Record how the assessment worked",
+        "body": "The Edinburgh Cognitive and Behavioural ALS Screen (ECAS) was designed for people with ALS. Capture the version, language, administration method, relevant norms, respondent and completion status. Identify which parts were feasible given speech, writing or fatigue. When reviewing notes, check whether the text refers to the participant, a relative or a concern under evaluation."
+      }
+    ],
+    "exercise": "A fictional chart mentions “father had FTD,” a language task stopped because of fatigue and a partner reporting new apathy. What belongs in the data set?",
+    "solution": "Record family history of FTD, an incomplete task with its reason and an informant-reported behavioral change. Leave the participant’s FTD diagnosis unconfirmed. Do not score an unfinished task as failure.",
+    "question": "What would support a variable called “clinician-documented FTD”?",
+    "options": [
+      "A clinician explicitly diagnosing FTD in the participant",
+      "A positive behavioral screen",
+      "A family history of dementia"
+    ],
+    "correct": 0,
+    "feedback": "The source needs to establish both the diagnosis and whose diagnosis it is. Retain other findings for separate analyses.",
+    "sources": [
+      {
+        "label": "Consensus criteria for the ALS frontotemporal spectrum",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28054827/"
+      },
+      {
+        "label": "Development of the ECAS",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23781974/"
+      }
+    ]
+  },
+  {
+    "id": "function",
+    "track": "Clinical measures",
+    "title": "Interpret change on the ALSFRS-R",
+    "minutes": 8,
+    "intro": "Two people can have the same total score while facing very different challenges with eating, walking or breathing.",
+    "sections": [
+      {
+        "heading": "Look inside the score",
+        "body": "The revised ALS Functional Rating Scale (ALSFRS-R) measures function across 12 items. Each ranges from 0 to 4. A complete total ranges from 0 to 48, with higher values indicating more function. Keep the item responses, assessment date, respondent, mode and scale version. Check form-specific scoring rules when a feeding tube changes which eating item applies."
+      },
+      {
+        "heading": "Describe change over an observed interval",
+        "body": "Calculate the later total minus the earlier total and divide by elapsed time in the stated units. Keep the sign convention visible. This two-visit rate describes one interval. It can obscure pauses, measurement variability and changes in specific functions. Inspect trajectories over several visits and report how many people still contribute at each point."
+      }
+    ],
+    "exercise": "In a fictional example, a complete score is 40 at entry and 34 four months later. A third form contains a blank swallowing response. Calculate change before the incomplete form.",
+    "solution": "The person’s score changed by −6 points over four months, or −1.5 points per month. Flag the incomplete form and apply the study’s prespecified missing-item rules before computing another total.",
+    "question": "What can you conclude about two people with a score of 34?",
+    "options": [
+      "Their walking scores match",
+      "Their totals match, but item scores may differ",
+      "Their next four months will look similar"
+    ],
+    "correct": 1,
+    "feedback": "The same sum can come from different responses. Compare relevant items when the question concerns a specific ability.",
+    "sources": [
+      {
+        "label": "ALS TDI introduction to the ALSFRS-R",
+        "url": "https://www.als.net/news/what-is-the-alsfrs-r/"
+      },
+      {
+        "label": "Measurement properties of the ALSFRS-R",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38426231/"
+      },
+      {
+        "label": "Harmonized ALSFRS-R administration procedures",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37728307/"
+      }
+    ]
+  },
+  {
+    "id": "breathing",
+    "track": "Clinical measures",
+    "title": "Read respiratory tests and ventilation records",
+    "minutes": 8,
+    "intro": "Breathing tests and records of respiratory support tell different parts of the story. Decide whether the study asks about function, access to equipment or use at home.",
+    "sections": [
+      {
+        "heading": "Keep measurements comparable",
+        "body": "Forced vital capacity (FVC) describes how much air a person can forcefully exhale after a full breath in. Liters express volume. Percent predicted compares the measured value with a reference value. Check units, reference equation, posture and test quality. Record when weakness affecting the mouth or face prevents a reliable seal. A test that could not be completed has no valid volume."
+      },
+      {
+        "heading": "Follow the device into the home",
+        "body": "For noninvasive ventilation (NIV), distinguish a recommendation, order, equipment delivery, first reported use and recorded hours of use. A device log can provide detail about use but interruptions in data transmission can resemble inactivity. Document how much of the observation period the log covers."
+      }
+    ],
+    "exercise": "A fictional clinic lists seated FVC of 2.4 L in May and supine FVC of 61% predicted in August. An NIV order appears in June. Can you calculate decline or identify the first night of use?",
+    "solution": "Neither conclusion follows. Retrieve measurements in comparable units and posture, then verify the reference equation for percentages. Seek a dated report of use or an interpretable device log.",
+    "question": "Which measure best describes recorded NIV use over a week?",
+    "options": [
+      "Order date",
+      "Delivery confirmation",
+      "Nightly device hours with data coverage"
+    ],
+    "correct": 2,
+    "feedback": "Hours quantify recorded use. Show which nights have interpretable data so a connection gap cannot silently become zero hours.",
+    "sources": [
+      {
+        "label": "Seated and supine FVC in ALS",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11468332/"
+      },
+      {
+        "label": "Measuring vital capacity in ALS",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33310203/"
+      },
+      {
+        "label": "Measuring NIV use over time",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34257099/"
+      }
+    ]
+  },
+  {
+    "id": "capture",
+    "track": "Data integration",
+    "title": "Check what claims and records actually capture",
+    "minutes": 9,
+    "intro": "A missing feeding tube procedure in an electronic health record (EHR) could mean the procedure happened at another hospital. Trace how each record reached you.",
+    "sections": [
+      {
+        "heading": "Measure the available history",
+        "body": "Build a table by clinic and calendar year. Count people eligible, people with a connected record, successful imports, people with any visit and people with the information you need. For claims, check enrollment periods and which benefits the plan covers. In participant-mediated exports, inspect the health systems connected and date ranges returned. A successful connection can deliver only laboratory data."
+      },
+      {
+        "heading": "Read clinical text in context",
+        "body": "With authorized access to notes, search for terms such as gastrostomy or PEG (percutaneous endoscopic gastrostomy). Check whether the note describes a plan, a completed placement, a device already present or a declined procedure. For natural language processing (NLP), compare predictions with independent human review in a separate sample. Include records without keyword hits to look for missed events."
+      }
+    ],
+    "exercise": "A fictional note in May says “discussed PEG, wants to wait.” A July note says “tube placed elsewhere last month.” How should you represent these mentions?",
+    "solution": "Code May as discussion and July as a report of prior placement. Retain June as the reported month, with day unknown. Search for confirmation if exact timing affects the analysis.",
+    "question": "Which timing detail does the July note establish directly?",
+    "options": [
+      "The month the history was documented",
+      "The exact placement day",
+      "The first day of tube feeding"
+    ],
+    "correct": 0,
+    "feedback": "The note establishes when someone recorded the history. Converting the note date into a procedure date changes the clinical timeline.",
+    "sources": [
+      {
+        "label": "FDA guidance on EHR and claims data",
+        "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/real-world-data-assessing-electronic-health-records-and-medical-claims-data-support-regulatory"
+      },
+      {
+        "label": "Context in clinical text extraction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19435614/"
+      }
+    ]
+  },
+  {
+    "id": "harmonization",
+    "track": "Data integration",
+    "title": "Follow a laboratory result from FHIR to OMOP",
+    "minutes": 10,
+    "intro": "An ALS study such as ARC may include both lab results shared by participants and study blood draws. Imagine both sources contain creatinine results. Which ones can you compare?",
+    "sections": [
+      {
+        "heading": "Trace the original result",
+        "body": "Fast Healthcare Interoperability Resources (FHIR) is a standard for exchanging health information. A FHIR Observation can carry a test code, value, unit, status, clinically relevant time (effective[x]) and release time (issued). Review the test description and specimen. Keep the source identifier and version so a corrected result can be distinguished from another draw."
+      },
+      {
+        "heading": "Map the result for analysis",
+        "body": "The Observational Medical Outcomes Partnership (OMOP) Common Data Model organizes records for consistent analysis. For a laboratory result in MEASUREMENT, check the person, test concept, measurement date, numeric value, unit and source type. Retain the original code. Investigate unmapped tests by source and year. Matching concepts alone can pair results from different people or visits."
+      }
+    ],
+    "exercise": "A fictional participant has one study draw on May 12 and two independent portal draws on May 11 and 22. You want the closest comparable portal draw within three days. What checks come first?",
+    "solution": "Match the person, analyte and compatible specimen. Verify dates, comparable units and distinct draws. May 11 qualifies. Specify how to break ties, prevent reuse and count unmatched study draws.",
+    "question": "Which FHIR field describes when a version became available?",
+    "options": [
+      "Observation.status",
+      "Observation.effectiveDateTime",
+      "Observation.issued"
+    ],
+    "correct": 2,
+    "feedback": "Use issued for release timing. Inspect effective[x] and specimen details to establish the clinical time.",
+    "sources": [
+      {
+        "label": "HL7 FHIR R4 Observation definitions",
+        "url": "https://hl7.org/fhir/R4/observation-definitions.html"
+      },
+      {
+        "label": "OHDSI OMOP Common Data Model v5.4",
+        "url": "https://ohdsi.github.io/CommonDataModel/cdm54.html"
+      },
+      {
+        "label": "ARC Data Commons",
+        "url": "https://www.als.net/arc/data-commons/"
+      }
+    ]
+  },
+  {
+    "id": "linkage",
+    "track": "Data integration",
+    "title": "Plan an authorized link between data sets",
+    "minutes": 8,
+    "intro": "An ALS registry and a health system may both hold useful records for the same person. A reliable study needs permission for the proposed use and evidence that the links are accurate.",
+    "sections": [
+      {
+        "heading": "Agree on the boundaries",
+        "body": "Describe the purpose, people, fields, linkage method, permitted environment, retention period and outputs. Ask the responsible teams to reconcile consent, ethics review and data use agreements before matching. Specify who may handle identifiers and who sees the analysis file. A shared identifier can support matching but grants no permission by itself."
+      },
+      {
+        "heading": "Audit the match",
+        "body": "An incorrect link assigns someone else’s history to a participant. A missed link can make outside care disappear. Preserve uncertain matches separately. Compare linkage rates and characteristics across sites, enrollment years and relevant groups using permitted summaries. Check a sample against an independent reference where authorized."
+      }
+    ],
+    "exercise": "A fictional project includes 150 people. Permission covers 120, of whom 90 have an accepted match, 10 have ambiguous matches and 20 have no match. Report the two most useful percentages.",
+    "solution": "The accepted match rate is 90 of 120 eligible people (75%). The linked sample represents 90 of all 150 participants (60%). Keep the 30 outside the permission scope out of matching.",
+    "question": "What can a high match rate tell you by itself?",
+    "options": [
+      "All matches are accurate",
+      "The proportion of eligible records meeting the matching rule",
+      "The linked sample represents all people with ALS"
+    ],
+    "correct": 1,
+    "feedback": "Coverage and accuracy answer separate questions. A permissive rule can raise the match rate while adding incorrect links.",
+    "sources": [
+      {
+        "label": "GA4GH Data Use Ontology",
+        "url": "https://www.ga4gh.org/product/data-use-ontology-duo/"
+      },
+      {
+        "label": "Assessing data linkage quality",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32429765/"
+      }
+    ]
+  },
+  {
+    "id": "genetics",
+    "track": "Data integration",
+    "title": "Define a genetic subgroup without guessing",
+    "minutes": 8,
+    "intro": "A self-reported result on an ALS survey and a laboratory report offer different levels of detail. “No family history,” “no result available” and “no reportable variant on this test” each need a distinct label.",
+    "sections": [
+      {
+        "heading": "Specify the evidence required",
+        "body": "For each genetic result, capture the source, test method, genes or variant classes covered, report date and laboratory interpretation. Preserve whether information came from a participant, a clinical report or a research assay. For a study of C9orf72 repeat expansions, verify that the method actually assessed the expansion. A panel listing the gene may have tested only other variant types."
+      },
+      {
+        "heading": "Protect the comparison group",
+        "body": "Define which results qualify for each group and how to handle inconclusive findings. Keep variants of uncertain significance separate from pathogenic findings. A relative’s result belongs in family history unless the participant also has a documented result. Review the risk of identifying families before releasing small subgroup counts."
+      }
+    ],
+    "exercise": "A fictional series contains 80 people. Fifty have interpretable expansion tests. Five of those are positive. Twenty have reports that do not establish expansion coverage and ten have no records. What proportion can you describe?",
+    "solution": "Five of the 50 with interpretable results (10%) had a documented expansion. Testing may have been selective. The proportion among all 80 remains uncertain.",
+    "question": "Which record qualifies for a laboratory-confirmed negative expansion group?",
+    "options": [
+      "A negative result on a documented expansion assay",
+      "No family history of ALS",
+      "A sequencing report with unclear expansion coverage"
+    ],
+    "correct": 0,
+    "feedback": "The method and result must both fit the subgroup definition. Keep the remaining records available for uncertainty analyses.",
+    "sources": [
+      {
+        "label": "Consensus guidelines for ALS genetic testing and counseling",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37691292/"
+      },
+      {
+        "label": "Challenges in C9orf72 expansion testing",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30907153/"
+      }
+    ]
+  },
+  {
+    "id": "digital",
+    "track": "Data integration",
+    "title": "Evaluate wearable and speech data",
+    "minutes": 9,
+    "intro": "A drop in wrist movement may reflect a change in arm function, a shorter recording or a switch to the other wrist. Establish what the device measured first.",
+    "sections": [
+      {
+        "heading": "Define a usable recording",
+        "body": "For a wearable, keep the device model, placement, side, wear time, sampling rate and processing version. For speech recordings, capture the task, language, microphone and audio quality. Set quality rules before examining outcomes. Ask who may find a task impractical as ALS progresses and whether another way to contribute is available."
+      },
+      {
+        "heading": "Connect the signal to function",
+        "body": "Choose a clinical measure relevant to the activity and a time window for pairing observations. Compare changes within people as well as differences between people. When developing a model for new participants, keep every recording from one person in the same training or evaluation group. Test performance across devices and levels of impairment."
+      }
+    ],
+    "exercise": "In a fictional pilot, a study requires four days with at least eight hours of recording per day. A participant records 9, 8, 6, 10, 0, 0 and 7 hours. What should the weekly summary show?",
+    "solution": "Three days qualify. Mark the week as insufficient under the pilot rule. Retain daily coverage and investigate gaps. The thresholds are illustrative and need justification for each device and question.",
+    "question": "Why keep one person’s recordings together during model evaluation?",
+    "options": [
+      "To remove all missing visits",
+      "To prove the device predicts progression",
+      "To prevent recognition of that person from inflating performance"
+    ],
+    "correct": 2,
+    "feedback": "A model can learn stable features of a voice or movement pattern. Testing on unseen people better matches the intended use.",
+    "sources": [
+      {
+        "label": "ALS TDI collaborators on upper-limb monitoring",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39707523/"
+      },
+      {
+        "label": "The PROSA speech study in ALS and FTD",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37516990/"
+      },
+      {
+        "label": "FDA guidance on remote data collection",
+        "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/digital-health-technologies-remote-data-acquisition-clinical-investigations"
+      }
+    ]
+  },
+  {
+    "id": "exposures",
+    "track": "Data integration",
+    "title": "Match environmental data to place and time",
+    "minutes": 9,
+    "intro": "A home near an ALS clinic today may be hundreds of miles from where someone lived before symptoms began. Select a time window that fits the research question.",
+    "sections": [
+      {
+        "heading": "Separate risk from access",
+        "body": "For a study of ALS onset, define a period before first symptoms, a suitable comparison population and an equivalent reference date for each comparison. For access to care, use the residence and clinic locations during the care period. Residential air pollution estimates describe outdoor conditions near a home. Individual exposure also depends on time indoors, work and travel."
+      },
+      {
+        "heading": "Account for moves and missing years",
+        "body": "In an approved environment, link residence intervals to dated environmental layers. Record spatial resolution, match quality and uncovered time. Check sensitivity to different time windows and geocoding accuracy. Keep identifiable locations restricted. Review aggregated maps for small counts and recognizable households before release."
+      }
+    ],
+    "exercise": "A fictional participant spent three years in an area averaging 8 micrograms of fine particles per cubic meter and one year in an area averaging 12. The fifth year is unknown. Calculate the mean over observed years.",
+    "solution": "The time-weighted mean is (3 × 8 + 1 × 12) divided by 4, or 9 micrograms per cubic meter. Coverage is 4 of 5 years (80%). Explore how an unknown year could change the estimate.",
+    "question": "Which statement best describes this result?",
+    "options": [
+      "A measured personal dose",
+      "A residential estimate with incomplete coverage",
+      "Proof of what caused ALS"
+    ],
+    "correct": 1,
+    "feedback": "The calculation estimates conditions at known residences. Establishing an association or cause requires a separate study design and evidence.",
+    "sources": [
+      {
+        "label": "Air pollution exposure windows in ALS research",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37092253/"
+      },
+      {
+        "label": "Confidentiality in geographic health displays",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16779192/"
+      }
+    ]
+  },
+  {
+    "id": "follow-up",
+    "track": "Study design",
+    "title": "Account for missing visits and survival",
+    "minutes": 10,
+    "intro": "A cohort’s average function may appear stable even while individual participants decline. Look at who can still complete each visit.",
+    "sections": [
+      {
+        "heading": "Separate the reasons a score is absent",
+        "body": "Record visits completed, visits missed while alive, deaths, uncertain vital status and visits that were not yet due. Fatigue or increasing disability may make assessment difficult. Reporting only complete pairs can overrepresent people who were well enough to return. There is no functional score after death. Specify whether the analysis describes observed survivors or combines function and survival in a defined outcome."
+      },
+      {
+        "heading": "Choose who contributes time at risk",
+        "body": "For survival since diagnosis in a registry with later enrollment, a delayed-entry (left-truncated) analysis adds each person to the group at risk when observation begins. Assess whether entry depends on prognosis. Distinguish last known alive from last survey. A year-only death date requires an uncertainty interval or a sensitivity analysis."
+      }
+    ],
+    "exercise": "In a fictional cohort of 100 people assessed at entry, 60 complete month six, 15 are known to have died, 20 are alive without a score and 5 have unknown status. Describe coverage.",
+    "solution": "Sixty percent of the initial cohort provided scores. Among the 80 known alive, 75% provided scores. Report deaths and unknown status separately. Compare baseline function between responders and those alive without a score.",
+    "question": "What should a routine six-month functional summary do with a death at month four?",
+    "options": [
+      "Carry the last score forward",
+      "Enter a score of zero",
+      "Report death separately from missing scores"
+    ],
+    "correct": 2,
+    "feedback": "Assigning a value changes the outcome. A combined survival and function analysis needs its own explicit definition.",
+    "sources": [
+      {
+        "label": "ALSFRS-R trajectories and survival in PRECISION-ALS",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40326917/"
+      },
+      {
+        "label": "Delayed entry in survival studies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16011705/"
+      }
+    ]
+  },
+  {
+    "id": "comparisons",
+    "track": "Study design",
+    "title": "Design a fair treatment comparison",
+    "minutes": 12,
+    "intro": "Target trial emulation begins with a protocol for the randomized study you wish you could run. Then identify exactly how observational records can approximate each part.",
+    "sections": [
+      {
+        "heading": "Align the starting point",
+        "body": "Imagine two treatments for the same ALS symptom. Include people eligible for either with no recent use of either. Compare new starts of A with new starts of B on the first qualifying dispensing date. Begin follow-up on that date. Define a six-month outcome, such as all-cause hospitalization, and an effect measure, such as the difference in risk. Specify how to handle switching, death and loss of coverage."
+      },
+      {
+        "heading": "Examine who starts each treatment",
+        "body": "Compare prior function, time since onset, breathing support, care access and recent hospitalizations before treatment. Check whether people with similar characteristics receive both options. Assess balance after adjustment and explain remaining uncertainty. For an external control group from historical trials, also check eligibility criteria, care era and how outcomes were collected."
+      }
+    ],
+    "exercise": "A fictional analysis calls anyone who starts A within six months “treated” from diagnosis onward. Someone starts at month five. Why might the treated group appear to live longer?",
+    "solution": "That person had to survive five months to start. Crediting those months to A creates immortal time bias. Compare eligible new users at treatment start to answer the initiation question. A diagnosis-based strategy needs a separate design.",
+    "question": "When should baseline severity be assessed for this new-user comparison?",
+    "options": [
+      "Before initiation",
+      "At the last follow-up",
+      "After a treatment switch"
+    ],
+    "correct": 0,
+    "feedback": "Severity can influence treatment choice and outcomes. Later values may already reflect treatment.",
+    "sources": [
+      {
+        "label": "Hernán and Robins on target trials",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26994063/"
+      },
+      {
+        "label": "Preventing immortal time bias",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27237061/"
+      },
+      {
+        "label": "Eligibility criteria in ALS trials",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30626653/"
+      }
+    ]
+  },
+  {
+    "id": "communication",
+    "track": "Study design",
+    "title": "Report what people can conclude",
+    "minutes": 7,
+    "intro": "Write a result for the person who contributed the data and for the analyst who wants to reproduce it. Both readers need to know who was counted.",
+    "sections": [
+      {
+        "heading": "Put the denominator next to the result",
+        "body": "Name the data source, time period, outcome and eligible group. Show how many people had usable information. Include uncertainty where appropriate. A change among people completing two visits describes those participants. Explain how missing follow-up could alter the picture. Ask a community partner to flag wording that sounds like a prediction for an individual."
+      },
+      {
+        "heading": "Leave a reproducible record",
+        "body": "Use the RECORD reporting checklist for studies using routinely collected health data. Document which data release, code lists, inclusion rules, linkage methods and validation results produced the analysis. Share permitted code and synthetic examples. Clearly label preprints, peer-reviewed articles and training examples so readers can judge the status of each claim."
+      }
+    ],
+    "exercise": "A fictional poster says “ALS patients lost three points in six months.” The underlying study enrolled 120 people and observed a mean ALSFRS-R change of −3 among 72 people with paired scores. Rewrite it.",
+    "solution": "Of 120 participants, 72 (60%) completed both assessments. Their ALSFRS-R scores fell by three points on average over six months. We do not know how missing follow-up affected this estimate. This average cannot predict one person’s experience.",
+    "question": "What additional information would help readers assess selection bias?",
+    "options": [
+      "More decimal places",
+      "Reasons for missing follow-up and baseline differences",
+      "A larger chart of the same mean"
+    ],
+    "correct": 1,
+    "feedback": "These details reveal whose experience the reported average may leave out.",
+    "sources": [
+      {
+        "label": "RECORD reporting statement",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26440803/"
+      },
+      {
+        "label": "PCORI guidance on research partnerships",
+        "url": "https://www.pcori.org/resources/pcoris-foundational-expectations-partnerships-research"
+      }
+    ]
+  },
+  {
+    "id": "capstone",
+    "track": "Study design",
+    "title": "Capstone · Plan an ALS study from question to report",
+    "minutes": 15,
+    "intro": "Can a study pair repeated blood creatinine measurements with functional assessments often enough to examine how they change together? Build a one-page feasibility plan using the fictional counts below.",
+    "sections": [
+      {
+        "heading": "Define a usable pair",
+        "body": "Specify an ALS case definition and an authorized release. Choose one laboratory source, specimen type and unit. Pair each person’s first eligible draw with the closest complete ALSFRS-R within 14 days. Repeat for the draw closest to day 180 within days 150 to 210. Choose the earlier record for ties and flag conflicting same-day results for review. Justify these example windows before using them in research."
+      },
+      {
+        "heading": "Decide what would support further study",
+        "body": "Report how many people remain at each step. Compare baseline characteristics, investigate missing visits and repeat pairing with a seven-day window. Plan how to address factors such as kidney function when interpreting creatinine. Ask a community partner whether extra blood draws would be acceptable if timing proves a barrier."
+      }
+    ],
+    "exercise": "Of 200 eligible people, 150 have a baseline draw, 120 have a baseline pair and 54 have both pairs. Calculate coverage and explain the next decision.",
+    "solution": "Both pairs are available for 54 of 200 eligible people (27%) and 54 of 120 with a baseline pair (45%). Check how representative those 54 are and whether the expected precision justifies the next analysis.",
+    "question": "Which conclusion is supported now?",
+    "options": [
+      "Creatinine predicts individual decline",
+      "Extra blood draws improve function",
+      "The proposed pairing rule yields 54 people with both pairs"
+    ],
+    "correct": 2,
+    "feedback": "The exercise tests availability. Evaluating an association requires actual measurements and an analysis plan.",
+    "sources": [
+      {
+        "label": "Creatinine and ALS progression in clinical trials",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29084868/"
+      },
+      {
+        "label": "ARC Data Commons",
+        "url": "https://www.als.net/arc/data-commons/"
+      },
+      {
+        "label": "RECORD reporting statement",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26440803/"
+      }
+    ]
+  }
+]

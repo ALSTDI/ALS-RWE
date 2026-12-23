@@ -7,7 +7,7 @@ Materials for the "Is My Question Feasible?" exemplar module, built on the [ALS 
 | File | What it is |
 |:--|:--|
 | `Feasibility-Instructor-Deck-with-Notes.pptx` | Headline-only slides for the 30-minute session, with the presenter script in the speaker notes. Plain black-and-white slides on standard layouts. |
-| `Feasibility-Slide-Script.md` | The same script as a page, slide by slide. |
+| `Feasibility-Slide-Script.md` | Updated guidance for checking the actual demo counts. |
 | `Kahoot-Quiz.csv` | A Kahoot quiz on the feasibility workflow. Kahoot's spreadsheet import uses its own template, so paste these columns into that template before importing. |
 
 ## Building the ATLAS demo cohort (do this once, before class)
@@ -15,10 +15,10 @@ Materials for the "Is My Question Feasible?" exemplar module, built on the [ALS 
 This kit does not ship an importable cohort file. The concept IDs for motor neuron disease, riluzole, and the ALSFRS-R should be picked in the ATLAS vocabulary search, so that they match the vocabulary version on the instance you use.
 
 1. Open [https://atlas-demo.ohdsi.org](https://atlas-demo.ohdsi.org) in Chrome.
-2. Go to **Concept Sets** and build the sets below, each with **Descendants** checked:
+2. Go to **Concept Sets** and build the sets below, using descendants for motor neuron disease and riluzole:
     - **Motor neuron disease:** search `motor neuron disease` and add the SNOMED Condition concept (SNOMED code 37340000). Amyotrophic lateral sclerosis (concept_id 373182) is one of its descendants.
     - **Riluzole:** search `riluzole` and add the RxNorm ingredient.
-    - **ALSFRS-R:** search `ALSFRS-R` and add the LOINC total score (code 82953-1), or all of the scale's concepts. If the demo vocabulary does not list them, note that and show them in [Athena](https://athena.ohdsi.org/) during the session.
+    - **ALSFRS-R:** search `ALSFRS-R` and add the LOINC total score (code 82953-1), keeping item-level codes separate. If the demo vocabulary does not list them, note that and show them in [Athena](https://athena.ohdsi.org/) during the session.
 3. Go to **Cohort Definitions → New Cohort** and define:
     - **Entry event:** a drug exposure from the Riluzole set, limited to the earliest event per person.
     - **Inclusion rule 1:** at least 1 condition occurrence from the Motor neuron disease set, any time before and up to the index date.
@@ -30,9 +30,9 @@ What to look for, and to write down with the date:
 
 - The count after the entry event.
 - The count after the motor neuron disease rule.
-- The count after the ALSFRS-R rule. SynPUF is synthetic Medicare claims, and claims do not record assessment scores, so this count is expected to be zero.
+- The count after the ALSFRS-R rule. Keep the initial eligible cohort as the denominator. A follow-up score rule is an availability check. A total requires the correct code and a numeric result in range.
 
-These counts were not checked on the public demo when this kit was written. If the riluzole or motor neuron disease counts are too small to show a clear drop, make the entry event the motor neuron disease diagnosis and keep the ALSFRS-R rule, which shows the same lesson.
+If the entry count is zero, follow-up availability is unknown. Try a separate diagnosis-only cohort. Check the source, vocabulary, mapping, timing and demonstration permissions before interpreting any empty result.
 
 ## The same check at your own site
 

@@ -4,10 +4,14 @@ hide:
   - title
 ---
 
+# The STARDUSTT framework
+
+[Try the nine-part team readiness check](readiness/index.md)
+
 ## Presentation
 
 Watch Dr. Danielle Boyce present **STARDUSTT-ALS** — a new approach to capturing, managing, and analyzing “big data” in ALS natural history studies.  
-[![Presentation](https://img.youtube.com/vi/9h89iHEiIPs/0.jpg)](https://youtu.be/9h89iHEiIPs?feature=shared)
+[Watch STARDUSTT-ALS](https://youtu.be/9h89iHEiIPs)
 
 ---
 
@@ -17,7 +21,7 @@ Watch Dr. Danielle Boyce present **STARDUSTT-ALS** — a new approach to capturi
 
 **Authors:** Danielle Boyce<sup>1,2,3</sup>, Pavel Goriacko<sup>4</sup>, Pamela Dasher<sup>5</sup>, William Roddy<sup>5</sup>, Wesley Anderson<sup>5</sup>, Smith F. Heavner<sup>5,6</sup>  
 
-**Corresponding Author:** [Danielle Boyce](mailto:dboyce3@als.net)  
+**Corresponding Author:** [Danielle Boyce](mailto:dboyce@als.net)  
 
 **Affiliations:**  
 1. ALS Therapy Development Institute  

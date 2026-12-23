@@ -1,0 +1,162 @@
+[
+  {
+    "title": "Registry Forge: an open-source end-to-end pipeline for patient-directed SMART on FHIR registries",
+    "authors": "Boyce et al.",
+    "year": "2026",
+    "kind": "Journal article",
+    "venue": "JAMIA Open",
+    "url": "https://doi.org/10.1093/jamiaopen/ooag200",
+    "summary": "Records from 94 ARC participants arrived in several formats across 56 US health systems. The team shows how Registry Forge organizes these files for review and produces OMOP tables and Phenopackets.",
+    "topic": "Health records"
+  },
+  {
+    "title": "Harmonizing ALS research data across multimodal data sets using the OMOP Common Data Model",
+    "authors": "Jernigan et al.",
+    "year": "2026",
+    "kind": "Journal article",
+    "venue": "Amyotrophic Lateral Sclerosis and Frontotemporal Degeneration",
+    "url": "https://doi.org/10.1080/21678421.2026.2738533",
+    "summary": "ALS TDI, Answer ALS and the Critical Path Institute mapped clinical and digital measures to a common model. The team identified gaps in the vocabulary and proposed new concepts to OHDSI.",
+    "topic": "Data harmonization"
+  },
+  {
+    "title": "Faster with AI, Guided by People: Data Science on the ALS Clock",
+    "authors": "Danielle Boyce",
+    "year": "2026",
+    "kind": "Presentation",
+    "venue": "ALS TDI Summit",
+    "url": "https://www.youtube.com/watch?v=608RM7JDsxQ",
+    "summary": "How can clinic notes fill in the years before someone joined ARC? Boyce shows how researchers combine medical records with surveys and check the work of AI tools.",
+    "topic": "Health records"
+  },
+  {
+    "title": "Expanding Capabilities of the ARC Platform",
+    "authors": "Alan Premasiri",
+    "year": "2026",
+    "kind": "Presentation",
+    "venue": "ALS TDI Summit",
+    "url": "https://www.youtube.com/watch?v=-V5uD_S0qXw",
+    "summary": "An overview of the Champion Insights Study, biomarker testing and how researchers use the samples and data ARC participants contribute.",
+    "topic": "Natural history"
+  },
+  {
+    "title": "The association between at-home exercise digital metrics and ALS disease progression in lower limbs",
+    "authors": "Straczkiewicz et al.",
+    "year": "2026",
+    "kind": "Preprint",
+    "venue": "medRxiv",
+    "url": "https://doi.org/10.64898/2026.08.21.26361013",
+    "summary": "In 349 ARC participants, measures from ankle sensors during short leg exercises tracked changes in self-reported function. The researchers could not directly verify how people performed the exercises at home.",
+    "topic": "Digital measures"
+  },
+  {
+    "title": "Assessment of ALS Risk Factors from ALS TDI’s Ongoing Natural History Study",
+    "authors": "Fernando Vieira",
+    "year": "2026",
+    "kind": "Presentation",
+    "venue": "CDC National ALS Registry Annual Meeting",
+    "url": "https://www.cdc.gov/als/media/pdfs/2026/09/8-19-2026-ALS-Registry-Annual-Meeting-Transcript.pdf#page=136",
+    "summary": "In this meeting transcript, Vieira discusses how the team uses ARC data to investigate genetic associations and revisit potential risk factors identified in earlier studies.",
+    "topic": "Risk factors"
+  },
+  {
+    "title": "Short prescribed exercises can quantify upper limb functioning in neurodegenerative disease",
+    "authors": "Straczkiewicz et al.",
+    "year": "2026",
+    "kind": "Journal article",
+    "venue": "Journal of NeuroEngineering and Rehabilitation",
+    "url": "https://doi.org/10.1186/s12984-025-01829-z",
+    "summary": "Among 329 people with ALS, wrist sensors showed how arm movements changed over time. Duration, intensity and consistency were associated with ALSFRS-R scores. Repetition count alone showed no such association.",
+    "topic": "Digital measures"
+  },
+  {
+    "title": "The ALS Research Collaborative: A Long Running Multimodal ALS Natural History Resource",
+    "authors": "Boyce et al.",
+    "year": "2025",
+    "kind": "Preprint",
+    "venue": "Research Square",
+    "url": "https://doi.org/10.21203/rs.3.rs-8272744/v1",
+    "summary": "A guide to the ARC natural history study, from participant reports and recordings of speech and movement to genetics, health records and biological samples. It describes how researchers can request access.",
+    "topic": "Natural history"
+  },
+  {
+    "title": "Research-Ready Electronic Health Records: A Reproducible Pipeline for the ARC Natural History Study",
+    "authors": "Danielle Boyce",
+    "year": "2025",
+    "kind": "Poster",
+    "venue": "International Symposium on ALS/MND",
+    "url": "https://www.als.net/news/2025-international-als-mnd-symposium/",
+    "summary": "In this poster recap, Boyce explains how ARC participants share records across health systems and how the team organizes large volumes of files for review while protecting privacy.",
+    "topic": "Health records"
+  },
+  {
+    "title": "Analytical and clinical validation of step counting method in people living with amyotrophic lateral sclerosis",
+    "authors": "Straczkiewicz et al.",
+    "year": "2025",
+    "kind": "Journal article",
+    "venue": "Scientific Reports",
+    "url": "https://doi.org/10.1038/s41598-025-24664-7",
+    "summary": "A step counter needs to work even when walking becomes slow or uneven. The team tested an ankle sensor method and compared daily step counts across levels of self-reported walking ability.",
+    "topic": "Digital measures"
+  },
+  {
+    "title": "The Global Neurodegeneration Proteomics Consortium: biomarker and drug target discovery for common neurodegenerative diseases and aging",
+    "authors": "Imam et al.",
+    "year": "2025",
+    "kind": "Journal article",
+    "venue": "Nature Medicine",
+    "url": "https://doi.org/10.1038/s41591-025-03834-0",
+    "summary": "The consortium combined protein measurements from 23 cohorts, including ALS TDI and Answer ALS. The resource lets researchers compare patterns across ALS, other neurodegenerative diseases and aging.",
+    "topic": "Biomarkers"
+  },
+  {
+    "title": "A large, real-world study of serum NfL from people with ALS enrolled in the ARC Study",
+    "authors": "Vieira et al.",
+    "year": "2025",
+    "kind": "Poster",
+    "venue": "MDA Clinical & Scientific Conference",
+    "url": "https://www.mdaconference.org/abstract-library/a-large-real-world-study-of-serum-nfl-from-people-with-als-enrolled-in-the-arc-study/",
+    "summary": "This conference abstract reports on serum neurofilament light (NfL) in 600 samples from 234 ARC participants. The team found differences between testing platforms and variation in individual trajectories.",
+    "topic": "Biomarkers"
+  },
+  {
+    "title": "Free-living monitoring of ALS progression in upper limbs using wearable accelerometers",
+    "authors": "Straczkiewicz et al.",
+    "year": "2024",
+    "kind": "Journal article",
+    "venue": "Journal of NeuroEngineering and Rehabilitation",
+    "url": "https://doi.org/10.1186/s12984-024-01514-7",
+    "summary": "In 202 people with ALS, wrist sensors captured changes in the speed and frequency of everyday arm movements. Where symptoms first appeared also influenced arm use.",
+    "topic": "Digital measures"
+  },
+  {
+    "title": "What do you think caused your ALS? An analysis of the CDC national amyotrophic lateral sclerosis patient registry qualitative risk factor data using artificial intelligence and qualitative methodology",
+    "authors": "Boyce et al.",
+    "year": "2024",
+    "kind": "Journal article",
+    "venue": "Amyotrophic Lateral Sclerosis and Frontotemporal Degeneration",
+    "url": "https://doi.org/10.1080/21678421.2024.2349920",
+    "summary": "Researchers compared human and automated analysis of 3,061 National ALS Registry responses. Human reviewers found nuances that automated grouping missed. The responses describe participants’ beliefs about possible causes.",
+    "topic": "Risk factors"
+  },
+  {
+    "title": "At-home wearables and machine learning sensitively capture disease progression in amyotrophic lateral sclerosis",
+    "authors": "Gupta et al.",
+    "year": "2023",
+    "kind": "Journal article",
+    "venue": "Nature Communications",
+    "url": "https://doi.org/10.1038/s41467-023-40917-3",
+    "summary": "Researchers compared movement scores from sensors worn at home with ALSFRS-R scores over time. They also estimated how the choice of outcome could affect the sample size for a future trial.",
+    "topic": "Digital measures"
+  },
+  {
+    "title": "A machine-learning based objective measure for ALS disease severity",
+    "authors": "Vieira et al.",
+    "year": "2022",
+    "kind": "Journal article",
+    "venue": "npj Digital Medicine",
+    "url": "https://doi.org/10.1038/s41746-022-00588-8",
+    "summary": "The team trained models to estimate speech and limb function from voice recordings and movement sensors. They tested the estimates against self-reported ALSFRS-R items in a separate group of participants.",
+    "topic": "Digital measures"
+  }
+]

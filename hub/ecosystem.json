@@ -1,0 +1,628 @@
+[
+  {
+    "id": "arc",
+    "name": "ALS Research Collaborative (ARC)",
+    "category": "Registries & cohorts",
+    "region": "United States",
+    "description": "ALS TDI’s natural history study lets participants share information from home about symptoms, family history, occupations and other experiences. They choose which information to contribute.",
+    "use": "How might home participation change who contributes data compared with a clinic visit?",
+    "access": "See the study page for participation. Researchers request access through ARC Data Commons.",
+    "url": "https://www.als.net/arc/",
+    "related": [
+      "commons",
+      "all-als",
+      "mindaus"
+    ]
+  },
+  {
+    "id": "cdc",
+    "name": "CDC National ALS Registry",
+    "category": "Registries & cohorts",
+    "region": "United States",
+    "description": "The registry’s voluntary surveys cover residential and occupational histories, military service, family history and functional change. Each survey has its own group of respondents.",
+    "use": "How many people who reported an occupation also completed a functional assessment?",
+    "access": "Apply for specific de-identified survey fields. Some combinations may be withheld to protect privacy.",
+    "url": "https://www.cdc.gov/als/hcp/aboutalsregistryresearchapplicationinfo/episurveydatarequest.html",
+    "related": [
+      "cdc-samples",
+      "geoals",
+      "focus"
+    ]
+  },
+  {
+    "id": "all-als",
+    "name": "ALL ALS",
+    "category": "Registries & cohorts",
+    "region": "United States",
+    "description": "The Access for ALL in ALS Consortium follows people with ALS, comparison participants and people at increased genetic risk. The ASSESS and PREVENT studies address different stages.",
+    "use": "Which measures are collected both before and after symptoms begin?",
+    "access": "Check the two study descriptions separately. The ALS Knowledge Portal lists data and BioSEND describes samples.",
+    "url": "https://www.all-als.org/studies/",
+    "related": [
+      "ampals",
+      "biosend",
+      "arc"
+    ]
+  },
+  {
+    "id": "capture",
+    "name": "CAPTURE ALS",
+    "category": "Registries & cohorts",
+    "region": "Canada",
+    "description": "This Canadian study combines repeated clinical observations with biomarker, genetic and biospecimen information. Data access options depend on the level of detail needed.",
+    "use": "Which visits have a clinical measurement and a sample collected close enough in time to compare?",
+    "access": "Review the access levels and request a C-BIG portal account for the full data set.",
+    "url": "https://captureals.ca/",
+    "related": [
+      "all-als",
+      "target-als",
+      "biosend"
+    ]
+  },
+  {
+    "id": "mnd-register",
+    "name": "MND Register",
+    "category": "Registries & cohorts",
+    "region": "England, Wales & Northern Ireland",
+    "description": "The register covers motor neurone disease across three UK nations. Its research pages outline the variables and process for requesting a study extract.",
+    "use": "Which MND diagnoses belong in the denominator for a comparison with an ALS-only cohort?",
+    "access": "Review the data set and submit a proposal specifying fields and analysis plans for committee review.",
+    "url": "https://mndregister.ac.uk/research-information/",
+    "related": [
+      "ireland",
+      "mindaus",
+      "cran"
+    ]
+  },
+  {
+    "id": "ireland",
+    "name": "Irish ALS Register",
+    "category": "Registries & cohorts",
+    "region": "Ireland",
+    "description": "Trinity College Dublin’s research group aims to identify everyone diagnosed with ALS/MND in the Republic of Ireland each year. That population focus supports studies of new diagnoses over time.",
+    "use": "How might survival estimates change when a study includes people outside specialist referral clinics?",
+    "access": "Start with the epidemiology group’s description and ask about collaboration and coverage by year.",
+    "url": "https://www.tcd.ie/medicine/neurology/our-research/epidemiology/",
+    "related": [
+      "mnd-register",
+      "jacals"
+    ]
+  },
+  {
+    "id": "mindaus",
+    "name": "MiNDAUS Registry",
+    "category": "Registries & cohorts",
+    "region": "Australia",
+    "description": "People with MND in Australia can join directly or through their clinic. The registry also supports a personal health record that participants or carers can update.",
+    "use": "Can the study distinguish information entered by a participant, a carer and a clinician?",
+    "access": "Review the registration routes and ask the registry which fields can be used for research.",
+    "url": "https://www.mndaustralia.org.au/research/mindaus-registry/",
+    "related": [
+      "arc",
+      "mnd-register"
+    ]
+  },
+  {
+    "id": "jacals",
+    "name": "JaCALS",
+    "category": "Registries & cohorts",
+    "region": "Japan",
+    "description": "The Japanese Consortium for ALS Research follows the natural history of ALS and studies genetics. Its protocol distinguishes permanent ventilation from intermittent noninvasive support.",
+    "use": "Would two cohorts count the same respiratory event as an endpoint?",
+    "access": "The Japanese-language study outline lists endpoints and links to investigator information.",
+    "url": "https://www.jacals.jp/medical-worker/summary/",
+    "related": [
+      "ireland",
+      "capture",
+      "mine"
+    ]
+  },
+  {
+    "id": "allftd",
+    "name": "ALLFTD",
+    "category": "Registries & cohorts",
+    "region": "North America",
+    "description": "This longitudinal study of frontotemporal lobar degeneration offers clinical data and biospecimens for research on frontotemporal disorders. It can help teams study where ALS and frontotemporal dementia overlap.",
+    "use": "Which cognitive or behavioral assessments can be compared across an ALS cohort and an FTD cohort?",
+    "access": "Review the separate clinical data and biospecimen request processes. Confirm which participants have motor findings.",
+    "url": "https://www.allftd.org/data",
+    "related": [
+      "target-als",
+      "clingen",
+      "hpo"
+    ]
+  },
+  {
+    "id": "commons",
+    "name": "ARC Data Commons",
+    "category": "Data platforms",
+    "region": "United States",
+    "description": "ALS TDI’s research platform brings together surveys, speech recordings, accelerometer measurements, genetic data and revised ALS Functional Rating Scale (ALSFRS-R) scores.",
+    "use": "How many participants have both movement data and an ALSFRS-R score within the same month?",
+    "access": "Request access from ALS TDI. Access is free for academic and nonprofit researchers. Industry partners pay a maintenance fee.",
+    "url": "https://www.als.net/arc/data-commons/",
+    "related": [
+      "arc",
+      "neuromine",
+      "forge"
+    ]
+  },
+  {
+    "id": "neuromine",
+    "name": "Answer ALS Neuromine",
+    "category": "Data platforms",
+    "region": "United States",
+    "description": "The Answer ALS portal lets researchers filter clinical and molecular data. Different assays may cover different subsets of participants.",
+    "use": "Which participants with repeated functional assessments also have the molecular measurements needed for replication?",
+    "access": "Review the available data sets and request an account. The portal limits access to approved users.",
+    "url": "https://dataportal.answerals.org/datasets",
+    "related": [
+      "commons",
+      "target-als",
+      "rdca"
+    ]
+  },
+  {
+    "id": "ampals",
+    "name": "ALS Knowledge Portal",
+    "category": "Data platforms",
+    "region": "International",
+    "description": "The Accelerating Medicines Partnership in ALS brings clinical and molecular data from multiple studies together on Synapse. ALL ALS is one contributor.",
+    "use": "Which study releases contain repeated assessments of breathing alongside biomarker measurements?",
+    "access": "Search the catalog and review the permissions needed for each download. The browser requires JavaScript.",
+    "url": "https://ampals.synapse.org/",
+    "related": [
+      "all-als",
+      "biosend",
+      "neuromine"
+    ]
+  },
+  {
+    "id": "target-als",
+    "name": "Target ALS Data Engine",
+    "category": "Data platforms",
+    "region": "International",
+    "description": "Collections include data from postmortem tissue, stem cells, longitudinal biofluids and one-time community blood draws. Each collection reflects a different sampling strategy.",
+    "use": "Which collections allow within-person change to be measured over time?",
+    "access": "Open a collection to inspect its specimens, assays and available metadata before choosing a data set.",
+    "url": "https://targetals.org/research/target-als-data-engine/",
+    "related": [
+      "allftd",
+      "capture",
+      "neuromine"
+    ]
+  },
+  {
+    "id": "rdca",
+    "name": "C-Path RDCA-DAP",
+    "category": "Data platforms",
+    "region": "International",
+    "description": "The Critical Path Institute’s Rare Disease Cures Accelerator Data and Analytics Platform brings standardized rare disease data into a shared research environment.",
+    "use": "Can an ALS measure be traced back to its original study, instrument and visit schedule?",
+    "access": "Use the platform link to review the catalog and workspace request process. Check permissions for each contributing study.",
+    "url": "https://c-path.org/program/rare-disease-cures-accelerators-data-and-analytics-platform/",
+    "related": [
+      "neuromine",
+      "omop",
+      "cdisc"
+    ]
+  },
+  {
+    "id": "resdac",
+    "name": "ResDAC",
+    "category": "Data platforms",
+    "region": "United States",
+    "description": "The Research Data Assistance Center helps researchers identify and request Medicare and Medicaid files. These can reveal billed services across care settings.",
+    "use": "Which enrollment and equipment claims files would show a billed respiratory device, and what information on actual use would still be missing?",
+    "access": "Read the file descriptions, then check the request process, fees and available years with ResDAC.",
+    "url": "https://www.resdac.org/getting-started-cms-data",
+    "related": [
+      "cdc",
+      "record",
+      "clinics"
+    ]
+  },
+  {
+    "id": "speech",
+    "name": "EverythingALS speech data",
+    "category": "Data platforms",
+    "region": "United States",
+    "description": "The Austen Speech Study collected repeated speech recordings. The project describes how researchers and community members can explore its data.",
+    "use": "How do missed recording sessions affect estimates of speech change as communication becomes harder?",
+    "access": "Use the speech data request link. Check permissions for recordings separately from derived measures.",
+    "url": "https://www.everythingals.org/research",
+    "related": [
+      "commons",
+      "arc",
+      "focus"
+    ]
+  },
+  {
+    "id": "proact",
+    "name": "PRO-ACT",
+    "category": "Trials & comparators",
+    "region": "International",
+    "description": "This database pools ALS clinical trial data, including respiratory tests, functional assessments and treatment group information. Eligibility rules and visit schedules come from the original trials.",
+    "use": "How similar are historical trial participants to the registry participants eligible for a proposed comparison?",
+    "access": "Review the data inventory and register to request downloads. Check for overlap before combining sources.",
+    "url": "https://ncri1.partners.org/ProACT/Data/Index/",
+    "related": [
+      "neals",
+      "external",
+      "cdisc"
+    ]
+  },
+  {
+    "id": "neals",
+    "name": "NEALS historical trial data",
+    "category": "Trials & comparators",
+    "region": "United States",
+    "description": "The Northeast ALS Consortium shares de-identified data from selected affiliated trials. The study list identifies the interventions represented.",
+    "use": "Can an earlier trial provide a comparison group with the same entry criteria and outcome schedule?",
+    "access": "Submit a study-specific request. Approved researchers complete a data use agreement before release.",
+    "url": "https://neals.org/als-researchers/historical-trial-data/",
+    "related": [
+      "proact",
+      "trials",
+      "external"
+    ]
+  },
+  {
+    "id": "navigator",
+    "name": "ALS Trial Navigator",
+    "category": "Trials & comparators",
+    "region": "International",
+    "description": "ALS TDI’s trial search tools include a global browser and guided search. Study descriptions provide a starting point for understanding participation requirements.",
+    "use": "Which eligibility criteria would be difficult to reconstruct from an ALS registry or insurance claims?",
+    "access": "Browse trial listings and confirm current criteria and site status with the study team.",
+    "url": "https://www.als.net/als-trial-navigator/",
+    "related": [
+      "trials",
+      "tricals",
+      "geoals"
+    ]
+  },
+  {
+    "id": "trials",
+    "name": "ClinicalTrials.gov",
+    "category": "Trials & comparators",
+    "region": "International",
+    "description": "Public study records describe designs, eligibility, sites, outcomes and, when posted, summary results. A registry record alone does not provide participant-level observations.",
+    "use": "Which trials define baseline at screening and which use the first dose?",
+    "access": "Search for ALS and related MND terms. Download records and preserve the study identifiers and retrieval date.",
+    "url": "https://clinicaltrials.gov/data-api/how-download-study-records",
+    "related": [
+      "navigator",
+      "proact",
+      "healey"
+    ]
+  },
+  {
+    "id": "healey",
+    "name": "HEALEY ALS Platform Trial",
+    "category": "Trials & comparators",
+    "region": "United States",
+    "description": "The platform tests multiple experimental treatments under a shared trial structure. Each treatment has its own study details and timeline.",
+    "use": "Which participants and calendar periods contributed to the comparison for one treatment?",
+    "access": "Start with the platform overview and follow the links for the specific treatment and protocol version.",
+    "url": "https://www.massgeneral.org/neurology/als/research/platform-trial",
+    "related": [
+      "trials",
+      "external",
+      "tricals"
+    ]
+  },
+  {
+    "id": "tricals",
+    "name": "TRICALS",
+    "category": "Trials & comparators",
+    "region": "Europe",
+    "description": "This European ALS trial network lists studies by phase and participation status. Individual listings describe interventions and participating centers.",
+    "use": "How far would people in the study region need to travel to reach a participating site?",
+    "access": "Review open and closed listings. Verify site details and dates against the corresponding trial record.",
+    "url": "https://www.tricals.org/trials",
+    "related": [
+      "navigator",
+      "trials",
+      "alliance"
+    ]
+  },
+  {
+    "id": "external",
+    "name": "FDA external control guidance",
+    "category": "Trials & comparators",
+    "region": "United States",
+    "description": "This FDA draft discusses comparing treated trial participants with people outside the trial. It highlights design choices for historical and concurrent comparisons.",
+    "use": "Would different rules for ventilation, follow-up or time zero distort an ALS survival comparison?",
+    "access": "Read the draft and check for superseding guidance before relying on it for a regulatory submission.",
+    "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-design-and-conduct-externally-controlled-trials-drug-and-biological-products",
+    "related": [
+      "proact",
+      "neals",
+      "record"
+    ]
+  },
+  {
+    "id": "mine",
+    "name": "Project MinE data browser",
+    "category": "Genetics & samples",
+    "region": "International",
+    "description": "This genetics browser presents ALS association results for individual variants and groups of rare variants in a gene. The underlying analyses compare ALS cases with controls.",
+    "use": "How often was a candidate variant observed in cases and controls, and which sequencing data were used?",
+    "access": "Explore summary results in the browser. Individual genetic records require a separate data sharing inquiry.",
+    "url": "https://databrowser.projectmine.com/",
+    "related": [
+      "clingen",
+      "clinvar",
+      "jacals"
+    ]
+  },
+  {
+    "id": "clingen",
+    "name": "ClinGen ALS gene curation",
+    "category": "Genetics & samples",
+    "region": "International",
+    "description": "The ALS Spectrum Disorders Gene Curation Expert Panel evaluates evidence linking genes to disease. A gene-level assessment leaves the significance of each individual variant to separate review.",
+    "use": "Which genes have enough supporting evidence for a prespecified ALS subgroup analysis?",
+    "access": "Open the panel’s gene–disease classifications. Save the disease definition, evidence level and review date.",
+    "url": "https://www.clinicalgenome.org/affiliation/40096/",
+    "related": [
+      "mine",
+      "clinvar",
+      "mondo"
+    ]
+  },
+  {
+    "id": "clinvar",
+    "name": "ClinVar",
+    "category": "Genetics & samples",
+    "region": "International",
+    "description": "ClinVar gathers submitted interpretations of genetic variants in relation to specific conditions. Different submitters may disagree, and the level of review varies.",
+    "use": "Could conflicting classifications of the same variant change a genetic subgroup count?",
+    "access": "Check the condition, review status, evaluation dates and submissions. Record the accession and version for reproducibility.",
+    "url": "https://www.ncbi.nlm.nih.gov/clinvar/",
+    "related": [
+      "clingen",
+      "mine",
+      "phenopackets"
+    ]
+  },
+  {
+    "id": "biosend",
+    "name": "BioSEND collection for ALL ALS",
+    "category": "Genetics & samples",
+    "region": "United States",
+    "description": "BioSEND describes available specimen types and collection schedules for ALL ALS. Some materials are collected only at certain visits or from a subset of participants.",
+    "use": "Which plasma collections can be paired with a functional score from the same visit?",
+    "access": "Review sample types and the request process. Check data access through the ALS Knowledge Portal separately.",
+    "url": "https://biosend.org/access-samples/available-samples/allals/",
+    "related": [
+      "all-als",
+      "ampals",
+      "cdc-samples"
+    ]
+  },
+  {
+    "id": "cdc-samples",
+    "name": "National ALS Biorepository",
+    "category": "Genetics & samples",
+    "region": "United States",
+    "description": "The CDC collection includes samples from consenting National ALS Registry participants. Matched survey information may be available for a subset.",
+    "use": "Could occupational history and a blood sample be studied together, and how many people contributed both?",
+    "access": "CDC posted a hold on application review and sample distribution. Check the notice before planning a study. Survey requests follow a separate process.",
+    "url": "https://www.cdc.gov/als/hcp/aboutalsregistryresearchapplicationinfo/national-als-biorepository-researchers.html",
+    "related": [
+      "cdc",
+      "biosend"
+    ]
+  },
+  {
+    "id": "focus",
+    "name": "ALS Focus",
+    "category": "Care & community",
+    "region": "United States",
+    "description": "ALS Association surveys capture priorities and experiences reported by people living with ALS and current or former caregivers. The program shares results and de-identified survey data.",
+    "use": "Which measures of caregiving burden could supplement a study based on clinic records?",
+    "access": "Browse published results or follow the NeuroVERSE download instructions. Release timing and data sharing terms apply.",
+    "url": "https://www.als.org/research/als-focus/information-researchers",
+    "related": [
+      "cran",
+      "cdc",
+      "speech"
+    ]
+  },
+  {
+    "id": "cran",
+    "name": "MND Community Research Advisory Network",
+    "category": "Care & community",
+    "region": "United Kingdom",
+    "description": "The MND Association brings people affected by MND, clinicians and researchers together to shape studies and improve the information shared with participants.",
+    "use": "Could a person using assisted communication review the study information and complete the proposed survey?",
+    "access": "Read about advisory roles and contact the network early enough for feedback to change the study design.",
+    "url": "https://www.mndassociation.org/research/get-involved-in-research/mnd-community-research-advisory-network",
+    "related": [
+      "focus",
+      "mnd-register",
+      "alliance"
+    ]
+  },
+  {
+    "id": "alliance",
+    "name": "International Alliance of ALS/MND Associations",
+    "category": "Care & community",
+    "region": "International",
+    "description": "The Alliance’s member directory identifies local ALS and MND organizations across countries. It offers a starting point for finding community partners.",
+    "use": "Who can help interpret differences in referral pathways, language and access to equipment across countries?",
+    "access": "Find an association by country and use its public contact route to discuss collaboration.",
+    "url": "https://www.als-mnd.org/find-als-mnd-association/",
+    "related": [
+      "cran",
+      "tricals",
+      "clinics"
+    ]
+  },
+  {
+    "id": "geoals",
+    "name": "GeoALS",
+    "category": "Care & community",
+    "region": "United States",
+    "description": "The ALS Geospatial Hub brings together maps and tools such as ALS Clinic Advisor. These resources can help researchers consider where care is available.",
+    "use": "Would an estimate of travel burden change if the closest clinic were across a state line?",
+    "access": "Review each map’s coverage and date. Keep participant addresses inside an approved research environment.",
+    "url": "https://www.geoals.org/our-work",
+    "related": [
+      "clinics",
+      "cdc",
+      "navigator"
+    ]
+  },
+  {
+    "id": "clinics",
+    "name": "ALS Association centers and clinics",
+    "category": "Care & community",
+    "region": "United States",
+    "description": "The ALS Association describes its multidisciplinary care model and lists affiliated centers and clinics. This is one source of locations for research on access to care.",
+    "use": "Which communities appear far from a listed center, and what independent clinics might be missing?",
+    "access": "Browse the directory and verify location and operating dates. Proximity alone cannot establish attendance.",
+    "url": "https://www.als.org/support/programs/als-certified-centers-clinics",
+    "related": [
+      "geoals",
+      "resdac",
+      "alliance"
+    ]
+  },
+  {
+    "id": "cde",
+    "name": "NINDS ALS Common Data Elements",
+    "category": "Standards & methods",
+    "region": "United States",
+    "description": "The National Institute of Neurological Disorders and Stroke organizes ALS research variables, form templates and guidance by topic. These can inform a new registry or an inventory of existing fields.",
+    "use": "Do participating sites collect the same dates, units and response options for each outcome?",
+    "access": "Start with the ALS study start-up list. Review each instrument’s copyright notice before reuse.",
+    "url": "https://www.commondataelements.ninds.nih.gov/amyotrophic%20lateral%20sclerosis",
+    "related": [
+      "cdisc",
+      "omop",
+      "hpo"
+    ]
+  },
+  {
+    "id": "forge",
+    "name": "Registry Forge",
+    "category": "Standards & methods",
+    "region": "International",
+    "description": "This open-source pipeline developed at ALS TDI organizes participant-shared electronic health records. It supports SMART on FHIR exports, clinical documents and outputs for review in OMOP and Phenopacket formats.",
+    "use": "Which source documents support a recorded ALS diagnosis, and which details still require manual review?",
+    "access": "Try the synthetic ALS examples first. Process actual records only in an approved environment and validate the output.",
+    "url": "https://alstdi.github.io/RegistryForgeALS/",
+    "related": [
+      "fhir",
+      "omop",
+      "phenopackets"
+    ]
+  },
+  {
+    "id": "omop",
+    "name": "OMOP Common Data Model",
+    "category": "Standards & methods",
+    "region": "International",
+    "description": "OHDSI’s model organizes observational health data into common tables. Version 5.4 defines fields for conditions, medications, measurements, encounters and other events.",
+    "use": "Can an analyst distinguish a respiratory measure taken in clinic from one reported at home after conversion?",
+    "access": "Use the public table specifications. Confirm which domains are populated locally and which vocabulary release was used.",
+    "url": "https://ohdsi.github.io/CommonDataModel/cdm54.html",
+    "related": [
+      "forge",
+      "rdca",
+      "cde"
+    ]
+  },
+  {
+    "id": "fhir",
+    "name": "HL7 FHIR Observation",
+    "category": "Standards & methods",
+    "region": "International",
+    "description": "Fast Healthcare Interoperability Resources (FHIR) defines how systems exchange health information. The R4 Observation resource describes measurement values, timing, units and context.",
+    "use": "Does a vital capacity result represent liters or percent predicted, and which date represents the actual measurement?",
+    "access": "Compare the exported resource with its version and local profile. Check for missing units and values stored in components.",
+    "url": "https://hl7.org/fhir/R4/observation.html",
+    "related": [
+      "forge",
+      "omop"
+    ]
+  },
+  {
+    "id": "cdisc",
+    "name": "CDISC rare disease guide",
+    "category": "Standards & methods",
+    "region": "International",
+    "description": "This guide illustrates trial data collection (CDASH), tabulation (SDTM) and analysis (ADaM) standards using rare disease examples. It covers data structure across indications.",
+    "use": "Which trial measurements were collected directly and which were derived for analysis before comparison with registry data?",
+    "access": "Use the examples alongside the specific trial’s protocol, annotated forms, metadata and analysis plan.",
+    "url": "https://www.cdisc.org/standards/therapeutic-areas/rare-diseases/rare-diseases-therapeutic-area-user-guide",
+    "related": [
+      "proact",
+      "cde",
+      "omop"
+    ]
+  },
+  {
+    "id": "hpo",
+    "name": "Human Phenotype Ontology (HPO)",
+    "category": "Standards & methods",
+    "region": "International",
+    "description": "HPO provides standardized terms for clinical features. Describing the features separately can reveal variation among people with the same ALS diagnosis.",
+    "use": "Can dysarthria and dysphagia be recorded separately when both fall under a broad description of bulbar symptoms?",
+    "access": "Look up each feature and its definition. Distinguish an explicitly absent finding from an unassessed feature.",
+    "url": "https://hpo.jax.org/",
+    "related": [
+      "mondo",
+      "phenopackets",
+      "allftd"
+    ]
+  },
+  {
+    "id": "mondo",
+    "name": "Mondo Disease Ontology",
+    "category": "Standards & methods",
+    "region": "International",
+    "description": "Mondo organizes disease concepts and their relationships across terminology systems. Its hierarchy helps distinguish broad diagnostic groups from narrower disease labels.",
+    "use": "Would a broad motor neuron disease grouping include diagnoses outside the proposed ALS cohort?",
+    "access": "Inspect the term definition, parents and mapping relationships. Retain the original diagnosis and ontology version.",
+    "url": "https://mondo.monarchinitiative.org/",
+    "related": [
+      "hpo",
+      "clingen",
+      "phenopackets"
+    ]
+  },
+  {
+    "id": "phenopackets",
+    "name": "GA4GH Phenopackets",
+    "category": "Standards & methods",
+    "region": "International",
+    "description": "The Global Alliance for Genomics and Health standard represents individual clinical features, their timing and genomic findings in a structured exchange format.",
+    "use": "Can the same record distinguish onset of weakness from the later date of genetic testing?",
+    "access": "Review the schema and examples before mapping. Use synthetic examples when testing data exchange outside approved systems.",
+    "url": "https://www.ga4gh.org/product/phenopackets/",
+    "related": [
+      "hpo",
+      "mondo",
+      "forge"
+    ]
+  },
+  {
+    "id": "record",
+    "name": "RECORD reporting checklist",
+    "category": "Standards & methods",
+    "region": "International",
+    "description": "The RECORD statement extends STROBE reporting guidance for observational studies that use routinely collected health data. It prompts authors to explain how records became an analysis cohort.",
+    "use": "Could another group reproduce the ALS case definition and identify which records were lost during linkage?",
+    "access": "Use the EQUATOR Network entry to find the checklist and supporting paper. Review it while drafting the protocol.",
+    "url": "https://equator-network.org/reporting-guidelines/record/",
+    "related": [
+      "resdac",
+      "omop",
+      "external"
+    ]
+  }
+]

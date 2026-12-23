@@ -17,19 +17,22 @@
     4. Export the cohort SQL and re-run a count yourself.
 
 !!! warning "Setup and extraction are site specific"
-    These steps use Databricks as the warehouse and a generic SQL client, because that is what the reference site uses. Your site may use something else (for example Snowflake, Postgres, BigQuery, SQL Server, or Posit Workbench). The cohort logic and the exported SQL are the same everywhere. Only the connection details and the client change. Substitute your local tools wherever Databricks is mentioned.
+    These steps use Databricks as the warehouse and a generic SQL client, because that is what the reference site uses. Your site may use something else (for example Snowflake, Postgres, BigQuery, SQL Server, or Posit Workbench). Before reuse, check the SQL dialect, vocabulary version, source coverage and observation-period rules. Substitute your local tools wherever Databricks is mentioned.
 
 ---
 
 ## Step 1: Define the entry event
 1. In ATLAS, open **Cohort Definitions**, then **New Cohort**.
 2. Add an entry event of **drug exposure** using a riluzole concept set (build one if needed, with descendants).
-3. Restrict to the **first** exposure per person so this is a new-user design.
+3. Choose the **first recorded riluzole exposure in the person’s history**. Review placeholder dates and record type first. An order, dispensing and participant report provide different evidence of use.
 
 ## Step 2: Add an inclusion rule with a window
 1. Require **at least 365 days of continuous observation before the entry event**, so that "new use" can be checked against a year of history. ATLAS offers this setting in the entry event section, which is how the written tutorial does it. If you add it as an inclusion rule instead (an observation period criterion), it becomes its own row in the attrition report.
-2. Add a second rule: **a motor neuron disease diagnosis on or before entry** (at least one condition occurrence from the Motor neuron disease concept set built on Day 2).
-3. To practice an exclusion, add **no edaravone exposure in the 365 days before entry.** This exclusion is written as an inclusion rule that requires exactly zero occurrences.
+2. Require a motor neuron disease diagnosis on or before entry. Repeat with the narrower ALS concept set and compare counts.
+3. Check that no earlier riluzole exposure is recorded during days −365 to −1. This should already hold for the first-ever recorded event. Restricting to the first qualifying event after a washout can instead admit people restarting treatment. Record which design you used.
+4. As a separate exercise, require zero edaravone occurrences in days −365 to −1. Report the change in eligibility and remove this extra restriction unless the study question calls for it.
+
+A retrospective registry history can span 365 days without documenting every prescription. Treat this as an observed new-user definition and test how credible prior drug capture is for the source.
 
 ## Step 3: Generate and read attrition
 1. Define the exit (for example, end of continuous riluzole exposure).
@@ -38,7 +41,7 @@
 
 ## Step 4: Export and validate the SQL
 1. Export the cohort definition SQL from ATLAS (Export tab, SQL, your dialect). The exported SQL has parameters such as the CDM schema, the target cohort table, and the cohort ID that you fill in before running it.
-2. Run it, or run the simple count below against the cohort table ATLAS generated into, and confirm the person count matches what ATLAS reported.
+2. For read-only access, use the count below and replace `:your_cohort_id` with the numeric ID. The full generation script can delete or replace cohort rows. Run it only against an authorized, dedicated training table, never the shared ATLAS table.
 
 ```sql
 -- Sanity count of generated cohort (adjust schema/client to your site)

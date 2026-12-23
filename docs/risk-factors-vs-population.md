@@ -18,5 +18,5 @@ These maps describe who is enrolling in the [ALS Research Collaborative (ARC)](h
 
 <figure class="geo-figure" markdown="span">
   ![30, 60, and 90 minute drive times to ALS clinics with ARC participants beyond 90 minutes](assets/risk-factors/arc-drive-time-to-clinics.png){ loading=lazy }
-  <figcaption><strong>Drive time to ALS clinical care.</strong> Only about 13% of ARC participants live 90 minutes or more from an ALS clinic. Travel burden shapes who reaches specialty care, and so shapes ascertainment.</figcaption>
+  <figcaption><strong>Drive time to ALS clinical care.</strong> The draft figure describes estimated travel time for the mapped cohort. Interpret it in light of the clinic list, location precision, road network and date. Travel burden can influence who reaches specialty care.</figcaption>
 </figure>

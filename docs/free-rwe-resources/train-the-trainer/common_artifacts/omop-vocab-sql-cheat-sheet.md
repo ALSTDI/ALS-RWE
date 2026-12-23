@@ -1,6 +1,6 @@
 # OMOP Vocabulary & SQL Cheat Sheet
 
-> Quick-reference SQL patterns for OMOP CDM. Adjust the schema prefix (`cdm.`) to match your site. These patterns work across Postgres, SQL Server, Snowflake, Databricks, and BigQuery — only the date functions and `LIMIT`/`TOP` syntax differ by platform.
+> SQL patterns for a training CDM using Databricks-style syntax. Adapt schemas, date functions, sorting and parameters for your database. Bind colon-prefixed names or replace them with numeric IDs verified in your local vocabulary and results tables. Keep row-level output inside the approved workspace.
 
 ---
 
@@ -54,7 +54,10 @@ JOIN cdm.concept c_source ON cr.concept_id_1 = c_source.concept_id
 JOIN cdm.concept c_target ON cr.concept_id_2 = c_target.concept_id
 WHERE c_source.concept_code = 'G12.21'     -- ALS ICD-10-CM code
   AND c_source.vocabulary_id = 'ICD10CM'
-  AND cr.relationship_id = 'Maps to';
+  AND cr.relationship_id = 'Maps to'
+  AND cr.invalid_reason IS NULL
+  AND c_target.standard_concept = 'S'
+  AND c_target.invalid_reason IS NULL;
 
 -- Find all source codes that map to a given standard concept
 SELECT c_src.concept_code, c_src.vocabulary_id, c_src.concept_name
@@ -109,9 +112,12 @@ ORDER BY ca.min_levels_of_separation;
 ## 4. Clinical Domain Queries
 
 ### Person / Demographics
+
+Use birth year to summarize the training table. For age in an ALS study, use age at the specified index date and document any date masking.
+
 ```sql
 SELECT COUNT(DISTINCT person_id)            AS n_persons,
-       AVG(YEAR(CURRENT_DATE) - year_of_birth) AS mean_age,
+       AVG(year_of_birth) AS mean_birth_year,
        SUM(CASE WHEN gender_concept_id = 8507 THEN 1 ELSE 0 END) AS n_male,
        SUM(CASE WHEN gender_concept_id = 8532 THEN 1 ELSE 0 END) AS n_female
 FROM cdm.person;
@@ -125,7 +131,7 @@ FROM cdm.condition_occurrence co
 JOIN cdm.concept_ancestor ca ON ca.descendant_concept_id = co.condition_concept_id
 WHERE ca.ancestor_concept_id = 373182;    -- ALS
 
--- Condition occurrence rate by year
+-- Distinct people with a recorded diagnosis by year, without a rate denominator
 SELECT YEAR(condition_start_date) AS year,
        COUNT(DISTINCT person_id)  AS unique_patients
 FROM cdm.condition_occurrence
@@ -139,22 +145,19 @@ ORDER BY year;
 
 ### Drug Exposure
 ```sql
--- Drug exposures via ancestor (captures all formulations)
+-- Riluzole records mapped to the ingredient or its descendants
 SELECT COUNT(*)                     AS total_exposures,
        COUNT(DISTINCT de.person_id) AS unique_patients
 FROM cdm.drug_exposure de
 JOIN cdm.concept_ancestor ca ON ca.descendant_concept_id = de.drug_concept_id
 WHERE ca.ancestor_concept_id = :riluzole_ingredient_concept_id;   -- riluzole
 
--- Drug era (pre-computed continuous exposure periods)
+-- Drug eras, if populated, group ingredient exposures under the site's gap rules
 SELECT person_id, drug_concept_id,
        drug_era_start_date, drug_era_end_date,
        drug_exposure_count
 FROM cdm.drug_era
-WHERE drug_concept_id IN (
-    SELECT descendant_concept_id FROM cdm.concept_ancestor
-    WHERE ancestor_concept_id = :riluzole_ingredient_concept_id
-);
+WHERE drug_concept_id = :riluzole_ingredient_concept_id;
 ```
 
 ### Measurement
@@ -174,7 +177,7 @@ ORDER BY m.measurement_date;
 
 ### ALSFRS-R (check both tables, and the notes)
 ```sql
--- Structured ALSFRS-R records, wherever the site mapped them
+-- LOINC name screen across panels, items and totals. This is not a count of assessments.
 SELECT 'observation' AS source_table, COUNT(*) AS n_rows, COUNT(DISTINCT o.person_id) AS persons
 FROM cdm.observation o
 JOIN cdm.concept c ON c.concept_id = o.observation_concept_id
@@ -191,7 +194,7 @@ FROM cdm.note
 WHERE LOWER(note_text) LIKE '%alsfrs%';
 ```
 
-See [The ALS use case](../als-use-case.md) for the LOINC codes and for what an empty result means.
+A note match may be a template or an earlier score. See [the ALS use case](../als-use-case.md) to isolate numeric totals and investigate empty results.
 
 ### Visit Occurrence
 ```sql
@@ -212,7 +215,7 @@ ORDER BY n_visits DESC;
 ```sql
 SELECT COUNT(DISTINCT subject_id) AS cohort_size
 FROM results.cohort
-WHERE cohort_definition_id = [your_cohort_id];
+WHERE cohort_definition_id = :your_cohort_id;
 ```
 
 ### Cohort size against the whole CDM
@@ -221,7 +224,7 @@ WHERE cohort_definition_id = [your_cohort_id];
 SELECT
     (SELECT COUNT(DISTINCT person_id) FROM cdm.person)      AS total_cdm,
     (SELECT COUNT(DISTINCT subject_id) FROM results.cohort
-     WHERE cohort_definition_id = [your_cohort_id])          AS cohort_size;
+     WHERE cohort_definition_id = :your_cohort_id)          AS cohort_size;
 ```
 
 ### Validate concept set coverage against a domain table
@@ -231,7 +234,7 @@ SELECT COUNT(*) AS exposures_in_set,
        COUNT(DISTINCT de.person_id) AS persons_in_set
 FROM cdm.drug_exposure de
 JOIN cdm.concept_ancestor ca ON ca.descendant_concept_id = de.drug_concept_id
-WHERE ca.ancestor_concept_id = [your_ingredient_concept_id];
+WHERE ca.ancestor_concept_id = :your_ingredient_concept_id;
 ```
 
 ---

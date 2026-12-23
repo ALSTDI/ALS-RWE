@@ -6,7 +6,7 @@ You do not need to master the OMOP CDM to assess feasibility. You need enough of
 
 ## The CDM in one paragraph
 
-The OMOP Common Data Model reshapes any source data (an EHR, a claims feed) into a fixed set of tables with a fixed meaning. People live in the `PERSON` table. Their coverage over time lives in `OBSERVATION_PERIOD`. Clinical events are sorted by type into domain tables: diagnoses go to `CONDITION_OCCURRENCE`, medications to `DRUG_EXPOSURE`, labs and vitals to `MEASUREMENT`, procedures to `PROCEDURE_OCCURRENCE`, and everything else to `OBSERVATION`. Because the shape is identical at every site, a cohort definition written once runs unchanged everywhere. That portability is the whole reason the network exists.
+OMOP defines a common structure for records from sources such as EHRs and claims. Local teams transform patient information into `PERSON`, source-specific observation spans into `OBSERVATION_PERIOD`, and clinical events into domain tables. A common structure makes cohort definitions easier to reuse. Verify the installed vocabulary, source coverage and local mappings at each site.
 
 ## Concepts, standard and non-standard
 
@@ -25,7 +25,7 @@ A concept belongs to a **domain**, and the domain tells you which table holds it
 |:--|:--|:--|
 | Motor neuron disease, ALS | Condition | `CONDITION_OCCURRENCE` |
 | Riluzole, edaravone | Drug | `DRUG_EXPOSURE` |
-| Hemoglobin A1c | Measurement | `MEASUREMENT` |
+| Serum creatinine | Measurement | `MEASUREMENT` |
 | ALSFRS-R scores | Observation or Measurement | depends on how the site mapped them, and often not structured at all |
 
 If you look for a drug in the condition table you will find nothing and wrongly conclude the data is missing. Always confirm the domain first.
@@ -43,7 +43,7 @@ When you open ATLAS in the next section, you are looking for exactly three thing
 3. **Presence and count.** The concept has a nonzero record count in this data source, and enough of it to matter.
 
 !!! note "Keep two ideas apart and most confusion disappears"
-    **Existence** is a property of the vocabulary and is the same everywhere. **Presence and count** are properties of the specific instance and are the whole game. A concept can exist in the vocabulary and appear zero times in your data.
+    **Existence** depends on the vocabulary release and installed content. **Presence and count** depend on the source and its transformation. A concept can exist in the vocabulary and appear zero times in your data.
 
 ## Terms you will hear, briefly
 

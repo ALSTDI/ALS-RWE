@@ -1,6 +1,6 @@
 # Day 1 · SQL Code Snippets
 
-> Ready-to-run queries for exploring the OMOP CDM and standardized vocabularies. Adjust schema prefixes (`cdm.`) to match your site's configuration.
+> Databricks-style SQL templates for a training CDM. Adjust schemas and dialect. Bind each colon-prefixed parameter or substitute a numeric ID from the local vocabulary. Keep detailed results and small counts in your approved workspace.
 
 ---
 
@@ -96,7 +96,7 @@ ORDER BY cr.relationship_id;
 
 ---
 
-### Find all ICD-10-CM codes that map to a given SNOMED concept
+### Find ICD-9-CM and ICD-10-CM codes that map to a given SNOMED concept
 ```sql
 SELECT c_source.concept_id,
        c_source.concept_code,
@@ -202,11 +202,14 @@ WHERE ca.ancestor_concept_id = :riluzole_ingredient_concept_id;   -- riluzole in
 ---
 
 ### Observation period summary
+
+The average below is per period, including both endpoints. In ARC a period can extend back to retrospective reports. Verify active follow-up separately.
+
 ```sql
 SELECT
     COUNT(DISTINCT person_id)           AS persons_with_obs,
     ROUND(AVG(
-        DATEDIFF(observation_period_end_date, observation_period_start_date)   -- Databricks / Spark argument order; see the platform notes in the cheat sheet
+        DATEDIFF(observation_period_end_date, observation_period_start_date) + 1   -- Databricks / Spark argument order; see the platform notes in the cheat sheet
     ))                                  AS avg_obs_days,
     MIN(observation_period_start_date)  AS earliest_start,
     MAX(observation_period_end_date)    AS latest_end
@@ -245,7 +248,7 @@ ORDER BY year_of_birth;
 
 ### Check observation period coverage
 ```sql
--- Persons with no observation period (should be 0)
+-- People without a period. Reconcile with the release rules for undated events.
 SELECT COUNT(*) AS persons_without_obs
 FROM cdm.person p
 WHERE NOT EXISTS (

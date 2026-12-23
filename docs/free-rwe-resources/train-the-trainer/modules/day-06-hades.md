@@ -16,13 +16,13 @@
 
 ## What HADES is
 
-HADES (Health Analytics Data-to-Evidence Suite) is a collection of open-source R packages maintained by OHDSI that covers the full observational study pipeline — from data characterization and cohort validation through population-level effect estimation and patient-level prediction. Every HADES package is designed to run against an OMOP CDM and to produce results that are comparable across data partners.
+HADES (Health Analytics Data-to-Evidence Suite) is a collection of open-source R packages maintained by OHDSI that covers the full observational study pipeline — from data characterization and cohort validation through population-level effect estimation and patient-level prediction. For multi-site studies, review differences in data capture and vocabulary coverage before comparing outputs.
 
 The key packages and their roles:
 
 | Package | What it does |
 |:--|:--|
-| **DatabaseConnector** | Connects R to any OMOP CDM database (Postgres, Snowflake, SQL Server, Databricks, BigQuery, etc.) |
+| **DatabaseConnector** | Connects R to supported databases (Postgres, Snowflake, SQL Server, Databricks, BigQuery, etc.) |
 | **CohortGenerator** | Creates cohort tables from cohort definition JSON exported from ATLAS |
 | **CohortDiagnostics** | Audits cohort quality: concept set coverage, incidence rates, time series, and visit context |
 | **FeatureExtraction** | Builds covariate tables (demographics, conditions, drugs, measurements) from a cohort |
@@ -41,50 +41,55 @@ The complete package list and documentation live at [ohdsi.github.io/Hades](http
 
 !!! warning "Site-specific setup"
     Connection details (server, schema, port, driver) are local to your institution.
-    Substitute your actual credentials wherever `[placeholder]` appears below.
+    Use your site’s approved connection method. Never put credentials in a script, screenshot, course submission or Git repository. Keep analysis files inside the approved training environment.
 
 ### 1. Install HADES packages
 
-First follow the [HADES R setup guide](https://ohdsi.github.io/Hades/rSetup.html): install the R version it names (R 4.4.1 when the guide was read on 1 October 2026), RTools on Windows, and Java, and set a GitHub personal access token. Without the token, installing every HADES package runs into the GitHub download cap.
+Follow the [HADES R setup guide](https://ohdsi.github.io/Hades/rSetup.html) and [installation instructions](https://ohdsi.github.io/Hades/installingHades.html). Use the current target R version and platform-specific dependencies. Full installation from GitHub can hit anonymous download limits. Follow institutional guidance for token storage.
 
 ```r
 install.packages("remotes")
 remotes::install_github("OHDSI/Hades")
 ```
 
-Or install individual packages:
-
-```r
-install.packages(c("DatabaseConnector", "FeatureExtraction", "CohortGenerator"))  # on CRAN
-remotes::install_github("OHDSI/CohortDiagnostics")
-```
-
 ### 2. Create a connection profile
+
+This example uses a PostgreSQL training database with settings supplied privately by the host environment. For a different system or single sign-on, adapt the [DatabaseConnector profile](https://ohdsi.github.io/DatabaseConnector/reference/createConnectionDetails.html) with your administrator. The driver path points to the directory containing the JDBC driver.
 
 ```r
 library(DatabaseConnector)
-
+required <- function(key) {
+  value <- Sys.getenv(key)
+  if (!nzchar(value)) stop("Missing setting: ", key)
+  value
+}
 connectionDetails <- createConnectionDetails(
-  dbms     = "[your dbms: postgresql / sql server / spark / bigquery / etc.]",
-  server   = "[your server / host]",
-  user     = "[your username]",
-  password = "[your password or keyring reference]",
-  port     = [your port],
-  pathToDriver = "[path to JDBC driver folder]"
+  dbms = "postgresql",
+  server = required("OMOP_SERVER"),
+  user = required("OMOP_USER"),
+  password = required("OMOP_PASSWORD"),
+  port = as.integer(required("OMOP_PORT")),
+  pathToDriver = required("OMOP_DRIVER_DIR")
 )
-
-# Test the connection
-conn <- connect(connectionDetails)
-querySql(conn, "SELECT COUNT(*) FROM [cdm_schema].person;")
-disconnect(conn)
 ```
 
 ### 3. Define your schemas
 
+Use a read-only CDM and a separate, private results schema. Ask the facilitator to assign a unique, unused table prefix for each learner. Creating tables can replace existing ones.
+
 ```r
-cdmDatabaseSchema    <- "[cdm_schema]"       # where the CDM lives
-cohortDatabaseSchema <- "[results_schema]"   # where cohort tables are written
-cohortTable          <- "ttt_day6_cohort"    # a dedicated table for this lab, not the ATLAS cohort table
+cdmDatabaseSchema <- required("OMOP_CDM_SCHEMA")
+cohortDatabaseSchema <- required("OMOP_TRAINING_SCHEMA")
+cohortTable <- required("OMOP_TRAINING_TABLE")
+stopifnot(cdmDatabaseSchema != cohortDatabaseSchema,
+          grepl("^[A-Za-z][A-Za-z0-9_]*$", cohortTable))
+
+conn <- connect(connectionDetails)
+tryCatch(
+  renderTranslateQuerySql(conn, "SELECT COUNT(*) AS n FROM @cdm.person",
+                          cdm = cdmDatabaseSchema),
+  finally = disconnect(conn)
+)
 ```
 
 ---
@@ -104,7 +109,7 @@ cohortTable          <- "ttt_day6_cohort"    # a dedicated table for this lab, n
 
 ## CohortDiagnostics: Auditing a Cohort
 
-CohortDiagnostics is a common next step after you build a cohort. It helps you judge whether the cohort captures what you intended. The cohorts have to be generated first, which the block below does with CohortGenerator.
+Prepare the names and files in [Part B of the exercise](../exercises/day-06-hades-optional.md) before running this block. The example assumes a synthetic training database and a private workspace. For other data, confirm disclosure rules, suppression thresholds and approved storage first.
 
 ```r
 library(CohortGenerator)
@@ -112,13 +117,13 @@ library(CohortDiagnostics)
 
 # Use a dedicated cohort table for this lab. Do not point CohortGenerator at the
 # cohort table ATLAS writes to, because createCohortTables() can replace a table.
-cohortTable     <- "ttt_day6_cohort"
 cohortTableNames <- getCohortTableNames(cohortTable = cohortTable)
 
 cohortDefinitionSet <- getCohortDefinitionSet(
   settingsFileName = "cohorts/CohortsToCreate.csv",
   jsonFolder       = "cohorts/",
-  sqlFolder        = "cohorts/"
+  sqlFolder        = "cohorts/",
+  cohortFileNameValue = "cohortName"
 )
 
 # Generate the cohorts into the dedicated table
@@ -138,7 +143,7 @@ generateCohortSet(
 executeDiagnostics(
   cohortDefinitionSet       = cohortDefinitionSet,
   exportFolder              = "diagnostics_output",
-  databaseId                = "[your site ID]",
+  databaseId                = "ALS_TRAINING",
   connectionDetails         = connectionDetails,
   cdmDatabaseSchema         = cdmDatabaseSchema,
   cohortDatabaseSchema      = cohortDatabaseSchema,
@@ -155,11 +160,12 @@ executeDiagnostics(
 
 # Merge the results and open the viewer
 createMergedResultsFile("diagnostics_output", sqliteDbPath = "diagnostics.sqlite")
-launchDiagnosticsExplorer(sqliteDbPath = "diagnostics.sqlite")
+launchDiagnosticsExplorer(sqliteDbPath = "diagnostics.sqlite", port = 3838,
+                          runOverNetwork = FALSE, launch.browser = TRUE)
 ```
 
 !!! note "Check the function names against your installed version"
-    This block follows the CohortGenerator and CohortDiagnostics 3.x interface. It was not run against a database or re-checked against the package documentation when these pages were corrected on 1 October 2026, and the viewer functions have changed between releases. Before the session, compare it with the [CohortDiagnostics documentation](https://ohdsi.github.io/CohortDiagnostics/) for the version you have installed.
+    Compare this template with [Generating Cohorts](https://ohdsi.github.io/CohortGenerator/articles/GeneratingCohorts.html) and [Running Cohort Diagnostics](https://ohdsi.github.io/CohortDiagnostics/articles/RunningCohortDiagnostics.html). The example uses names such as `RiluzoleNewUsers.sql` for the source files. Use a fresh output folder and SQLite path for a repeat run. Test the template with your installed versions before teaching.
 
 **Key diagnostics to review:**
 
@@ -182,7 +188,7 @@ covariateData <- getDbCovariateData(
   cdmDatabaseSchema        = cdmDatabaseSchema,
   cohortDatabaseSchema     = cohortDatabaseSchema,
   cohortTable              = cohortTable,
-  cohortIds                = c([your_cohort_id]),
+  cohortIds                = c(1),
   covariateSettings        = covariateSettings,
   aggregated               = TRUE     # one summary row per covariate
 )
@@ -190,7 +196,7 @@ covariateData <- getDbCovariateData(
 summary(covariateData)
 ```
 
-With `aggregated = TRUE` the result is a summary per covariate (count and mean). Without it, the result has one row per person and covariate. Common uses:
+With `aggregated = TRUE`, inspect binary features in `covariates` and continuous summaries in `covariatesContinuous`. The [FeatureExtraction guide](https://ohdsi.github.io/FeatureExtraction/articles/UsingFeatureExtraction.html) describes the fields. For models that use individual predictors, generate the appropriate individual-level features in the approved environment.
 
 - **Baseline characterization:** describe the cohort at index (demographics, conditions, drugs, lab values).
 - **Propensity score model input:** feed into CohortMethod as predictors.

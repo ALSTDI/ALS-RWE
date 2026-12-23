@@ -1,6 +1,6 @@
 # Slide Decks and Kits
 
-Every slide deck and handout in the program is listed here by session. The decks are PowerPoint files, so each link downloads the file; GitHub and this site do not display slides in the browser. They are plain black-and-white slides on standard layouts, and you can apply your own theme from the Design tab in PowerPoint.
+Download teaching materials by session. Review the current module and script before presenting an older deck. Software versions and demo counts can change. Use the [HADES setup guide](https://ohdsi.github.io/Hades/rSetup.html) for the current R target, and record actual counts during the feasibility exercise.
 
 Day 4 (data extraction) is site specific and has no deck. Build one from the [plain template](templates/Plain-Template.pptx) if your group needs it.
 

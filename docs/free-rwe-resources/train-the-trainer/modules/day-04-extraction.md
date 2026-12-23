@@ -1,29 +1,17 @@
 # Day 4 · Data Extraction (Site Specific)
 
 !!! info "White-label, fill in for your site"
-    Data extraction is the one part of this program that cannot be standardized.
-    How you pull OMOP data for analysis depends on your warehouse, your client,
-    your access model, and your institution's governance. This page gives the
-    general framework that holds everywhere and leaves the specifics for you to
-    fill in, the same way the [Environment Setup module](00-environment-walkthrough.md)
-    is meant to be customized per site.
-
-!!! warning "Setup and extraction are site specific"
-    There is no single correct extraction method. Some sites export SQL from ATLAS and run it in a client (Databricks,
-    DBeaver, Snowflake, Postgres, BigQuery, SQL Server), and some have a local
-    pipeline that returns a prepared data set. The OMOP CDM and the logic are
-    the same everywhere. Only the tooling and the access steps change. Replace
-    the placeholders below with your site's actual tools and contacts.
+    Use the training warehouse and permissions approved by your site. Compare the site’s CDM version, available domains, provenance, SQL dialect and governance rules with those assumed by the exercise.
 
 ## Objectives
 By the end of Day 4 you will be able to:
 
-1. Describe what "extraction" means in an OHDSI workflow: turning a defined cohort into an analytic dataset.
+1. Describe what "extraction" means in an OHDSI workflow: turning a defined cohort into an analytic data set.
 2. Identify the extraction path used at your site.
 3. Re-run an extraction and validate the result against ATLAS.
 4. Recognize the common reasons a count does not reconcile.
 
-## The general workflow (true everywhere)
+## From cohort to extract
 Regardless of tooling, extraction follows the same shape:
 
 1. **Start from a defined, generated cohort** (the Day 3 output). Extraction is meaningless without a cohort definition behind it.
@@ -32,16 +20,8 @@ Regardless of tooling, extraction follows the same shape:
 4. **Validate:** independently re-count a key number (cohort size, event count) and confirm it matches the source. Reconciliation is the main skill this day teaches.
 5. **Document** the CDM version, vocabulary version, and date, so the extract is reproducible.
 
-!!! example "Example local pipeline: Registry Forge ALS"
-    ALS TDI's [**Registry Forge ALS**](https://alstdi.github.io/RegistryForgeALS/) is a
-    concrete example of the "local pipeline" path. It ingests raw EHR exports
-    (C-CDA XML, FHIR R4 JSON, RTF notes, PDFs/HTML, and Base64-chunked CSV),
-    maps source codes to standard concepts via Athena, and writes OMOP CDM v5.4
-    tables with vocabulary-release versioning — plus a five-tier QC framework and
-    privacy-safe (pseudonymized, k-anonymous) outputs. It ships as a single-file
-    Python script that runs locally with no server. If your site has no
-    ATLAS-export path, a tool like this is what produces the analytic dataset.
-    See the [RWE Resources page](../../../free-rwe-resources.md) for a fuller description.
+!!! example "Where Registry Forge fits"
+    ALS TDI’s [Registry Forge](https://alstdi.github.io/RegistryForgeALS/) processes participant-shared health records such as C-CDA documents and FHIR bundles. Its OMOP tables are inputs for review and further analysis. Check source coverage, mappings and dates before extracting a study cohort. Try the synthetic example before working with approved records.
 
 ## Your site's extraction setup (fill this in)
 Trainers: complete this table for your institution before the session, the same
@@ -58,8 +38,7 @@ way you complete the environment checklist.
 | Who to contact for extraction help | *(insert)* |
 
 ## Validation: the part that is universal
-Whatever the tooling, the validation logic is portable. After extracting a cohort's
-drug exposures, confirm the person count matches the generated cohort:
+Count the original cohort first. Replace the schema and bind or substitute your numeric cohort ID. Compare this denominator with a cohort-level extract that retains all eligible people, including those with no subsequent measurements.
 
 ```sql
 -- Adjust schema and client to your site
@@ -68,9 +47,7 @@ FROM results.cohort
 WHERE cohort_definition_id = :your_cohort_id;
 ```
 
-If your extracted dataset has a different person count than this, the usual
-causes are a different CDM or vocabulary version, a join that dropped unmapped
-records (concept_id 0), or a time window applied in one place but not the other.
+A table containing only follow-up events may have fewer people than the cohort. Reconcile missing records and duplicate rows by examining inclusion rules, date windows, source codes, joins and the data refresh. Count distinct people and distinct cohort entries separately. For repeated ALSFRS-R measures, also verify the number of assessments per entry.
 
 ---
 

@@ -59,7 +59,7 @@ Answer these from your output:
 
 Change one thing, rerun, and compare:
 
-- **Time-at-risk:** change `riskWindowEnd` from 365 to 180.
+- **Time-at-risk:** change `riskWindowEnd` from 365 to 180 and `minTimeAtRisk` from 364 to 179 to keep the same follow-up convention.
 - **Covariates:** add or remove one group of covariates.
 - **Prior outcomes:** switch `removeSubjectsWithPriorOutcome`.
 

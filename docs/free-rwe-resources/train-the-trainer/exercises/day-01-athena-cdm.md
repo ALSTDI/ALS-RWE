@@ -45,9 +45,9 @@ By the end of this exercise, participants will be able to:
    - What the third filter value, **Classification**, is used for  
    - The **domain**, **vocabulary**, and **concept class**
 
-![Athena search results placeholder](../assets/day1/athena-search.png)
+![Supplemental Athena screenshot of a type 2 diabetes search](../assets/day1/athena-search.png)
 
-*The screenshots on this page were taken with a type 2 diabetes search. The steps are the same for ALS.*
+*These older diabetes screenshots illustrate the interface only. Record results from your own ALS search.*
 
 **Trainer Prompts**
 - What distinguishes “standard” vs “non-standard” in OMOP?  
@@ -60,7 +60,7 @@ By the end of this exercise, participants will be able to:
 1. Open the **Concept Details** page for your chosen concept.  
 2. Explore relationships, ancestors / descendants, and concept class.
 
-![Athena concept details placeholder](../assets/day1/concept-details.png)
+![Supplemental Athena example showing a concept’s details](../assets/day1/concept-details.png)
 
 **Trainer Prompts**
 - How do “Is a” and “Subsumes” define hierarchy, and what does the `concept_ancestor` table add?  
@@ -74,7 +74,7 @@ By the end of this exercise, participants will be able to:
 ### Step 2.1 — Explore Relationships
 Open the **non-standard ICD10CM** code G12.21 (amyotrophic lateral sclerosis) and inspect its mappings.
 
-![Athena relationships placeholder](../assets/day1/athena-relationships.png)
+![Supplemental Athena example showing concept relationships](../assets/day1/athena-relationships.png)
 
 **Discussion Questions**
 1. What happens if two ICD codes map to the same SNOMED concept?  
@@ -129,15 +129,13 @@ Search for *Motor neuron disease*, the broader concept above ALS.
 - OMOP standardizes to SNOMED so EHR diagnoses share a common meaning.  
 - ICD codes map to SNOMED via “Maps to” relationships in Athena.
 
-<!-- TODO: add trainer example screenshot at assets/day1/trainer-example.png, then restore the image below -->
-<!-- ![Trainer example](../assets/day1/trainer-example.png) -->
 
 ---
 
-# Day 1 · OMOP Vocabulary & CDM Quiz
+## Day 1 · OMOP Vocabulary & CDM Quiz
 
 > **Goal:** Test your understanding of the OMOP Common Data Model and standardized vocabularies.  
-> Click **“Show answer”** under each question to reveal the explanation.
+> Select each question to reveal the explanation.
 
 ---
 
@@ -147,7 +145,7 @@ Search for *Motor neuron disease*, the broader concept above ALS.
     **Answer:**  
     A *standard concept* can be used consistently across all OMOP databases for analysis.  
     These concepts serve as universal references that link different vocabularies (e.g., ICD → SNOMED).  
-    Non-standard concepts exist only for source-specific coding.
+    Preserve the original source codes so a reviewer can check what was mapped.
 
 ---
 
@@ -161,13 +159,13 @@ Search for *Motor neuron disease*, the broader concept above ALS.
 ??? question "Q3. What is the main purpose of vocabulary standardization in OMOP?"
     **Answer:**  
     To allow consistent analysis across institutions and datasets.  
-    Standardization ensures that all equivalent source codes map to the same standardized meaning.
+    Check whether the mapping loses specificity or maps one source code to multiple targets.
 
 ---
 
 ## 2. Core CDM Structure
 
-??? question "Q4. Which of the following tables contains patient-level clinical events?"
+??? question "Q4. Which table records diagnoses at the person level?"
     **Answer:**  
     `condition_occurrence` — this table stores diagnosis and problem list entries at the person level.
 
@@ -176,7 +174,7 @@ Search for *Motor neuron disease*, the broader concept above ALS.
 ??? question "Q5. How are OMOP vocabularies linked to the CDM?"
     **Answer:**  
     By using `concept_id` foreign keys in domain tables (e.g., `condition_concept_id`).  
-    This ties every record to a standardized concept, enabling consistent analytics.
+    An ID of zero in a standard event field can indicate an unmapped source value.
 
 ---
 
@@ -207,7 +205,7 @@ Search for *Motor neuron disease*, the broader concept above ALS.
 ??? question "Q9. You find two ICD codes that both *map to* the same SNOMED concept. What does this tell you about the OMOP model?"
     **Answer:**  
     OMOP standardizes multiple source codes to a single concept definition.  
-    This ensures that analyses aggregate results correctly, even if hospitals use different coding systems.
+    Review the original source concepts to see whether this grouping loses detail needed for your study.
 
 ---
 
@@ -254,7 +252,7 @@ Answers are embedded but collapsed by default to encourage active recall.
     |:--|:--|
     | How do “Is a” and “Subsumes” define hierarchy, and what does `concept_ancestor` add? | “Is a” points from a child to its direct parent (e.g., *Amyotrophic lateral sclerosis* **is a** *Motor neuron disease*), and “Subsumes” is the same link read from parent to child. The `concept_ancestor` table stores every ancestor and descendant pair at any distance, which is what “include descendants” uses. |
     | Why might “Maps to” differ from “Is a”? | “Maps to” connects a source concept to the standard concept that represents it (a standard concept maps to itself), while “Is a” expresses hierarchy between a narrower and a broader concept. |
-    | When reviewing descendants, how do you decide what’s “too specific”? | Look for concepts that narrow the condition beyond your study purpose (e.g., “Hypertension complicating pregnancy” for a general hypertension study), and decide with the study team whether to exclude them. |
+    | When reviewing descendants, how do you decide what’s “too specific”? | Compare the broad motor neuron disease set with the ALS-specific set. Ask a clinician to review any additional diagnoses before including them. |
 
     ---
 
@@ -274,7 +272,7 @@ Answers are embedded but collapsed by default to encourage active recall.
 
     | Prompt | Answer / Talking Points |
     |:--|:--|
-    | How often are the vocabularies released? | Major releases of the OHDSI Standardized Vocabularies come twice a year, in February and August, and each site loads them on its own schedule. Note the **vocabulary_version** in the `vocabulary` table. |
+    | How often are the vocabularies released? | Check the current release notes and the date your site loaded its copy. Note the **vocabulary_version** in the `vocabulary` table. |
     | What are the risks of using outdated vocabularies? | Mappings may be deprecated or missing; new terms could be excluded, leading to data quality issues or incorrect cohorts. |
     | How can version metadata be stored for reproducibility? | Document versions in ETL logs, study protocol, or CDM metadata (`vocabulary` table fields). |
 

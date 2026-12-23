@@ -1,6 +1,6 @@
 ﻿Relevant OMOP Table,Field Name,Description
 person,person_id,A unique identifier for each person. 
-person,gender_concept_id,A foreign key that refers to an identifier in the CONCEPT table for self-reported genderor sex at birth for the participant.
+person,gender_concept_id,A foreign key that refers to an identifier in the CONCEPT table for self-reported gender or sex at birth for the participant.
 person,year_of_birth,"The year of birth of the person. For data sources with date of birth, the year is extracted. For data sources where the year of birth is not available, the approximate year of birth is derived based on any age group categorization available."
 person,month_of_birth,"The month of birth of the person. For data sources that provide the precise date of birth, the month is extracted and stored in this field."
 person,day_of_birth,"The day of the month of birth of the person. For data sources that provide the precise date of birth, the day is extracted and stored in this field."
@@ -256,6 +256,6 @@ relationship,reverse_relationship_id,The identifier for the relationship used to
 relationship,relationship_concept_id,A foreign key that refers to an identifier in the CONCEPT table for the unique relationship concept.
 vocabulary,vocabulary_id,"A unique identifier for each Vocabulary, such as ICD9CM, SNOMED, Visit."
 vocabulary,vocabulary_name,"The name describing the vocabulary, for example ""International Classification of Diseases, Ninth Revision, Clinical Modification, Volume 1 and 2 (NCHS)"" etc."
-vocabulary,vocabulary_reference,External reference to documentation or available download of the about the vocabulary.
+vocabulary,vocabulary_reference,External reference to documentation or download of the vocabulary.
 vocabulary,vocabulary_version,Version of the Vocabulary as indicated in the source.
 vocabulary,vocabulary_concept_id,A foreign key that refers to a standard concept identifier in the CONCEPT table for the Vocabulary the VOCABULARY record belongs to.

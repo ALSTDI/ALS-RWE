@@ -8,7 +8,7 @@ These free browser tools from Boyce Data Science go with the sessions. Each link
 |:--|:--|:--|
 | [Analytic Use Case Generator](https://www.boycedatascience.com/research-tools){target="_blank"} (listed on the free tools page) | Takes a research idea through the OHDSI analytic use cases and gives a feasibility scorecard, with an ATLAS concept set export | [Feasibility First: Sharpen the Question](feasibility-first/01-sharpen-the-question.md) and [Day 3](modules/day-03-cohorts.md) |
 | [Network Study Paint By Numbers](https://www.boycedatascience.com/network-study-paint-by-numbers){target="_blank"} | A walkthrough for planning a network study: concept sets, cohort definitions, vocabulary selection in Athena, exposure windows, and network feasibility exercises, with a published OHDSI network study as the worked example | [Feasibility First: Network Feasibility](feasibility-first/05-network-feasibility.md) and Day 6 |
-| [Real-World Evidence Literature Map](https://boycelab.github.io/rwe-knowledge/){target="_blank"} | A collection of real world evidence papers shown by disease area, data source, network, trends, and methods | Feasibility First, when you look for prior studies with a similar cohort |
+| [PubMed search for ALS studies](https://pubmed.ncbi.nlm.nih.gov/?term=amyotrophic+lateral+sclerosis+AND+%28registry+OR+observational%29) | Find prior ALS registry and observational studies | Feasibility First, to compare sources and cohort definitions |
 
 ## Building the data
 

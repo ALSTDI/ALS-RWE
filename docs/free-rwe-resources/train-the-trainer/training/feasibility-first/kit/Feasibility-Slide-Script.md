@@ -1,6 +1,6 @@
 # Feasibility First slide script
 
-This script goes with `Feasibility-Instructor-Deck-with-Notes.pptx`. Each slide shows only its headline, and the text below is what to say; the same text is in the speaker notes. The follow-along pages start at [Feasibility First](../../../feasibility-first/index.md).
+This script goes with `Feasibility-Instructor-Deck-with-Notes.pptx`. Use these updated prompts alongside the slide headlines. Substitute the observed demo counts when presenting. The follow-along pages start at [Feasibility First](../../../feasibility-first/index.md).
 
 ## Slide 1: Is My Question Feasible?
 
@@ -32,7 +32,7 @@ List the checks, which the later segments answer. Do the concepts exist, as stan
 
 ## Slide 8: The ALSFRS-R has LOINC codes and is often recorded in notes
 
-This is the part of the question that will take real work. The scale has a LOINC code for the panel, 82954-9, for the total score, 82953-1, and for each item, so a vocabulary search finds it at every site. At many sites the scores are written in clinic notes and never reach a structured table, so a query on standard concepts finds nothing. That is not a reason to abandon the question. It is a reason to learn early where the scores are kept and what it would take to use them: text extraction, chart abstraction, or a source such as a registry that collects the scale directly.
+This is the part of the question that will take real work. The scale has a LOINC code for the panel, 82954-9, for the total score, 82953-1, and for each item, so check which codes are present in the local vocabulary release. At many sites the scores are written in clinic notes and never reach a structured table, so a query on standard concepts finds nothing. That is not a reason to abandon the question. It is a reason to learn early where the scores are kept and what it would take to use them: text extraction, chart abstraction, or a source such as a registry that collects the scale directly.
 
 ## Slide 9: Find the people who run your OMOP instance
 
@@ -44,7 +44,7 @@ Give the questions to ask the steward. On source and scope: which EHR or claims 
 
 ## Slide 11: A concept can exist in the vocabulary and be absent from your data
 
-This is the idea the demo depends on. Existence is a property of the vocabulary and is the same at every site. Presence is a property of one instance. Cohorts are built from standard concepts, such as SNOMED, RxNorm, and LOINC concepts, and source codes are mapped to them when the data are loaded. A record that was never captured as structured data cannot be found by any concept query.
+This is the idea the demo depends on. Existence depends on the installed vocabulary and its release date. Presence is a property of one instance. Cohorts are built from standard concepts, such as SNOMED, RxNorm, and LOINC concepts, and source codes are mapped to them when the data are loaded. A record that was never captured as structured data cannot be found by any concept query.
 
 ## Slide 12: The domain tells you which table to look in
 
@@ -52,19 +52,19 @@ A short point for people new to the model. Motor neuron disease is in the Condit
 
 ## Slide 13: The public ATLAS demo runs on synthetic Medicare claims
 
-Set expectations before opening the tool. The demo at atlas-demo.ohdsi.org runs on SynPUF, synthetic Medicare claims meant for demonstration. Claims record diagnoses, procedures, and dispensed drugs. They do not record assessment scores. So the demo will show the diagnosis and the drug as present and the ALSFRS-R as absent. Run the saved cohort before class and write the dated counts into these notes, because the counts on the public demo were not checked when this deck was written.
+Check which sources the demo offers. If SynPUF is available, describe its synthetic Medicare claims. Explain why claims may omit functional scores. Record actual counts and the date during rehearsal.
 
 ## Slide 14: Search, build concept sets, define the cohort, generate
 
-Describe the sequence, and show a cohort that was built and saved before class. In Search, look up amyotrophic lateral sclerosis, riluzole, and ALSFRS-R, and read the record counts for each. Build concept sets for motor neuron disease with descendants, riluzole with descendants, and the ALSFRS-R. Define the cohort: entry is the first riluzole exposure, the first inclusion rule requires a motor neuron disease diagnosis on or before index, and the second requires at least one ALSFRS-R record in the following year. Then generate against SynPUF.
+Describe the sequence, and show a cohort that was built and saved before class. In Search, look up amyotrophic lateral sclerosis, riluzole, and ALSFRS-R, and read the record counts for each. Build concept sets for motor neuron disease with descendants, riluzole with descendants, and the ALSFRS-R. Define the cohort: entry is the first riluzole exposure, the first inclusion rule requires a motor neuron disease diagnosis on or before index, and the second requires at least one numeric ALSFRS-R total in the following year. Save the denominator before adding this rule.
 
-## Slide 15: Every concept exists and the cohort is empty
+## Slide 15: Read the observed counts
 
-Slow down here. Read the attrition report: the count after the entry event, the count after the diagnosis rule, and the count after the ALSFRS-R rule, which is zero or close to it. Before explaining, ask the group why the cohort collapsed, and let a clinical participant and a technical participant each guess. The answer to reach: the concepts exist, and this source does not record the score.
+A zero outcome count is a teaching scenario. Show the results from the selected source. If the entry count is zero, discuss what the group can still learn. If records remain, check that they contain valid totals and calculate the percentage with a follow-up result.
 
 ## Slide 16: Work out which kind of empty it is
 
-Three causes look the same on screen and call for different next steps. A concept problem: the codes are in the source and were left unmapped, which a steward may be able to fix. A population problem: the people are not in this source, so the question goes elsewhere. A data capture problem: the people are there and the information exists, but it was never recorded as structured data, which is the ALSFRS-R at many sites. For that one, find out where the scores are kept and what extraction would take.
+After checking the dates and cohort rules, three possible causes can look the same on screen and call for different next steps. A concept problem: the codes are in the source and were left unmapped, which a steward may be able to fix. A population problem: the people are not in this source, so the question goes elsewhere. A data capture problem: the people are there and the information exists, but it was never recorded as structured data, which is the ALSFRS-R at many sites. For that one, find out where the scores are kept and what extraction would take.
 
 ## Slide 17: The definition can be exported and run where the data are
 

@@ -6,7 +6,7 @@
     3. Run FeatureExtraction to build a baseline characterization table.
 
 !!! warning "Setup and extraction are site specific"
-    HADES requires R (the [setup guide](https://ohdsi.github.io/Hades/rSetup.html) targets R 4.4.1 as of 1 October 2026), RStudio or Posit Workbench, Java, a GitHub personal access token for installation, JDBC drivers, and database credentials. Connection details are entirely local to your site. The module page has the connection setup template. Patient-level prediction is a separate session with its own exercise: [Day 6, Part 2](day-06-prediction-optional.md).
+    Follow the [HADES setup guide](https://ohdsi.github.io/Hades/rSetup.html) and the [Part 1 module](../modules/day-06-hades.md) for dependencies and a private training connection. This exercise assumes synthetic data, an unused cohort table prefix and a separate writable training schema. [Part 2](day-06-prediction-optional.md) uses the same table.
 
 ---
 
@@ -48,7 +48,7 @@ Fill in the [Environment Checklist Template](../common_artifacts/environment-che
 
 Export your Day 3 riluzole cohort from ATLAS:
 1. In ATLAS, open your cohort definition.
-2. Click **Export** → download the JSON and the SQL (choose your dialect).
+2. Export the JSON and parameterized OHDSI SQL in the SQL Server template format used by CohortGenerator. Include statistics if you plan to review inclusion rules. Check your ATLAS version’s export options.
 3. Save to a local project folder, e.g., `cohorts/` with a `CohortsToCreate.csv` index file.
 
 Save the JSON as `cohorts/RiluzoleNewUsers.json` and the SQL as `cohorts/RiluzoleNewUsers.sql`, so the file names match the cohort name. The `CohortsToCreate.csv` format:
@@ -63,28 +63,19 @@ cohortId,cohortName
 library(CohortGenerator)
 library(CohortDiagnostics)
 
-# Fill in your connection details (from the module page setup template)
-connectionDetails <- createConnectionDetails(
-  dbms     = "[your dbms]",
-  server   = "[your server]",
-  user     = "[your user]",
-  password = "[your password]",
-  port     = [your port],
-  pathToDriver = "[path to JDBC driver]"
-)
-
-cdmDatabaseSchema    <- "[cdm_schema]"
-cohortDatabaseSchema <- "[results_schema]"
+# Run the connection and schema setup from the Part 1 module first.
+stopifnot(exists("connectionDetails"), exists("cdmDatabaseSchema"),
+          exists("cohortDatabaseSchema"), exists("cohortTable"))
 
 # Use a dedicated cohort table for this lab. Do not point CohortGenerator at the
 # cohort table ATLAS writes to, because createCohortTables() can replace a table.
-cohortTable     <- "ttt_day6_cohort"
 cohortTableNames <- getCohortTableNames(cohortTable = cohortTable)
 
 cohortDefinitionSet <- getCohortDefinitionSet(
   settingsFileName = "cohorts/CohortsToCreate.csv",
   jsonFolder       = "cohorts/",
-  sqlFolder        = "cohorts/"
+  sqlFolder        = "cohorts/",
+  cohortFileNameValue = "cohortName"
 )
 
 # Generate the cohorts into the dedicated table
@@ -104,7 +95,7 @@ generateCohortSet(
 executeDiagnostics(
   cohortDefinitionSet       = cohortDefinitionSet,
   exportFolder              = "diagnostics_output",
-  databaseId                = "[your site ID]",
+  databaseId                = "ALS_TRAINING",
   connectionDetails         = connectionDetails,
   cdmDatabaseSchema         = cdmDatabaseSchema,
   cohortDatabaseSchema      = cohortDatabaseSchema,
@@ -121,11 +112,12 @@ executeDiagnostics(
 
 # Merge the results and open the viewer
 createMergedResultsFile("diagnostics_output", sqliteDbPath = "diagnostics.sqlite")
-launchDiagnosticsExplorer(sqliteDbPath = "diagnostics.sqlite")
+launchDiagnosticsExplorer(sqliteDbPath = "diagnostics.sqlite", port = 3838,
+                          runOverNetwork = FALSE, launch.browser = TRUE)
 ```
 
 !!! note "Check the function names against your installed version"
-    This block follows the CohortGenerator and CohortDiagnostics 3.x interface. It was not run against a database or re-checked against the package documentation when these pages were corrected on 1 October 2026, and the viewer functions have changed between releases. Before the session, compare it with the [CohortDiagnostics documentation](https://ohdsi.github.io/CohortDiagnostics/) for the version you have installed.
+    Compare this template with [Generating Cohorts](https://ohdsi.github.io/CohortGenerator/articles/GeneratingCohorts.html) and [Running Cohort Diagnostics](https://ohdsi.github.io/CohortDiagnostics/articles/RunningCohortDiagnostics.html). The example uses names such as `RiluzoleNewUsers.sql` for the source files. Use a fresh output folder and SQLite path for a repeat run. Test the template with your installed versions before teaching.
 
 ### Step B3: Read the diagnostics output
 
@@ -177,7 +169,7 @@ summary(covariateData)
 ### Step C2: Summarize and inspect
 
 ```r
-# The 20 covariates with the highest mean value in the cohort
+# The 20 binary covariates with the highest proportion in the cohort
 library(dplyr)
 covariateData$covariates %>%
   inner_join(covariateData$covariateRef, by = "covariateId") %>%
@@ -189,7 +181,7 @@ covariateData$covariates %>%
 
 **Questions to answer:**
 1. Which prior conditions are most prevalent? Are they what you expected for new riluzole users at your site?
-2. What is the mean age and sex distribution of the cohort?
+2. Which demographic features are available? Check `covariatesContinuous` for age if it was generated as a continuous variable. Do not infer mean age from a list of the most common binary features.
 3. Do any covariate values surprise you?
 
 ---

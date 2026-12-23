@@ -57,7 +57,7 @@ Free browser tools that go with the sessions, including the Analytic Use Case Ge
 
 ---
 
-### [ELIXIR-EXCELERATE Train-the-Trainer Repository)](https://github.com/TrainTheTrainer/ELIXIR-EXCELERATE-TtT)
+### [ELIXIR-EXCELERATE Train-the-Trainer Repository](https://github.com/TrainTheTrainer/ELIXIR-EXCELERATE-TtT)
 
 > A foundational **Train-the-Trainer** resource developed as part of the **ELIXIR / EXCELERATE** project.  
 > This GitHub repository includes slides, materials, and guidance on training frameworks and community building across data networks.
@@ -76,7 +76,7 @@ Free browser tools that go with the sessions, including the Analytic Use Case Ge
 > The official **OHDSI YouTube Channel** hosts tutorials, community calls, symposium sessions, and lightning talks.
 
 **Highlights**
-- Weekly community calls and global symposium presentations  
+- Community calls and global symposium presentations  
 - Deep dives into the OMOP CDM, Atlas, HADES, and data quality tools  
 - Great for visual learners and staying up to date with OHDSI developments  
 
@@ -98,37 +98,17 @@ Free browser tools that go with the sessions, including the Analytic Use Case Ge
 
 ---
 
-## Oncology-Specific Resources
+## ALS and motor neuron disease resources
 
-### Key Publications
-- **Belenkaya R, Gurley MJ, Golozar A, Dymshyts D, Miller RT, Williams AE, Ratwani S, Siapos A, Korsik V, Warner J, Campbell WS, Rivera D, Banokina T, Modina E, Bethusamy S, Stewart HM, Patel M, Chen R, Falconer T, Park RW, You SC, Jeon H, Shin SJ, Reich C.** (2021). *Extending the OMOP Common Data Model and Standardized Vocabularies to Support Observational Cancer Research.* *JCO Clin Cancer Inform.* 5:12–20. doi:[10.1200/CCI.20.00079](https://doi.org/10.1200/CCI.20.00079). PMID: [33411620](https://pubmed.ncbi.nlm.nih.gov/33411620/); PMCID: [PMC8140810](https://pmc.ncbi.nlm.nih.gov/articles/PMC8140810/)
+| Teaching question | Resource | Suggested exercise |
+|---|---|---|
+| Who is represented? | [ALS Research Collaborative](https://www.als.net/arc/) and [CDC National ALS Registry surveys](https://www.cdc.gov/als/hcp/aboutalsregistryresearchapplicationinfo/episurveydatarequest.html) | Compare recruitment and the denominator for one survey item. |
+| What can we measure? | [NINDS ALS Common Data Elements](https://www.commondataelements.ninds.nih.gov/amyotrophic%20lateral%20sclerosis) and [LOINC ALSFRS-R panel](https://loinc.org/82954-9/panel) | Separate the panel, item scores and total. Identify the date and reporter for each assessment. |
+| How did the record reach OMOP? | [Registry Forge](https://alstdi.github.io/RegistryForgeALS/) and [ARC release documentation](../../als-tdi-omop-data-set.md) | Use a synthetic record to trace a code to its source. Compare the example with what the ARC release contains. |
+| Can the same measure be used across cohorts? | [ALS data harmonization study](https://doi.org/10.1080/21678421.2026.2738533) and [PRO-ACT trial data inventory](https://ncri1.partners.org/ProACT/Data/Index/) | Check whether instrument versions, study entry and visit schedules permit comparison. |
+| Whose priorities are missing? | [ALS Focus](https://www.als.org/research/als-focus/information-researchers) | Identify one outcome important to participants or caregivers that the planned extract cannot measure. |
 
-- **Wang L, Wen A, Fu S, Ruan X, Huang M, Li R, Lu Q, Lyu H, Williams AE, Liu H.** (2025). *A Scoping Review of OMOP CDM Adoption for Cancer Research Using Real-World Data.* *NPJ Digit Med.* 8(1):189. doi:[10.1038/s41746-025-01581-7](https://doi.org/10.1038/s41746-025-01581-7). PMID: [40189628](https://pubmed.ncbi.nlm.nih.gov/40189628/); PMCID: [PMC11973147](https://pmc.ncbi.nlm.nih.gov/articles/PMC11973147/)
-
-### Oncology Workgroup & Repositories
-- **OHDSI Oncology Working Group Repository** → [https://github.com/OHDSI/OncologyWG](https://github.com/OHDSI/OncologyWG)  
-  Includes educational resources, sample ETLs, and documentation for oncology-specific extensions.  
-  - [Bladder Cancer Study](https://github.com/OHDSI/OncologyWG/wiki/Bladder-Cancer-Study)  
-  - [Oncology Tutorial](https://github.com/OHDSI/OncologyWG/wiki/Oncology-Tutorial)
-  - [Scaling OHDSI Open-Source Projects – Poster & Abstract (2021 Global Symposium)](https://www.ohdsi.org/2021-global-symposium-showcase-19/#:~:text=Abstract%20%20%2093)
-
-### Talks & Tutorials
-- **Rimma Belenkaya** – *OMOP Cancer Model: Making the OMOP Common Data Model Fit for Cancer Research* (OHDSI 2020 Lightning Talk)  
-  [Watch on YouTube](https://youtu.be/IvVtNtuE-xc?si=-gNMj4sCm_LabQLM)
-
-- **Asieh Golozar** – *Ensuring Data Fitness for Oncology Research* (OHDSI Community Call, March 25, 2025)  
-  [Recording](https://www.youtube.com/watch?v=9-wB6e8Op7k) | [Slides (PDF)](https://www.ohdsi.org/wp-content/uploads/2025/03/Ensuring-Data-Fitness-for-Oncology-Research-25Mar25.pdf)
-
-- **Asieh Golozar** – *Detailed Cancer-Specific Analytics in the Remote OHDSI Network Settings* (OHDSI 2020 Lightning Talk)  
-  [Watch on YouTube](https://www.youtube.com/watch?v=D3Gbym0dJkw)
-
-- **Asieh Golozar** – *Large-Scale Observational Cancer Research Informatics Grand Rounds* (JHU BIDS, 10/13/22)  
-  [Recording](https://www.youtube.com/watch?v=9-wB6e8Op7k)
-
----
-
-> Trainers: Customize this page with site-specific references, URLs, and internal data access resources as needed. Include institutional VPNs, intranet documentation, or Teams/Slack channels for communication.
-
+Keep internal access instructions in an approved local workspace. Public training examples should use synthetic data.
 
 ---
 
@@ -136,11 +116,11 @@ Free browser tools that go with the sessions, including the Analytic Use Case Ge
 
 The full list of decks for every session, including Module 0 and Days 1 to 3, is on the [Slide Decks and Kits](slides.md) page.
 
-All materials below live in this repository so they travel together. The slide decks use plain black-and-white slides on standard PowerPoint layouts, so you can apply your own theme or branding from the Design tab.
+The files below are retained teaching examples. Check the latest module and [HADES setup guide](https://ohdsi.github.io/Hades/rSetup.html) for revisions to code, setup and demo assumptions before teaching. The slide decks use plain black-and-white slides on standard PowerPoint layouts, so you can apply your own theme or branding from the Design tab.
 
 ### Feasibility First
 - [Instructor deck with notes (PPTX)](training/feasibility-first/kit/Feasibility-Instructor-Deck-with-Notes.pptx), headline-only slides with the script in the notes.
-- [Slide-by-slide script](training/feasibility-first/kit/Feasibility-Slide-Script.md), the same text as the speaker notes.
+- [Slide-by-slide script](training/feasibility-first/kit/Feasibility-Slide-Script.md), with updated prompts for checking observed counts.
 - [Kahoot quiz (CSV)](training/feasibility-first/kit/Kahoot-Quiz.csv), on the feasibility workflow.
 - [Kit README](training/feasibility-first/kit/README.md), steps for building the demo cohort in ATLAS. Module pages start at [Feasibility First](feasibility-first/index.md).
 
@@ -163,7 +143,7 @@ All materials below live in this repository so they travel together. The slide d
 - [Worked example deck (ALS medications), with notes](training/day-05-treatment-pathways/kit/Instructor-Deck-with-Notes.pptx)
 - [Participant workbook](training/day-05-treatment-pathways/kit/Participant-Workbook.pptx)
 - [Kahoot quiz (CSV)](training/day-05-treatment-pathways/kit/Kahoot-Quiz.csv)
-- The full kit (handouts, answer keys, scripts, interpretation guides) is in `training/day-05-treatment-pathways/kit/`.
+- [ALS medication concept sets](training/day-05-treatment-pathways/kit/ALS-Medication-Concept-Sets.pptx) and [ALS pathway interpretation guide](training/day-05-treatment-pathways/kit/ALS-Pathway-Interpretation-Guide.pptx). Older diabetes examples in the kit are supplemental.
 
 ### Day 6, Part 2: patient-level prediction kit
 - [Instructor deck](training/day-06-hades/kit/Instructor-Deck.pptx)

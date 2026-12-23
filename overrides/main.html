@@ -1,13 +1,26 @@
-{% extends "base.html" %}
-
-<!--
-  Site-wide announcement bar: "Preview: under construction".
-  To remove it when the site is ready, delete this file (and the
-  theme.custom_dir line in mkdocs.yml if no other overrides are used).
--->
-{% block announce %}
-  <span class="uc-banner">
-    🚧 <strong>Preview: under construction.</strong>
-    This site is a work in progress. Content and figures may change.
-  </span>
-{% endblock %}
+<!doctype html>
+<html lang="en" data-root="{{ base_url|e }}/" data-route="{{ page.url|e }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title|striptags|e }} | ALS TDI Real-World Evidence</title>
+<meta name="description" content="{{ (page.meta.description or config.site_description)|e }}">
+<link rel="canonical" href="{{ page.canonical_url|e }}">
+<link rel="icon" href="{{ base_url }}/assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="{{ base_url }}/assets/hub/styles.css">
+<link rel="stylesheet" href="{{ base_url }}/assets/hub/planning.css">
+<link rel="stylesheet" href="{{ base_url }}/assets/lab/lab.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source">{{ page.content }}</article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="{{ base_url }}/assets/hub/data.js"></script>
+<script src="{{ base_url }}/assets/hub/tools.js"></script>
+<script src="{{ base_url }}/assets/hub/planning.js"></script>
+<script src="{{ base_url }}/assets/hub/app.js"></script>
+</body></html>

@@ -6,7 +6,7 @@
     Replace placeholders and add links for your local environment as needed.
 
 !!! warning "Setup and extraction are site specific"
-    There is no single correct environment. Institutions differ in their data warehouse, SQL client, and extraction tooling. These materials use Databricks and DBeaver as examples, but not everyone uses Databricks. Your site may use Snowflake, Postgres, BigQuery, SQL Server, Posit Workbench, or another stack. The OMOP CDM and OHDSI tools are the same everywhere; only the connection details change. See the [Environment Setup Handout](../common_artifacts/environment-setup-handout.md) for the participant quick guide.
+    There is no single correct environment. Institutions differ in their data warehouse, SQL client, and extraction tooling. These materials use Databricks and DBeaver as examples, but not everyone uses Databricks. Your site may use Snowflake, Postgres, BigQuery, SQL Server, Posit Workbench, or another stack. Versions, SQL dialects, local mappings and access permissions vary. See the [Environment Setup Handout](../common_artifacts/environment-setup-handout.md) for the participant quick guide.
 
 ---
 
@@ -38,11 +38,11 @@ By the end of this module, participants will be able to:
 ### :material-database: OMOP CDM Access
 - Confirm **read access** to a sandbox or training CDM database (synthetic or de-identified).
 - Ensure network permissions and ODBC/connection strings are functional.
-- Optional: Test a basic `SELECT * FROM PERSON LIMIT 5;` query via SQL client (`SELECT TOP 5 *` on SQL Server).
+- Optional: Run `SELECT COUNT(*) FROM person;` in the approved training schema.
 
 ### :material-chart-bar: HADES Environment (Optional — Day 6 Track)
-- Verify R, RStudio (or Posit Workbench), Java, and (on Windows) RTools. The [HADES R setup guide](https://ohdsi.github.io/Hades/rSetup.html) names the R version the packages are tested against (R 4.4.1 when the guide was read on 1 October 2026).
-- Set a GitHub personal access token before installing, as the setup guide describes; installing every HADES package anonymously runs into the GitHub download cap.
+- Verify R, RStudio (or Posit Workbench), Java, and (on Windows) RTools. The [HADES R setup guide](https://ohdsi.github.io/Hades/rSetup.html) names the R version the packages are tested against.
+- For a full GitHub installation, follow the setup guide and your site’s credential policy. Keep tokens out of scripts, shared files, logs and screenshots.
 - Confirm ability to install and load OHDSI packages:
 
 ```r
@@ -54,7 +54,7 @@ library(Hades)
 - Optional: Test Achilles or DQD on a small sample CDM if permissions allow.
 
 ### :material-laptop: Local Tools
-- **Git/GitHub:** ability to clone, pull, and push to this repository.
+- **Git/GitHub:** read access is enough to use the materials. Practice changes in an authorized training repository.
 - **SQL client:** Databricks, DBeaver, or similar with CDM connectivity.
 - **Text editor:** VS Code, RStudio, or preferred IDE.
 

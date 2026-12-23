@@ -1,33 +1,17 @@
 # SQL Validation Mini Lab (Days 2 to 4)
 
 This mini lab guides you through **validating Atlas outputs in your SQL client** (Databricks or DBeaver).  
-You’ll export SQL from Atlas, run it yourself, and compare results — reinforcing transparency and reproducibility.
-
-> Use this lab on **Day 2 (Concept Sets)**, **Day 3 (Cohorts)**, and **Day 4 (Extraction)**.  
-> Keep your screenshots and notes; you’ll discuss them at the beginning of the following session.
-
----
-
-## Objectives
-- Bridge **Atlas** actions to **OMOP SQL** you can read and run.
-- Confirm concept set and cohort logic by **replicating counts** in Databricks/DBeaver.
-- Capture **evidence of reproducibility** (exports, SQL, counts, timestamps).
+Use the same source, vocabulary release and run date when comparing ATLAS results with a manual query. Match the unit of analysis before interpreting differences. Rows, distinct people and cohort entries are separate counts.
 
 ## Prerequisites
-- Read access to your **OMOP training database**.
-- Atlas account with access to the training environment.
-- A configured SQL client (**Databricks** or **DBeaver**).  
-- The reference: **[OMOP SQL Examples](../common_artifacts/omop-vocab-sql-cheat-sheet.md)**.
 
----
+- An authorized training CDM, ATLAS access and a SQL client.
+- Read access is sufficient to inspect existing results. Running generation scripts also requires a dedicated writable training schema. Never target the shared ATLAS cohort table.
+- Review the [SQL examples](omop-vocab-sql-cheat-sheet.md). Adjust the schema and replace ID lists in the templates before execution.
 
-## Lab Artifacts (what you’ll submit)
-- **Atlas export(s)** (JSON/SQL) for your concept set and/or cohort.
-- **SQL script** you ran in Databricks/DBeaver (with comments).
-- **Result summary**: row counts, sample IDs, and any differences observed.
-- **Screenshots**: Atlas page(s) + SQL client output(s).
+## Lab submission
 
-> Tip: save all artifacts in your repo under a dated folder, e.g. `labs/day2_sql_validation/`.
+Keep work in an approved local project folder. Submit the cohort logic, query versions and permitted aggregate comparisons. Use only synthetic examples in public repositories. Exclude person identifiers, raw results, credentials and internal connection details.
 
 ---
 
@@ -36,9 +20,9 @@ You’ll export SQL from Atlas, run it yourself, and compare results — reinfor
 ### 1) Export Concept Set from Atlas
 1. In Atlas, open your **Concept Set**.
 2. Open the **Export** tab and copy the **concept identifier list** (the included concept IDs). Save the expression **JSON** as well, for version control.
-3. Save both in your repo, for example `conceptset_<name>_v1.json` and `conceptset_<name>_v1_ids.txt`.
+3. Save both in your approved folder, for example `conceptset_<name>_v1.json` and `conceptset_<name>_v1_ids.txt`.
 
-> **Screenshot Placeholder**: Atlas Concept Set Export
+> Record the vocabulary release and exact concept list used for this run.
 
 ### 2) Run in Your SQL Client
 1. Open **Databricks** (SQL Warehouse) or **DBeaver**.
@@ -63,10 +47,10 @@ WHERE c.concept_id IN ( /* paste IDs from Atlas export */ );
 
 ### 1) Export Cohort SQL from Atlas
 1. Open your **Cohort Definition**.
-2. Open the **Export** tab, choose **SQL**, and pick the dialect closest to your database. The SQL has parameters (CDM schema, target cohort table, cohort ID) to fill in before you run it.
+2. Open the **Export** tab, choose **SQL**, and pick the dialect for your database. The SQL has parameters (CDM schema, target cohort table, cohort ID) to fill in before you run it.
 3. Save as `cohort_<name>_v1.sql`.
 
-> **Screenshot Placeholder**: Atlas Cohort Export
+> Record the generation date, definition ID, source and cohort entry rule.
 
 ### 2) Identify Key Tables and Joins
 - Scan the SQL and **comment** where the entry events and inclusion rules are applied.
@@ -80,7 +64,7 @@ WHERE condition_concept_id IN ( /* concept set IDs */ );
 ```
 
 ### 3) Run & Compare Counts
-- Execute cohort SQL (or a reduced version) in your SQL client.
+- With read access, count the generated cohort using the [Day 3 query](../exercises/day-03-cohorts.md). A reduced condition-only query checks candidate events, not the complete cohort.
 - Compare **row counts** (and distinct person counts) with Atlas results.
 - Note any differences and hypotheses (date windows, null handling, observation periods).
 
@@ -96,20 +80,26 @@ WHERE condition_concept_id IN ( /* concept set IDs */ );
 
 ### 2) Re-run Manually in SQL Client
 - Paste the extraction SQL into Databricks/DBeaver and run.
-- Capture **patient counts**, **date windows**, **visit types**, and sample rows.
+- Compare permitted aggregate counts by date window and visit type. Run equivalent filters against the cohort and the extract.
 
 ```sql
--- Manual count reproduction for extraction
-SELECT COUNT(DISTINCT person_id) AS patient_count
-FROM omop.condition_occurrence
-WHERE condition_concept_id IN ( /* concept set IDs */ )
-  AND condition_start_date >= DATE '2018-01-01';
+-- Distinct cohort members and people with a recorded condition by day 365
+-- Databricks SQL. Keep the event filter in the join to preserve the denominator.
+SELECT COUNT(DISTINCT c.subject_id) AS cohort_size,
+       COUNT(DISTINCT e.person_id) AS with_condition
+FROM results.cohort c
+LEFT JOIN omop.condition_occurrence e
+  ON e.person_id = c.subject_id
+ AND e.condition_start_date BETWEEN DATE_ADD(c.cohort_start_date, 1)
+                                AND DATE_ADD(c.cohort_start_date, 365)
+ AND e.condition_concept_id IN ( /* replace with numeric condition IDs */ )
+WHERE c.cohort_definition_id = :your_cohort_id;
 ```
 
 ### 3) Compare & Document
 - Do your manual counts match tool outputs?
 - If not, list potential causes (filters, join cardinality, missing links).
-- Save screenshots + a short summary to `labs/day4_sql_validation/summary.md`.
+- Save an approved aggregate summary to `labs/day4_sql_validation/summary.md`.
 
 ---
 
@@ -125,8 +115,8 @@ WHERE condition_concept_id IN ( /* concept set IDs */ )
 - [ ] Atlas export(s) (SQL/JSON) saved
 - [ ] SQL scripts (with comments) saved
 - [ ] Counts & differences documented
-- [ ] 2–3 screenshots included
-- [ ] Folder committed to repo: `labs/day2_sql_validation/`, `labs/day3_sql_validation/`, `labs/day4_sql_validation/`
+- [ ] Results checked against local disclosure rules
+- [ ] Approved materials stored in the designated training folder
 
 ---
 

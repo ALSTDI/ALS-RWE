@@ -10,7 +10,7 @@
     5. Characterize a generated cohort and read the output.
 
 ## What a cohort is
-In OHDSI, a cohort is a set of persons who satisfy one or more criteria for a period of time. This is an important distinction: a cohort is not just a list of people with a diagnosis code. It is a rule set that says who qualifies, under what conditions, and for how long. The same definition, run on any OMOP CDM, should produce a comparable cohort, which is what makes studies reproducible across sites.
+In OHDSI, a cohort is a set of persons who satisfy one or more criteria for a period of time. This is an important distinction: a cohort is not just a list of people with a diagnosis code. It is a rule set that says who qualifies, under what conditions, and for how long. Sharing a definition supports reproducibility. Compare coding, completeness, observation time and who enters each site’s cohort before combining results.
 
 ## The four parts of a cohort definition
 ATLAS and the Book of OHDSI (chapter 10) present a cohort definition as cohort entry events, inclusion criteria, and cohort exit, all built on concept sets. This program teaches those as four parts so that the Day 2 concept set work stays in view:

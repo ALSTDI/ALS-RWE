@@ -61,7 +61,7 @@ SELECT concept_id,
        vocabulary_id,
        standard_concept
 FROM concept
-WHERE concept_name LIKE 'Amyotrophic lateral sclerosis%';
+WHERE LOWER(concept_name) LIKE '%amyotrophic lateral sclerosis%';
 ```
 Identify which are standard (`'S'`), classification (`'C'`), or non-standard (`NULL`).
 
@@ -69,10 +69,13 @@ Identify which are standard (`'S'`), classification (`'C'`), or non-standard (`N
 
 ### 2. Map a Non-Standard Code to a Standard Concept
 ```sql
-SELECT *
-FROM concept_relationship
-WHERE concept_id_1 = <nonstandard_id>
-  AND relationship_id = 'Maps to';
+SELECT s.concept_code, cr.concept_id_2, t.concept_name, t.domain_id
+FROM concept s
+JOIN concept_relationship cr ON cr.concept_id_1 = s.concept_id
+JOIN concept t ON t.concept_id = cr.concept_id_2
+WHERE s.vocabulary_id = 'ICD10CM' AND s.concept_code = 'G12.21'
+  AND cr.relationship_id = 'Maps to' AND cr.invalid_reason IS NULL
+  AND t.standard_concept = 'S' AND t.invalid_reason IS NULL;
 ```
 Find the standard `concept_id_2`.
 
@@ -85,7 +88,9 @@ SELECT cr.relationship_id,
        c.domain_id
 FROM concept_relationship cr
 JOIN concept c ON cr.concept_id_2 = c.concept_id
-WHERE cr.concept_id_1 = <standard_concept_id>;
+JOIN concept src ON src.concept_id = cr.concept_id_1
+WHERE src.vocabulary_id = 'SNOMED' AND src.concept_code = '86044005'
+  AND cr.invalid_reason IS NULL;
 ```
 - Look for “Is a,” “Subsumes,” and “Mapped from” relationships.  
 - Note hierarchical links for concept set creation.
@@ -115,7 +120,7 @@ WHERE cr.concept_id_1 = <standard_concept_id>;
 ## Instructor Notes
 - Demonstrate basic SQL queries live.  
 - Encourage use of Athena to confirm concept IDs.  
-- Remind learners that major vocabulary releases come twice a year (February and August) and that each site loads them on its own schedule, so the version in use should be documented.  
+- Have learners record the vocabulary release in use. Sites can load new releases at different times.  
 - Optional challenge: map ICD codes to SNOMED standards and compare results.
 
 ---

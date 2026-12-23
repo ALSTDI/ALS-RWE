@@ -7,12 +7,10 @@ Answers to the most common questions from past cohorts, organized by topic.
 ## OMOP CDM Fundamentals
 
 ??? question "What is the OMOP CDM and what problem does it solve?"
-    The **Observational Medical Outcomes Partnership Common Data Model (OMOP CDM)** is a standardized relational database schema for health data, maintained by the OHDSI community. It maps source data (ICD codes, NDC drug codes, lab values) to common standard concepts so that the same analysis can run on data from multiple institutions and produce comparable results.
-
-    Without it, every institution's EHR data are in a different format, and multi-site research needs a separate data transformation for each collaboration.
+    The **Observational Medical Outcomes Partnership Common Data Model (OMOP CDM)** is a standardized relational database schema for health data, maintained by the OHDSI community. A local transformation maps available source data to shared fields and concepts. Check coverage, coding and follow-up at each site before comparing results.
 
 ??? question "What is the difference between a standard and a non-standard concept?"
-    A **standard concept** (`standard_concept = 'S'`) is the canonical concept used for analysis in OMOP. Every OMOP analysis tool (Atlas, HADES) operates on standard concepts. Source vocabularies such as ICD-9-CM, ICD-10-CM, and NDC contain **non-standard concepts** that map to standard ones via `Maps to` relationships. A third status, **classification** (`standard_concept = 'C'`), is used for grouping concepts such as ATC drug classes: they are not stored in the clinical tables and reach the data through their standard descendants.
+    A **standard concept** (`standard_concept = 'S'`) is the canonical concept used for analysis in OMOP. ATLAS cohort criteria commonly query the standard concept fields. Source vocabularies such as ICD-9-CM, ICD-10-CM, and NDC contain **non-standard concepts** that map to standard ones via `Maps to` relationships. A third status, **classification** (`standard_concept = 'C'`), is used for grouping concepts such as ATC drug classes: they are not stored in the clinical tables and reach the data through their standard descendants.
 
     In practice, a concept set made only of ICD-10-CM codes (non-standard) will not match records in the standard concept fields. Build concept sets on standard concepts, or classification concepts with descendants, and use the **Included Source Codes** tab in ATLAS to check coverage.
 
@@ -32,9 +30,9 @@ Answers to the most common questions from past cohorts, organized by topic.
     Instead of listing every specific drug product for riluzole, you join `drug_exposure` to `concept_ancestor` on `ancestor_concept_id = [riluzole ingredient concept]` and the join automatically returns all products and formulations below that ingredient in the hierarchy.
 
 ??? question "What is an observation period, and why does it matter for cohort logic?"
-    The `observation_period` table records the time intervals during which a person has sufficient observable data in the source system. It is the denominator for cohort analysis — a person can only be in a cohort during their observation period.
+    The `observation_period` table describes source-defined spans of observation. Review how the site constructed them before treating them as continuous follow-up.
 
-    "At least 365 days of prior observation" in a cohort inclusion rule means the person must have a continuous observation period starting at least 365 days before their index event. Without this requirement, your new-user design may accidentally include people whose *first observed* prescription is actually a refill.
+    For example, a registry may include a retrospective report of symptom onset. A 365-day span between onset and a medication record does not establish a year of medication surveillance. Check prior observation and prior exposure separately, and describe a new user as newly observed in that source.
 
 ---
 
@@ -50,9 +48,9 @@ Answers to the most common questions from past cohorts, organized by topic.
 
 ??? question "What do the Included Concepts and Included Source Codes tabs show in Atlas?"
     - **Included Concepts:** every concept the concept set expression resolves to (the concepts you added, plus their descendants where you checked Descendants), with its standard status.
-    - **Included Source Codes:** the source codes (ICD-10-CM, NDC, and so on) that map to those concepts. This view lets you check that the codes your site records are covered.
+    - **Included Source Codes:** the source codes (ICD-10-CM, NDC, and so on) that map to those concepts. Compare these vocabulary mappings with the actual source codes and unmapped rows in your data.
 
-    A concept set that looks complete under Included Concepts may still have gaps if the source codes at your site do not map to it. The Included Source Codes tab is where you find those gaps. The **Mapped** checkbox in the expression is a different thing: it adds mapped source concepts to the set itself. Tab labels differ a little between ATLAS versions.
+    A concept set that looks complete under Included Concepts may still have gaps if the source codes at your site do not map to it. Local codes absent from the vocabulary require a separate review. The **Mapped** checkbox in the expression is a different thing: it adds mapped source concepts to the set itself. Tab labels differ a little between ATLAS versions.
 
 ??? question "What is the 'exit strategy' in a cohort definition?"
     The exit strategy defines when a person *leaves* the cohort. Common options in Atlas:
@@ -61,10 +59,10 @@ Answers to the most common questions from past cohorts, organized by topic.
     - **End of continuous drug exposure + gap:** useful for drug era cohorts — the person exits when a specified gap in drug supply has elapsed (e.g., 30 days without a fill).
     - **Fixed duration:** the person exits a set number of days after index.
 
-    The choice dramatically affects cohort size and the analytic interpretation.
+    This choice can change follow-up time and overlapping episodes even when the number of eligible people stays constant.
 
 ??? question "Can I export a cohort SQL from Atlas and run it myself?"
-    Yes — this is a core skill of the program. In Atlas, open any cohort definition, open the **Export** tab, and choose SQL and your dialect. The exported SQL has parameters (CDM schema, target cohort table, cohort ID) that you fill in before running it, and it writes the cohort into the table you name. A simpler check is to count the rows ATLAS already generated in the results schema cohort table.
+    Yes — this is a core skill of the program. In Atlas, open any cohort definition, open the **Export** tab, and choose SQL and your dialect. The exported SQL has parameters (CDM schema, target cohort table, cohort ID) that you fill in before running it, and it can overwrite rows in the destination table. Use a dedicated, approved training table for generation. A simpler check is to count the rows ATLAS already generated in the results schema cohort table.
 
 ---
 
@@ -91,13 +89,13 @@ Answers to the most common questions from past cohorts, organized by topic.
 ## Environment & Technical Setup
 
 ??? question "Why can't I connect DatabaseConnector to my database?"
-    The most common causes, in order of frequency:
+    Check the following with your local administrator.
 
     1. **Java not installed, or not found by R.** Run `system("java -version")` inside RStudio (not a terminal). If it returns an error, follow the Java step in the [HADES R setup guide](https://ohdsi.github.io/Hades/rSetup.html) and restart RStudio.
     2. **JDBC driver not downloaded.** Run `downloadJdbcDrivers("[your dbms]")` to get the right driver file.
     3. **Wrong `pathToDriver` in `createConnectionDetails`.** The path must point to the folder *containing* the `.jar` file, not the `.jar` file itself.
     4. **Firewall or VPN.** Your institution's network may block the database port from outside the VPN. Connect to VPN first.
-    5. **Wrong `dbms` string.** Accepted values: `"postgresql"`, `"sql server"`, `"oracle"`, `"bigquery"`, `"spark"`, `"snowflake"`. Check the DatabaseConnector documentation for the exact string.
+    5. **Wrong `dbms` string.** Examples include `"postgresql"`, `"sql server"`, `"oracle"`, `"bigquery"`, `"spark"`, `"snowflake"`. Check the DatabaseConnector documentation for the exact string.
 
 ??? question "My Atlas cohort count doesn't match my SQL count. Why?"
     Common reconciliation checklist:
@@ -109,7 +107,7 @@ Answers to the most common questions from past cohorts, organized by topic.
 
 ??? question "What is the difference between Databricks and DBeaver?"
     - **Databricks** is a cloud data platform / SQL warehouse — it's where your CDM data lives and where SQL queries execute *against the database*. It has a built-in notebook interface.
-    - **DBeaver** is a SQL client application you install locally — it connects to any JDBC-compatible database (including Databricks, Postgres, Snowflake, SQL Server) and lets you write and run SQL. DBeaver doesn't store data; it just queries it.
+    - **DBeaver** is a SQL client application you install locally — it connects to any JDBC-compatible database (including Databricks, Postgres, Snowflake, SQL Server) and lets you write and run SQL. Protect local exports, query history and saved connections according to site policy.
 
     Many sites use both: Databricks hosts the CDM, and analysts use DBeaver (or Databricks notebooks) to query it.
 
@@ -118,20 +116,13 @@ Answers to the most common questions from past cohorts, organized by topic.
 ## Program Logistics
 
 ??? question "Can I use the materials from this program at my institution?"
-    Yes. All website content and materials are licensed for reuse and adaptation. The recommended path:
-
-    1. Fork the [ALSTDI/ALS-RWE repository](https://github.com/ALSTDI/ALS-RWE) on GitHub.
-    2. Fill in site-specific details in the Day 4 module and Environment Setup pages.
-    3. Replace placeholder ATLAS URLs and connection strings with your institution's values.
-    4. Use the plain template from the [Resources page](../resources.md) as the starting point for any new slide decks, and apply your own theme if you want one.
+    Check the [repository license](https://github.com/ALSTDI/ALS-RWE/blob/main/LICENSE) and any third-party terms. Keep the license notice with covered material. Use the [plain slide template](../resources.md) and keep site-specific connection details in a private, approved workspace.
 
 ??? question "Are sessions recorded?"
-    Yes — each cohort session is recorded and shared in the program's shared drive. Links are distributed through your cohort's communication channel within 24 hours of the session.
+    Your local organizer sets the schedule and recording policy. The materials are available for independent study.
 
 ??? question "I missed a session. How do I catch up?"
-    1. Watch the recording for the session you missed.
-    2. Read through the module page and complete the associated exercise.
-    3. If you have questions after reviewing the recording and materials, bring them to the next weekly meeting or drop into office hours.
+    Read the module, complete its exercise and compare your results with the facilitator prompts. Use the downloadable slides or ask your instructor about local support.
 
 ??? question "How do I report a bug or suggest an improvement to the site?"
     Open an issue on the [ALSTDI/ALS-RWE GitHub repository](https://github.com/ALSTDI/ALS-RWE/issues). Include a brief description of what you found or what you'd like to see.

@@ -17,13 +17,7 @@
 
 ## Background: the example analysis
 
-This exercise uses **ALS medication sequences** as the example, because:
-
-- ALS has few medications, so the pathways are short and easy to read
-- A second medication may be added to the first or started later, which shows how combinations are handled
-- The Day 2 and Day 3 exercises already built the underlying concept sets and cohorts
-
-Adapt to your own disease area by substituting your target condition and the relevant drugs.
+Start with riluzole and edaravone. Build a diagnosis-based target cohort to study what appears first after diagnosis. The Day 3 cohort already requires riluzole use, so it answers a separate question about what happens after that exposure.
 
 ---
 
@@ -39,7 +33,7 @@ You need one **target cohort** and the **event cohorts** already created in your
 - Edaravone (ingredient, include descendants)
 - Any other ALS medication your site records, one cohort per ingredient
 
-If you already have some of these concept sets from Day 2, build cohorts from them now. Set the entry to the first exposure and the exit to the end of continuous drug exposure with a persistence window (for example 30 days), because the exit rule is where the allowed gap between fills is set.
+If you already have some of these concept sets from Day 2, build cohorts from them now. For each event cohort, allow distinct exposure episodes if you plan to study repeated treatment. Define how gaps are handled in the exit rule. Try a 30-day persistence window for a synthetic dispensing example. Avoid inferring continuous use from an undated report or a prescription without reliable duration.
 
 ---
 
@@ -51,7 +45,7 @@ If you already have some of these concept sets from Day 2, build cohorts from th
 4. Add each **event cohort** and give it a short label (e.g., "Riluzole," "Edaravone").
 5. Configure analysis settings:
     - **Combination window** (labeled Collapse Days in some ATLAS versions): 30 days (events that start within 30 days of each other are shown as a combination).
-    - **Minimum cell count:** 5 (paths with fewer people are not shown).
+    - **Minimum cell count:** 5 for synthetic practice. Follow local disclosure rules for actual data.
     - **Maximum path length:** 5 (traces up to 5 steps per person).
     - **Allow repeats:** off for the first run.
 6. Save and **Generate** against your training CDM.
@@ -116,7 +110,7 @@ Write one sentence per change explaining what changed and how it affects interpr
 <details>
 <summary>Show facilitation notes</summary>
 
-- **Reuse Day 2 and Day 3 work.** A motor neuron disease cohort built from the Day 2 concept set is the target cohort; participants only need to add the event cohorts (riluzole, edaravone, and any others) before running the analysis.
+- **Reuse the Day 2 sets.** Generate a diagnosis-based target cohort and separate medication event cohorts. Confirm their entry and exit rules before running the analysis.
 - **Show sensitivity to settings.** Have the group run the analysis with two combination windows, or with event cohorts built on two persistence windows, and compare the results.
 - **Interpretation.** Invite participants to comment on whether the observed sequences match what they expected, and to offer reasons for any difference, including data capture.
 - **Colab notebook as fallback.** If ATLAS or CDM access fails for part of the group, the Colab notebook demonstrates the same concept set→pathway→visualization logic on synthetic data.

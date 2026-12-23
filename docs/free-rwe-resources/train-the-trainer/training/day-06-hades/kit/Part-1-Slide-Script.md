@@ -1,6 +1,6 @@
 # Day 6, Part 1 slide script: HADES cohort diagnostics and feature extraction
 
-This script goes with `Part-1-Instructor-Deck-with-Notes.pptx`. Each slide shows only its headline, and the text below is what to say; the same text is in the speaker notes. The code is on the [Day 6, Part 1 module page](../../../modules/day-06-hades.md) and the [exercise page](../../../exercises/day-06-hades-optional.md).
+This script goes with `Part-1-Instructor-Deck-with-Notes.pptx`. Use the updated setup guidance here alongside the speaker notes. The code is on the [Day 6, Part 1 module page](../../../modules/day-06-hades.md) and the [exercise page](../../../exercises/day-06-hades-optional.md).
 
 ## Slide 1: HADES: Cohort Diagnostics and Feature Extraction
 
@@ -20,7 +20,7 @@ Introduce each package by what it does in this session. DatabaseConnector connec
 
 ## Slide 5: Set up R, Java, and a GitHub token before installing
 
-Setup problems take more session time than anything else, so settle them first. Point to the HADES R setup guide at ohdsi.github.io/Hades/rSetup.html. The guide names the R version the packages are tested against (R 4.4.1 when the guide was read on 1 October 2026), asks for RTools on Windows and for Java, and asks each person to set a GitHub personal access token, because installing every HADES package anonymously runs into the GitHub download cap. Have participants run the environment check in Part A of the exercise page and report what fails. Read the setup guide again before each delivery, since these details change.
+Follow the [HADES R setup guide](https://ohdsi.github.io/Hades/rSetup.html) for current software versions and dependencies. For a full installation from GitHub, follow your institution’s credential policy and never display token values. Have participants complete the environment check and report only which steps worked.
 
 ## Slide 6: Connect to the CDM with DatabaseConnector
 

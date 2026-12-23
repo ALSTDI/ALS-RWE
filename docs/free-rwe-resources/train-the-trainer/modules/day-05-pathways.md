@@ -13,11 +13,11 @@
 
 ## What treatment pathway analysis is
 
-Treatment pathway analysis describes the real-world sequence of treatments a population receives over time. Instead of asking "how many patients took drug X," it asks: "among patients with condition Y, what was the first treatment? The second? How often do patients switch? How often do they discontinue?"
+Treatment pathways summarize the sequence of recorded events. For ALS, ask which treatment appears first after diagnosis and whether a second treatment is recorded. Review whether the source captures prescribing, dispensing, administration or participant reports. A final event may reflect loss of follow-up or care elsewhere.
 
 In ATLAS the feature is named Cohort Pathways, and the result is a sunburst plot with a tabular view that shows the distribution of treatment sequences across your cohort. Sankey diagrams of pathways come from the separate TreatmentPatterns R package, not from ATLAS.
 
-This type of analysis is well-suited to OMOP data because it operates on standardized drug exposures and requires only a defined target population and a set of drugs or procedures to trace.
+Check whether each source captures oral and infused treatments consistently. A switch from clinic infusion to oral medication can change where records appear.
 
 ---
 
@@ -90,7 +90,7 @@ ATLAS does not draw one. The TreatmentPatterns R package computes pathways outsi
 
 ## Instructor Notes
 
-- **Reuse Day 3 cohorts.** The new-user riluzole cohort from Day 3 can serve as the target cohort here with minimal setup, letting the group focus on the pathway configuration rather than cohort building.
+- **Choose the target carefully.** Use a diagnosis-based cohort to describe the first recorded drug after diagnosis. Use the Day 3 riluzole cohort only to ask what follows recorded riluzole use. Require a clear follow-up window for either analysis.
 - **Demonstrate sensitivity to the event cohort exit rule.** Build one event cohort twice, with a 30-day and a 90-day persistence window, and show the group how the pathway changes. Then change the combination window and compare again.
 - **Invite interpretation.** Ask participants whether the most common first step matches what they expected, and discuss possible reasons for any difference, including data capture.
 - **Synthetic data caveat.** The Colab notebook uses synthetic data; real pathway results will look very different. The goal of the notebook is to practice the mechanics.

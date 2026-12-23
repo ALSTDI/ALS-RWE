@@ -1,22 +1,13 @@
-# :material-account-group: Weekly Community Meeting
+# Group discussion template
 
-The OHDSI/OMOP Train-the-Trainer community meets weekly to share progress, work through questions, and build skills together. All participants in the current cohort are encouraged to attend. Sessions are recorded and shared in the program repository.
+Use this agenda to plan an optional one-hour meeting for a local training group. Confirm the date, time zone, meeting link, accessibility needs and follow-up arrangements with your facilitator. This template has no standing meeting or recording schedule.
 
----
+## Before the meeting
 
-## Meeting Details
-
-| Item | Details |
-|:--|:--|
-| **When** | Fridays, 11:30 AM – 12:30 PM (Eastern) |
-| **Format** | Video call (Zoom / Teams — see your cohort's communication channel for link) |
-| **Recording** | Posted to the shared drive within 24 hours |
-| **Notes** | Shared document linked in your cohort's channel |
-
-!!! info "Link and calendar invite"
-    The Zoom / Teams link and calendar invite are distributed by the program coordinator at the start of each cohort. Contact your site's program lead if you haven't received it.
-
----
+- Choose a facilitator and a note taker.
+- Bring a synthetic example or a public demonstration. Remove identifiers, credentials and restricted results before showing a screen.
+- Collect questions in advance. For example, why might a motor neuron disease cohort include people without a documented ALS diagnosis?
+- Agree how to distribute the takeaways. Check local permissions before recording.
 
 ## Typical Meeting Agenda
 
@@ -42,9 +33,7 @@ The OHDSI/OMOP Train-the-Trainer community meets weekly to share progress, work 
 
 ---
 
-## Past Meeting Topics
-
-Recordings and notes from past sessions live in the shared drive. Topics typically include:
+## Suggested topics
 
 - Athena vocabulary exploration deep-dives
 - Concept set edge cases and "orphan concept" patterns
@@ -56,7 +45,7 @@ Recordings and notes from past sessions live in the shared drive. Topics typical
 
 ## OHDSI Community Calls
 
-In addition to the cohort-specific weekly meeting, the broader OHDSI community runs open community calls. These are an excellent way to stay current and connect with the global network:
+OHDSI also hosts public community calls. Check current schedules and registration details on the official pages.
 
 - :material-link: [OHDSI Community Calls schedule](https://ohdsi.org/community-calls/)
 - :material-link: [OHDSI Workgroups directory](https://ohdsi.org/upcoming-working-group-calls/)

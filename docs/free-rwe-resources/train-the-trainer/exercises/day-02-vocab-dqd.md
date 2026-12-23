@@ -17,14 +17,14 @@
     4. Read one Data Quality Dashboard result and decide whether it affects your study.
 
 !!! warning "Setup and extraction are site specific"
-    Every institution's environment is different. These steps use Databricks and DBeaver as the SQL client because that is what the reference site uses, but your site may use something else (for example Snowflake, Postgres, BigQuery, SQL Server, or Posit Workbench). The OMOP CDM and the SQL logic are the same everywhere. Only the connection details and the extraction tooling change. Substitute your local client, connection string, and data access steps wherever Databricks is mentioned.
+    Every institution's environment is different. These steps use Databricks and DBeaver as the SQL client because that is what the reference site uses, but your site may use something else (for example Snowflake, Postgres, BigQuery, SQL Server, or Posit Workbench). The SQL dialect, vocabulary release, source coverage and tool versions can differ. Substitute your local client, connection string, and data access steps wherever Databricks is mentioned.
 
 ---
 
 ## Step 1: Build a concept set (warm-up)
 1. Open Atlas and go to **Concept Sets**, then **New Concept Set**.
 2. Search for **riluzole** and choose the RxNorm ingredient. Add it to the set and turn on **Descendants** so the products below it are captured.
-3. Do the same for **edaravone**, and for any other ALS medication your site records.
+3. Save separate sets for riluzole and edaravone for use in the entry and exclusion rules. Create a combined set only for an all-medication question.
 4. Save the set with a clear name, for example `TtT Day2 ALS medications`.
 5. Build a second set for Day 3, `TtT Day2 Motor neuron disease`: search for **Motor neuron disease** (SNOMED code 37340000), add it, and turn on **Descendants**.
 
@@ -45,7 +45,7 @@ JOIN cdm.concept_ancestor ca
 WHERE ca.ancestor_concept_id = :riluzole_ingredient_concept_id;
 ```
 
-Compare the count with the record counts ATLAS shows for the concept (the RC and DRC columns). Those counts come from the last Achilles run, so small differences are expected when the CDM has been refreshed since then. Larger differences usually trace to a different schema, a different vocabulary version, or a set that does not include descendants.
+Compare the exposure row count with the corresponding descendant-inclusive record count (DRC), after checking how your ATLAS source calculates it. RC refers to the exact concept. Distinct people are a separate measure. Cached counts from Achilles may predate the current extract. Larger differences usually trace to a different schema, a different vocabulary version, or a set that does not include descendants.
 
 !!! tip "Runnable practice without a CDM"
     If you do not yet have a CDM connection, the Day 1 sample notebook builds a tiny synthetic CDM in the notebook itself, so you can practice the same `concept_ancestor` join logic with no credentials.

@@ -1,0 +1,48 @@
+#sqlLab { --sl-accent:#904199; --sl-ink:#30233c; --sl-muted:#61556b; --sl-edge:#ded5e4; --sl-wash:#f8f5fa; color:var(--sl-ink); min-width:0; max-width:100%; font-family:inherit; text-align:left; line-height:1.6; }
+#sqlLab *, #sqlLab *::before, #sqlLab *::after { box-sizing:border-box; }
+#sqlLab [hidden] { display:none!important; }
+#sqlLab p { color:inherit; margin:.5rem 0 1rem; max-width:78ch; line-height:1.6; }
+#sqlLab .sl-intro { margin-top:0; }
+#sqlLab .sl-small { color:var(--sl-muted); font-size:.875rem; margin-top:.85rem; }
+#sqlLab a { color:#773282; text-decoration:underline; text-underline-offset:.16em; }
+#sqlLab label { display:block; font-size:.95rem; color:var(--sl-ink); margin:0 0 .4rem; font-weight:650; }
+#sqlLab details.sl-explore { margin:1rem 0 1.5rem; padding:0; border:1px solid var(--sl-edge); border-radius:12px; background:var(--sl-wash); min-width:0; }
+#sqlLab details.sl-explore summary { padding:.8rem 1rem; cursor:pointer; line-height:1.45; font-weight:650; color:#74327c; }
+#sqlLab .sl-explore-inner { padding:.4rem 1rem 1rem; }
+#sqlLab :is(summary,button,a,textarea,select,.sl-scroll):focus-visible { outline:3px solid var(--sl-accent); outline-offset:3px; }
+#sqlLab select, #sqlLab textarea { display:block; width:100%; max-width:100%; min-width:0; margin:0; padding:.72rem .8rem; color:var(--sl-ink); background-color:#fff; border:1px solid #afa0b8; border-radius:8px; line-height:1.45; font-size:1rem; font-family:inherit; }
+#sqlLab select { appearance:auto; background-image:none; text-overflow:ellipsis; white-space:nowrap; }
+#sqlLab #sl-question { margin:1rem 0; font-weight:600; }
+#sqlLab textarea, #sqlLab code { font-family:ui-monospace,'Cascadia Code','SFMono-Regular',Consolas,monospace; }
+#sqlLab code { color:#65296f; background:transparent; padding:0; font-size:.9em; }
+#sqlLab textarea { min-height:8rem; resize:vertical; padding:1rem; overflow:auto; font-size:.92rem; line-height:1.55; background:#fbfafc; border-left:4px solid var(--sl-accent); tab-size:2; text-transform:none; white-space:pre; }
+#sqlLab .sl-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin-top:.85rem; }
+#sqlLab button { margin:0; min-height:44px; padding:.6rem 1rem; height:auto; border:1px solid #d0bed6; border-radius:8px; background:white; color:#703078; font-family:inherit; font-size:.94rem; font-weight:650; line-height:1.3; text-transform:none; letter-spacing:normal; cursor:pointer; }
+#sqlLab button:hover:not(:disabled) { border-color:var(--sl-accent); background:var(--sl-wash); }
+#sqlLab button.sl-primary { border-color:var(--sl-accent); background:var(--sl-accent); color:white; }
+#sqlLab button.sl-primary:hover:not(:disabled) { border-color:#6d2f77; background:#6d2f77; }
+#sqlLab button:disabled { background:#f3f1f4; border-color:var(--sl-edge); color:#75697a; cursor:default; }
+#sqlLab #sl-status { margin:1.25rem 0 .55rem; font-weight:650; font-size:.97rem; overflow-wrap:anywhere; }
+#sqlLab .sl-error { color:#992649; }
+#sqlLab .sl-scroll { max-height:22rem; width:100%; max-width:100%; overflow:auto; border:1px solid var(--sl-edge); border-radius:9px; background:#fff; }
+#sqlLab .sl-scroll table { width:100%; margin:0; display:table; border-spacing:0; border-collapse:separate; border:0; table-layout:auto; font-size:.88rem; color:var(--sl-ink); }
+#sqlLab .sl-scroll tr > * { padding:.55rem .85rem; border:0; border-bottom:1px solid #eee8f0; background:#fff; white-space:nowrap; text-align:left; font-variant-numeric:tabular-nums; }
+#sqlLab .sl-scroll th { background:#f0e9f3; font-weight:650; color:#55255c; position:sticky; top:0; text-transform:none; letter-spacing:0; font-size:inherit; }
+#sqlLab .sl-scroll tbody tr:last-child td { border-bottom:0; }
+#sqlLab .sl-scroll tbody tr:hover td { background:#fcf9fd; }
+#sqlLab .sl-scroll .sl-null { color:#73677b; font-style:italic; }
+#sqlLab .sl-note { margin-top:1rem; border-left:3px solid var(--sl-accent); background:var(--sl-wash); padding:1rem 1.1rem; border-radius:0 9px 9px 0; }
+#sqlLab .sl-note strong { color:#6d2f77; }
+#sqlLab .sl-note p { margin:.2rem 0 0; }
+#sqlLab .sl-schema { overflow-wrap:anywhere; }
+#sqlLab .sl-visually-hidden { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+@media(max-width:580px){
+  #sqlLab textarea { font-size:1rem; padding:.7rem; }
+  #sqlLab .sl-actions button { flex:1 1 8rem; }
+  #sqlLab .sl-explore-inner { padding:.3rem .7rem .9rem; }
+}
+@media print {
+  #sqlLab .sl-actions,#sqlLab #sl-help { display:none; }
+  #sqlLab .sl-scroll { overflow:visible; max-height:none; border:none; }
+  #sqlLab .sl-scroll tr > * { white-space:normal; overflow-wrap:anywhere; padding:.3rem; }
+}

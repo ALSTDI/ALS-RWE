@@ -6,7 +6,7 @@ This is the page learners keep. Fill it in for your own question. If any row in 
 
 ## The checks
 
-| # | Check | What proves it |
+| # | Check | What to document |
 |:--|:--|:--|
 | 1 | **Concepts exist** | Standard concepts found in ATLAS Search for each element (condition, drug, outcome), in the right domain |
 | 2 | **Concepts are present in the data** | Nonzero record and person counts in your target source, not just in the vocabulary |
@@ -14,14 +14,14 @@ This is the page learners keep. Fill it in for your own question. If any row in 
 | 4 | **Time can be anchored** | A datable index event exists (first riluzole exposure), with enough observation period around it |
 | 5 | **Outcome is capturable** | The outcome is the kind of event this data type actually records (claims vs EHR differ) |
 | 6 | **Sample size is sufficient** | The count meeting all criteria at once is large enough for the comparison you want |
-| 7 | **Governance clears** | You know whether feasibility counts and the full study need IRB, DUA, or training |
+| 7 | **Governance** | Confirm which approvals cover feasibility counts and which cover the full study. Obtain approval for each stage before it starts. |
 
 For which OHDSI tool answers each check, see the [checks-to-tools appendix](08-checks-to-tools.md).
 
 ## Reading your result
 
-- **All yes:** feasible at your site. Move to a formal cohort definition and pilot it locally.
-- **1–5 yes but 6 no:** feasible only across the network. The question is sound; scope it as a network study and engage the [community](05-network-feasibility.md) early.
+- **All yes:** pilot the definition locally. Assess missingness, accuracy and precision before proceeding.
+- **1–5 yes but 6 no:** consider a longer observation window, another source or a [network study](05-network-feasibility.md). Confirm that the extra records would be comparable and sufficient.
 - **5 no (outcome not recorded as structured data):** find out where the information is kept. If it is in notes, the question needs text extraction or chart abstraction; if it is not collected at all, take the question to a source that records it.
 - **3 no (population absent):** not feasible in this source. Do not try to fix it with mapping; take the question to a database that has the population.
 - **1 or 2 no (concepts absent or unmapped):** possibly a mapping or ETL issue. Ask your steward before concluding the question is dead.
@@ -61,11 +61,11 @@ INSTANCE FACTS (from your data steward)
 
 DECISION
   [ ] Feasible here
-  [ ] Feasible via network only
+  [ ] Assess another source or network
   [ ] Not feasible as posed  ->  reframe: __________________________
   Next action:              ______________________________________
 ```
 
 ## The habit to leave with
 
-Every real study starts with a version of this page. The researchers who finish with a running network study are not the ones with the cleverest questions. They are the ones who checked feasibility first, found the dead ends in minutes, and spent their real time on the question that survived. Make this worksheet the first thing you do, every time.
+Save the date, source version, unresolved questions and a named follow-up action. Review the decision with the team after the pilot.

@@ -49,7 +49,8 @@ library(FeatureExtraction)
 databaseDetails <- createDatabaseDetails(
   connectionDetails     = connectionDetails,
   cdmDatabaseSchema     = cdmDatabaseSchema,
-  cdmDatabaseName       = "[your site name]",
+  cdmDatabaseName       = "ALS training",
+  cdmDatabaseId         = "ALS_TRAINING",
   cohortDatabaseSchema  = cohortDatabaseSchema,
   cohortTable           = cohortTable,
   targetId              = 1,
@@ -77,6 +78,7 @@ plpData <- getPlpData(
 
 # 4. Who is at risk, and for how long
 populationSettings <- createStudyPopulationSettings(
+  firstExposureOnly = TRUE,
   removeSubjectsWithPriorOutcome = TRUE,
   riskWindowStart   = 1,
   riskWindowEnd     = 365,
@@ -101,11 +103,13 @@ plpResult <- runPlp(
 )
 
 # 6. Look at the results
-plotPlp(plpResult, dirPath = "plp_output/plots")
+plotPlp(plpResult, saveLocation = "plp_output/plots")
 ```
 
 !!! note "Check the function names against your installed version"
-    This block follows the PatientLevelPrediction vignette "Building patient-level predictive models" as read on 1 October 2026. It was not run against a database when this page was written, and the package interface has changed between major versions. Compare it with the [PatientLevelPrediction documentation](https://ohdsi.github.io/PatientLevelPrediction/) for the version you have installed.
+    Check your installed version against the [PatientLevelPrediction documentation](https://ohdsi.github.io/PatientLevelPrediction/) and its [population settings](https://ohdsi.github.io/PatientLevelPrediction/reference/createStudyPopulationSettings.html). Save outputs only in an approved directory. This is an instructional template.
+
+For the one-year risk window, compare who remains after the minimum follow-up rule. In ALS, loss of contact and death can change which outcomes can be observed. Confirm that each participant appears in only one split and that each partition has outcome events before interpreting model performance.
 
 ---
 

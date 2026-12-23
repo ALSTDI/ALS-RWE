@@ -15,7 +15,7 @@ That design is why the network can span dozens of databases and hundreds of mill
 In rough order of effort:
 
 1. **Read published data-source characterizations.** Many OHDSI databases publish Achilles profiles and characterization results. If you can see that a database holds people with motor neuron disease and records functional scores, you already know it is a candidate for your question.
-2. **Learn which sources record your outcome.** Claims databases hold diagnoses and dispensed drugs and no assessment scores. EHR databases may hold the ALSFRS-R in notes. Disease registries, such as the [ALS TDI OMOP data set](../../../als-tdi-omop-data-set.md), collect the scale directly. Prior studies name the sources they used; those citations are a shortcut.
+2. **Learn which sources record your outcome.** Claims may identify billed diagnoses and dispensing while omitting numeric functional scores. EHR databases may hold the ALSFRS-R in notes. Disease registries, such as the [ALS TDI OMOP data set](../../../als-tdi-omop-data-set.md), collect the scale directly. Prior studies name the sources they used; those citations are a shortcut.
 3. **Ask the community.** The [OHDSI Forums](https://forums.ohdsi.org) are the standard place to post a feasibility question. Describe your cohort and ask which network databases have the population and structured ALSFRS-R scores. People who run those databases answer.
 4. **Look at prior network studies with similar cohorts.** If a study of ALS has already run across the network, its results and its site list tell you the question is feasible and roughly how large it can get.
 
@@ -44,4 +44,4 @@ Be candid about what the network is not. It is not instantaneous, it is not a si
 
 ## Planning a network study step by step
 
-[Network Study Paint By Numbers](https://www.boycedatascience.com/network-study-paint-by-numbers){target="_blank"} walks through the planning of a network study, from concept sets and cohort definitions to exposure windows and network feasibility exercises, with a published OHDSI network study as the worked example. The [Real-World Evidence Literature Map](https://boycelab.github.io/rwe-knowledge/){target="_blank"} helps find prior studies by disease area, data source, and network.
+[Network Study Paint By Numbers](https://www.boycedatascience.com/network-study-paint-by-numbers){target="_blank"} walks through the planning of a network study, from concept sets and cohort definitions to exposure windows and network feasibility exercises, with a published OHDSI network study as the worked example. Search [PubMed for ALS registry and observational studies](https://pubmed.ncbi.nlm.nih.gov/?term=amyotrophic+lateral+sclerosis+AND+%28registry+OR+observational%29) and inspect the source descriptions.

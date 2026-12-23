@@ -21,7 +21,7 @@ cohort you have access to). Record its `cohort_definition_id`.
 ## Step 2: Extract using your site's method
 Choose the path that matches your site:
 
-- **Exported SQL:** export the cohort and feature SQL from ATLAS and run it in your client.
+- **SQL:** use the generated cohort as the starting table for a separate extraction query. An ATLAS cohort generation script alone returns membership and dates, without the detailed clinical events.
 - **Local pipeline:** request or trigger the extract through your site's process.
 
 Pull, at minimum, the cohort's drug exposures and condition occurrences within a
@@ -38,8 +38,9 @@ FROM results.cohort
 WHERE cohort_definition_id = :your_cohort_id;
 ```
 
-Write down both numbers. If they match, your extraction path is trustworthy. If
-not, work through the reconciliation checklist below.
+Write down both numbers. Matching totals are one check. Compare membership, index dates, rows per person and event windows inside the approved environment. A person with no matching condition in the selected window may legitimately have no event rows.
+
+For the ALS example, count qualifying ALSFRS-R totals by person and index date first. Left join that summary to cohort entries to retain people without follow-up scores. Summarize medications separately before joining to avoid multiplying rows.
 
 ## Step 4: Reconcile (if numbers disagree)
 - Same CDM and vocabulary version in both places?

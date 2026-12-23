@@ -15,8 +15,10 @@
 [Companion Tools :material-tools:](tools.md){ .md-button }
 [Find Your Learning Path :material-map-marker-path:](personas.md){ .md-button }
 
-!!! info "One ALS example runs through every session"
-    The sessions use motor neuron disease, ALS medications such as riluzole, and the ALSFRS-R as their running example. [The ALS use case](als-use-case.md) page defines it and lists the concepts. A maternal and child health edition of this curriculum, with diabetes and pregnancy examples, is kept in a separate repository.
+!!! info "Follow the ALS example"
+    [The ALS use case](als-use-case.md) connects a recorded riluzole start to follow-up ALSFRS-R scores. Compare a broad motor neuron disease screen with an ALS-specific definition. The diabetes screenshots in the vocabulary exercise illustrate the interface only.
+
+    Use the public demo and Colab notebooks with synthetic examples. Keep participant records, restricted results, access tokens and credentials out of public tools, training materials and repositories.
 
 ---
 
@@ -44,9 +46,9 @@
 
     ---
 
-    Weekly community meetings, open office hours, and a growing FAQ to support learners and trainers alike.
+    Facilitator agendas for group discussions and office hours, plus answers to common questions.
 
-    [:material-arrow-right: Join the community](community/weekly-meeting.md)
+    [:material-arrow-right: Plan a group session](community/weekly-meeting.md)
 
 -   :material-download:{ .lg .middle } **All Materials Included**
 
@@ -105,18 +107,17 @@ The program is organized in a deliberate sequence. Each session builds on the pr
 
 ## Sample Schedule
 
-This schedule reflects one delivery of the program. Each session is a half day (about 3.5 hours). Day 6 is now taught as separate sessions, Part 1 and Part 2, each a half day.
+These are planning estimates for facilitators. Your local organizer sets dates and times.
 
-| Session | Suggested Date | Focus |
+| Session | Time to allow | Focus |
 |:--|:--|:--|
-| Environment Walk-through | Fri, Oct 31 · 12:00–1:00 | Access check for data and tools |
-| Day 1 — OMOP Common Data Model | Fri, Nov 7 · 9:30–1:00 | Schema, key tables, Athena |
-| Day 2 — Vocabulary & Data Quality | Fri, Nov 14 · 9:30–1:00 | Concept sets, DQD principles |
-| Day 3 — Cohort Definition w/ ATLAS | Fri, Nov 21 · 9:30–1:00 | Cohorts and characterization |
-| Day 4 — Data Extraction Tools | Mon, Dec 1 · 9:30–1:00 | Build analytic datasets |
-| Post-training Q&A | Fri, Dec 12 · 11:30–1:00 | Q&A, next steps |
-| Day 5 (Optional) — Treatment Pathways | Fri, Jan 9 · 9:30–1:00 | Sequences of care |
-| Day 6 (Optional) — HADES | Fri, Jan 16 · 9:30–1:00 | R-based analytics framework |
+| Feasibility First | 30 minutes | Check what the data can answer |
+| Environment walkthrough | 1 hour | Confirm access to tools and training data |
+| Days 1 to 4 | 3½ hours each | Model, vocabulary, quality, cohorts and extraction |
+| Group questions | 1 hour | Reconcile differences and review the ALS example |
+| Day 5 | 3½ hours | Treatment pathways |
+| Day 6, Part 1 | 3½ hours | Cohort diagnostics and features |
+| Day 6, Part 2 | 3½ hours | Prediction and validation |
 
 ---
 

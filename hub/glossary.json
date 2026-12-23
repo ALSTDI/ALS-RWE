@@ -1,0 +1,402 @@
+[
+  {
+    "term": "ALS",
+    "meaning": "Amyotrophic lateral sclerosis. A progressive disease that damages motor neurons, affecting abilities such as moving, speaking, swallowing and breathing.",
+    "category": "ALS and MND"
+  },
+  {
+    "term": "ALS-FTD",
+    "meaning": "ALS with frontotemporal dementia. A diagnosis of both conditions, distinct from a screening result suggesting a possible cognitive or behavioral change.",
+    "category": "ALS and MND"
+  },
+  {
+    "term": "ALSFRS-R",
+    "meaning": "Revised ALS Functional Rating Scale. Twelve items describe daily function. Complete totals range from 0 to 48, with higher scores indicating more function.",
+    "category": "Measures"
+  },
+  {
+    "term": "ARC",
+    "meaning": "ALS Research Collaborative. ALS TDI’s natural history study, which brings together information contributed over time by participants, including surveys, movement data and samples.",
+    "category": "Data sources"
+  },
+  {
+    "term": "ARC Data Commons",
+    "meaning": "A platform for researchers to explore ALS Research Collaborative data. Confirm which fields and releases are available for the proposed project.",
+    "category": "Data sources"
+  },
+  {
+    "term": "Athena",
+    "meaning": "OHDSI’s tool for looking up and obtaining standardized vocabularies. Record which release you use so others can reproduce the mapping.",
+    "category": "Standards"
+  },
+  {
+    "term": "ATLAS",
+    "meaning": "An OHDSI web application for defining concept sets, building cohorts and exploring observational data in configured research databases.",
+    "category": "Standards"
+  },
+  {
+    "term": "Biomarker",
+    "meaning": "A measurable biological characteristic. For example, researchers can study whether changes in blood creatinine track changes in function.",
+    "category": "Measures"
+  },
+  {
+    "term": "Bulbar onset",
+    "meaning": "First symptoms involving muscles used for speaking or swallowing. Studies should describe how they classify people with more than one site of onset.",
+    "category": "ALS and MND"
+  },
+  {
+    "term": "C-CDA",
+    "meaning": "Consolidated Clinical Document Architecture. A standard for exchanging clinical documents, including discharge summaries and progress notes.",
+    "category": "Standards"
+  },
+  {
+    "term": "C9orf72 repeat expansion",
+    "meaning": "An unusually long stretch of repeated DNA in the C9orf72 gene region that can be associated with ALS and FTD. Testing for this expansion requires an appropriate method.",
+    "category": "ALS and MND"
+  },
+  {
+    "term": "Case definition",
+    "meaning": "The criteria a study uses to decide who has the condition of interest. A rule based on billing codes can be tested against clinical review.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Censoring",
+    "meaning": "In time-to-event analysis, follow-up ends before the event is observed. The person contributes the time during which their status is known.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Claims",
+    "meaning": "Records submitted for payment or reimbursement. A claim can show a billed service or a prescription fill, with detail that depends on the coverage and source.",
+    "category": "Data sources"
+  },
+  {
+    "term": "Cohort",
+    "meaning": "A group of people who meet defined study criteria during a specified period.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Comparator",
+    "meaning": "The alternative treatment, care strategy or group used as the reference for a comparison.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Computable phenotype",
+    "meaning": "A rule that uses information in electronic records to identify people with a clinical characteristic, such as a recorded ALS diagnosis.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Concept set",
+    "meaning": "A named selection of coded concepts plus rules for including related terms or excluding specific ones. A study can use it to identify diagnoses or treatments.",
+    "category": "Standards"
+  },
+  {
+    "term": "Confounding",
+    "meaning": "A comparison can be distorted when a factor influences both treatment choice and outcome. Baseline breathing function is one example to investigate in ALS.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Data dictionary",
+    "meaning": "A guide to fields in a data set, including definitions, allowed values, units and missing-value conventions.",
+    "category": "Data sources"
+  },
+  {
+    "term": "Data use agreement (DUA)",
+    "meaning": "An agreement setting the conditions under which a recipient may access, use, protect and share data for an approved purpose.",
+    "category": "Data sources"
+  },
+  {
+    "term": "Delayed entry",
+    "meaning": "Also called left truncation. A study observes a person only after its time scale has begun, such as enrollment months after diagnosis.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Denominator",
+    "meaning": "The group or quantity that a fraction refers to. Always name who had an opportunity to contribute to the numerator.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Diagnostic delay",
+    "meaning": "Time from the first symptoms attributed to ALS to diagnosis. Both dates need a clear definition and a source.",
+    "category": "ALS and MND"
+  },
+  {
+    "term": "Digital measure",
+    "meaning": "A value derived from a digital device or recording, such as wrist movement over a specified period or speaking rate during a task.",
+    "category": "Measures"
+  },
+  {
+    "term": "ECAS",
+    "meaning": "Edinburgh Cognitive and Behavioural ALS Screen. A screening tool designed to assess changes in thinking and behavior in people with ALS.",
+    "category": "Measures"
+  },
+  {
+    "term": "ECTO",
+    "meaning": "Environmental Conditions, Treatments, and Exposures Ontology. A shared vocabulary for describing exposures in a consistent way.",
+    "category": "Standards"
+  },
+  {
+    "term": "EHR",
+    "meaning": "Electronic health record. A digital record of care that can include diagnoses, orders, laboratory results and notes from contributing health systems.",
+    "category": "Data sources"
+  },
+  {
+    "term": "ETL",
+    "meaning": "Extract, transform and load. The steps that move data from a source, apply documented changes and place the results into a target structure.",
+    "category": "Standards"
+  },
+  {
+    "term": "External control",
+    "meaning": "A comparison group drawn from outside the study under evaluation. Differences in eligibility, calendar time and assessment methods can affect the comparison.",
+    "category": "Study methods"
+  },
+  {
+    "term": "FHIR",
+    "meaning": "Fast Healthcare Interoperability Resources. An HL7 standard for exchanging health information as structured resources such as an Observation.",
+    "category": "Standards"
+  },
+  {
+    "term": "FTD",
+    "meaning": "Frontotemporal dementia. A group of disorders that can affect behavior, language and thinking. Some people with ALS also have FTD.",
+    "category": "ALS and MND"
+  },
+  {
+    "term": "FVC",
+    "meaning": "Forced vital capacity. The volume a person can forcefully breathe out after a full breath in. Record the test position and units.",
+    "category": "Measures"
+  },
+  {
+    "term": "GA4GH",
+    "meaning": "Global Alliance for Genomics and Health. A collaboration developing standards for responsible sharing and use of genomic and health information.",
+    "category": "Standards"
+  },
+  {
+    "term": "GIS",
+    "meaning": "Geographic information system. Software and methods for connecting data to place, such as pairing residential history with dated air pollution estimates.",
+    "category": "Study methods"
+  },
+  {
+    "term": "HPO",
+    "meaning": "Human Phenotype Ontology. Standard terms for individual clinical features such as muscle weakness or difficulty swallowing.",
+    "category": "Standards"
+  },
+  {
+    "term": "ICD-10-CM",
+    "meaning": "The US clinical modification of the International Classification of Diseases, tenth revision. It includes diagnosis codes such as G12.21 for ALS.",
+    "category": "Standards"
+  },
+  {
+    "term": "Immortal time bias",
+    "meaning": "Bias that can arise when a group gets credit for time a person had to survive before qualifying for that group.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Index date",
+    "meaning": "The event date chosen to start an analysis for each person, such as the first qualifying medication dispensing.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Informative dropout",
+    "meaning": "Loss of follow-up related to the outcome under study. Increasing weakness may make a person less able to return a questionnaire.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Limb onset",
+    "meaning": "First ALS symptoms in an arm or leg, such as difficulty gripping objects or lifting a foot.",
+    "category": "ALS and MND"
+  },
+  {
+    "term": "Linkage",
+    "meaning": "Connecting records that refer to the same person or event across sources. Assess both missed links and incorrect matches.",
+    "category": "Study methods"
+  },
+  {
+    "term": "LOINC",
+    "meaning": "A standard for identifying health measurements, tests and other observations. A code identifies what was measured. The value and unit describe the result.",
+    "category": "Standards"
+  },
+  {
+    "term": "MND",
+    "meaning": "Motor neuron disease, also spelled motor neurone disease. An umbrella term that includes ALS. Check which diagnoses a particular study includes.",
+    "category": "ALS and MND"
+  },
+  {
+    "term": "MONDO",
+    "meaning": "Mondo Disease Ontology. A resource that aligns disease names and definitions across other classifications.",
+    "category": "Standards"
+  },
+  {
+    "term": "Motor neuron",
+    "meaning": "A nerve cell that carries signals involved in controlling muscle movement.",
+    "category": "ALS and MND"
+  },
+  {
+    "term": "National ALS Registry",
+    "meaning": "A US program that combines administrative case finding with voluntary registration. People completing its optional surveys represent a subset of the registry.",
+    "category": "Data sources"
+  },
+  {
+    "term": "Natural history study",
+    "meaning": "An observational study that follows how a condition changes over time. Participants may receive treatment as part of their usual care.",
+    "category": "Data sources"
+  },
+  {
+    "term": "NIV",
+    "meaning": "Noninvasive ventilation. Breathing support delivered through an interface such as a mask. Studies can measure access, start date or hours of use.",
+    "category": "Measures"
+  },
+  {
+    "term": "NLP",
+    "meaning": "Natural language processing. Computational methods for extracting information from text, such as whether a clinical note describes a planned or completed procedure.",
+    "category": "Study methods"
+  },
+  {
+    "term": "OHDSI",
+    "meaning": "Observational Health Data Sciences and Informatics. An international research community that develops shared methods and tools for observational studies.",
+    "category": "Standards"
+  },
+  {
+    "term": "OMOP CDM",
+    "meaning": "Observational Medical Outcomes Partnership Common Data Model. A shared structure and vocabulary for analyzing health data across sources.",
+    "category": "Standards"
+  },
+  {
+    "term": "Outcome",
+    "meaning": "The result a study measures, such as change in function, hospitalization or survival over a defined period.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Patient-mediated data sharing",
+    "meaning": "A person authorizes or facilitates sharing their own records. The resulting export depends on which systems connect and which records they supply.",
+    "category": "Data sources"
+  },
+  {
+    "term": "Patient-reported outcome (PRO)",
+    "meaning": "A measure of health or function reported directly by the person experiencing it. Assistance entering the person’s own answers can be documented separately.",
+    "category": "Measures"
+  },
+  {
+    "term": "PEG",
+    "meaning": "Percutaneous endoscopic gastrostomy. A procedure to place a feeding tube into the stomach. Notes may also use PEG to refer to the tube.",
+    "category": "Measures"
+  },
+  {
+    "term": "Percent predicted",
+    "meaning": "A measured value expressed as a percentage of a reference value. Comparing results requires knowing how the reference value was calculated.",
+    "category": "Measures"
+  },
+  {
+    "term": "Phenopackets",
+    "meaning": "A GA4GH standard for describing an individual’s clinical features, timing, diagnoses and related genomic information in a structured format.",
+    "category": "Standards"
+  },
+  {
+    "term": "Phenotype",
+    "meaning": "The observable features of a condition in a person. These can include site of onset, thinking and behavior, breathing or changes in daily activities.",
+    "category": "ALS and MND"
+  },
+  {
+    "term": "PLS",
+    "meaning": "Primary lateral sclerosis. A motor neuron disease that mainly affects upper motor neurons. An ALS-specific study should state how it handles this diagnosis.",
+    "category": "ALS and MND"
+  },
+  {
+    "term": "Positive predictive value (PPV)",
+    "meaning": "Among people a rule identifies as having ALS, the proportion who have ALS according to a reference assessment.",
+    "category": "Study methods"
+  },
+  {
+    "term": "PRO-ACT",
+    "meaning": "Pooled Resource Open-Access ALS Clinical Trials. A collection of data from ALS clinical trials that reflects their eligibility rules and assessment schedules.",
+    "category": "Data sources"
+  },
+  {
+    "term": "Provenance",
+    "meaning": "The history of a record, including who supplied it, when it was collected and what transformations it underwent.",
+    "category": "Data sources"
+  },
+  {
+    "term": "Proxy report",
+    "meaning": "An assessment someone else gives on behalf of the participant. Document who provided the report and what they were asked to assess.",
+    "category": "Measures"
+  },
+  {
+    "term": "Registry Forge ALS",
+    "meaning": "An ALS TDI tool for transforming electronic health record exports into a form researchers can analyze with the OMOP Common Data Model.",
+    "category": "Data sources"
+  },
+  {
+    "term": "RWD",
+    "meaning": "Real-world data. Information about health or care routinely collected from sources such as clinical records, registries, claims and digital devices.",
+    "category": "Data sources"
+  },
+  {
+    "term": "RWE",
+    "meaning": "Real-world evidence. Findings drawn from analysis of real-world data. The FDA definition focuses on medical product use, benefits and risks.",
+    "category": "Data sources"
+  },
+  {
+    "term": "RxNorm",
+    "meaning": "A US National Library of Medicine vocabulary that gives clinical drugs consistent names and identifiers.",
+    "category": "Standards"
+  },
+  {
+    "term": "Selection bias",
+    "meaning": "Distortion that arises when who enters or remains in an analysis changes the result for the population the study intends to describe.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Sensitivity",
+    "meaning": "Among people with ALS according to a reference assessment, the proportion the study rule identifies.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Slope",
+    "meaning": "Change per unit of time. A score dropping from 40 to 34 in four months has an observed slope of −1.5 points per month over that interval.",
+    "category": "Measures"
+  },
+  {
+    "term": "SNOMED CT",
+    "meaning": "A clinical terminology for recording diagnoses, findings, procedures and other health information with shared identifiers.",
+    "category": "Standards"
+  },
+  {
+    "term": "Source code",
+    "meaning": "In a clinical data extract, the code supplied by the original system. Preserve it so the mapping to a shared concept can be checked.",
+    "category": "Standards"
+  },
+  {
+    "term": "Specificity",
+    "meaning": "Among people without ALS according to a reference assessment, the proportion the study rule correctly leaves out.",
+    "category": "Study methods"
+  },
+  {
+    "term": "Standard concept",
+    "meaning": "A concept designated in the OMOP vocabularies for consistent representation across data sources.",
+    "category": "Standards"
+  },
+  {
+    "term": "STARDUSTT",
+    "meaning": "A framework for preparing teams to use OMOP. It covers data security, technical readiness, clinical participation, databases, quality, version control, vocabularies, training and communication.",
+    "category": "Standards"
+  },
+  {
+    "term": "Symptom onset",
+    "meaning": "When a person first experienced symptoms attributed to the disease. The date may be an estimate recorded long after symptoms started.",
+    "category": "ALS and MND"
+  },
+  {
+    "term": "Target trial emulation",
+    "meaning": "A design that specifies the randomized trial researchers would like to conduct and uses observational data to approximate its protocol.",
+    "category": "Study methods"
+  },
+  {
+    "term": "UCUM",
+    "meaning": "Unified Code for Units of Measure. A standard way to represent measurement units so software can interpret them consistently.",
+    "category": "Standards"
+  },
+  {
+    "term": "VUS",
+    "meaning": "Variant of uncertain significance. A genetic change for which current evidence cannot establish whether it contributes to disease.",
+    "category": "ALS and MND"
+  }
+]

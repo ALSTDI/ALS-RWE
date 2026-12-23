@@ -3,7 +3,7 @@
 **A 30-minute exemplar for researchers new to OMOP/OHDSI.** It takes the position of a researcher who has a real question but does not yet know who to contact, what to ask, or whether the data can answer it, and walks from zero to a defensible go/no-go decision using the public ATLAS demo.
 
 !!! note "About the running example"
-    The running example is the [ALS use case](../als-use-case.md) used across this program: motor neuron disease, riluzole, and the ALSFRS-R. The **workflow is disease-agnostic**; the steps, checks, and tools are the same for any condition. The original version of this module, built around a pregnancy question for the JHU OHDSI MCH Fellowship, is kept in the maternal and child health edition of the curriculum.
+    The running example is the [ALS use case](../als-use-case.md) used across this program: motor neuron disease, riluzole, and the ALSFRS-R. Start with all eligible people and count how many have a usable functional score at follow-up. Discuss why other participants may be missing a measurement.
 
 [Start the walkthrough :material-arrow-right:](04-atlas-feasibility-walkthrough.md){ .md-button .md-button--primary }
 [Jump to the go/no-go checklist :material-checkbox-multiple-marked:](06-feasibility-checklist.md){ .md-button }
@@ -22,7 +22,7 @@
 
 The daily curriculum (Days 1–6) teaches you to build. This module teaches you to check first. Feasibility assessment is cheap; running a study on the wrong data is expensive. The aim is to learn that a question cannot be answered before a protocol is written, not after.
 
-The ALSFRS-R makes the lesson concrete. The scale has LOINC codes, so a vocabulary search finds it at every site. At many sites the scores are written in clinic notes and never reach a structured table, so a count of records finds few or none. A cohort that requires a structured ALSFRS-R score can collapse to nothing while every concept in it exists.
+The ALSFRS-R makes the lesson concrete. Check the LOINC codes against the vocabulary release installed at each site. At many sites the scores are written in clinic notes and never reach a structured table, so a count of records finds few or none. A cohort that requires a structured ALSFRS-R score can collapse to nothing while every concept in it exists.
 
 ## The running example
 
