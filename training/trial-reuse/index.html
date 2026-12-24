@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-route="training/trial-reuse/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace an ALS trial outcome through CDISC files | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/training/trial-reuse/">
+<link rel="icon" href="../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="trace-an-als-trial-outcome-through-cdisc-files">Trace an ALS trial outcome through CDISC files</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>An ALS trial and a registry both list a week 24 ALSFRS-R score. Before proposing an external comparison, establish which scores were observed and which were derived.</p>
+<h2 id="inventory-the-trial-package">Inventory the trial package</h2>
+<p>Look for the protocol, statistical analysis plan, annotated case report form, data dictionary, reviewer guides and Define-XML metadata. Some releases include CDISC Study Data Tabulation Model (SDTM) files and Analysis Data Model (ADaM) files. Others use custom tables. Inventory what the release actually contains and check its permitted uses before planning a conversion.</p>
+<h2 id="follow-one-score-back-to-its-source">Follow one score back to its source</h2>
+<p>In a CDISC package, check the SDTM questionnaires domain (QS) for item results if the study stored them there. Find the analysis population in the subject-level ADaM file (ADSL) and the outcome in the documented analysis table. Use study and subject identifiers, questionnaire version, item, actual assessment date, visit window and derivation flags to reconcile one total. Look for imputation, replacement visits and changes to baseline rules.</p>
+<h2 id="decide-whether-the-comparison-is-defensible">Decide whether the comparison is defensible</h2>
+<p>Before mapping to OMOP, retain original variables, record identifiers and derivations in a crosswalk. Preserve observed items separately from imputed analysis values. Reproduce the trial counts before applying common rules. Compare eligibility, onset duration, baseline function, visit windows, care era and handling of death. If the groups lack overlap, report feasibility and explain why an effect estimate would be unreliable.</p>
+<h2 id="practice">Practice</h2>
+<p>A fictional trial analysis includes 90 week 24 totals among 100 eligible people. Fifteen totals were carried forward from prior visits. A registry has 60 observed totals among 100 eligible people. All actual week 24 assessments meet the same window. What observed coverage can you compare?</p>
+<p>The trial has 75 observed totals among 100 eligible people (75%). The registry has 60 of 100 (60%). Keep the 15 carried-forward values identified for reproducing the trial analysis. These percentages describe coverage and cannot establish a treatment effect.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../assets/hub/data.js?v=records1"></script>
+<script src="../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../assets/hub/research.js?v=records1"></script>
+<script src="../../assets/hub/app.js?v=methods4"></script>
+</body></html>

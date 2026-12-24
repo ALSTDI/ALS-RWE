@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/common_artifacts/environment-checklist-template/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environment Checklist Template | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/common_artifacts/environment-checklist-template/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="environment-checklist-template">Environment Checklist Template</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<blockquote>
+<p><strong>Trainers:</strong> Copy this page into a shared document (Google Doc, Word, or Markdown file) and distribute to participants before Module 0. Ask participants to complete it at least 48 hours before Day 1 and send any blockers to the site support contact. Never include credentials, connection strings or patient information.</p>
+</blockquote>
+<hr />
+<h2 id="participant-information">Participant Information</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Name</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Institution / Site</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Role</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Cohort / Session</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Date completed</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Support contact</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="section-1-browser-based-tools-no-installation-required">Section 1 · Browser-Based Tools (No Installation Required)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Tool</th>
+<th style="text-align: left;">What to Verify</th>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1.1</td>
+<td style="text-align: left;"><strong>Athena</strong></td>
+<td style="text-align: left;">Open <a href="https://athena.ohdsi.org">athena.ohdsi.org</a> and search for "riluzole" — do results appear?</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">1.2</td>
+<td style="text-align: left;"><strong>ATLAS</strong></td>
+<td style="text-align: left;">Log in to your site's ATLAS instance · Create and delete a throwaway concept set</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked</td>
+<td style="text-align: left;">ATLAS URL:</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.3</td>
+<td style="text-align: left;"><strong>Atlas: cohort export</strong></td>
+<td style="text-align: left;">Open any existing cohort definition and confirm the Export tab shows both JSON and SQL</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">1.4</td>
+<td style="text-align: left;"><strong>GitHub</strong></td>
+<td style="text-align: left;">Open <a href="https://github.com/ALSTDI/ALS-RWE">github.com/ALSTDI/ALS-RWE</a> and confirm you can view files</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="section-2-database-access-cdm">Section 2 · Database Access (CDM)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">What to Verify</th>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2.1</td>
+<td style="text-align: left;"><strong>Warehouse access</strong></td>
+<td style="text-align: left;">Your site's warehouse (Databricks / Snowflake / Postgres / other) is reachable from your machine</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked</td>
+<td style="text-align: left;">Warehouse type:</td>
+</tr>
+<tr>
+<td style="text-align: left;">2.2</td>
+<td style="text-align: left;"><strong>SQL Client</strong></td>
+<td style="text-align: left;">Open your SQL client (Databricks notebook / DBeaver / other) and connect</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked</td>
+<td style="text-align: left;">Client used:</td>
+</tr>
+<tr>
+<td style="text-align: left;">2.3</td>
+<td style="text-align: left;"><strong>CDM read access</strong></td>
+<td style="text-align: left;">Run: <code>SELECT COUNT(*) FROM cdm.person;</code> using a confirmed synthetic training schema</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked</td>
+<td style="text-align: left;">CDM schema:</td>
+</tr>
+<tr>
+<td style="text-align: left;">2.4</td>
+<td style="text-align: left;"><strong>Vocabulary tables</strong></td>
+<td style="text-align: left;">Run: <code>SELECT COUNT(*) FROM cdm.concept;</code> using your vocabulary schema</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">2.5</td>
+<td style="text-align: left;"><strong>Results schema write access</strong></td>
+<td style="text-align: left;">Verify that ATLAS can generate cohorts. Request a separate writable training schema only for direct generation in SQL or R.</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked</td>
+<td style="text-align: left;">Results schema:</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="section-3-local-software">Section 3 · Local Software</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Tool</th>
+<th style="text-align: left;">What to Verify</th>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3.1</td>
+<td style="text-align: left;"><strong>Git</strong></td>
+<td style="text-align: left;">Run <code>git --version</code> in a terminal — does it return a version number?</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked</td>
+<td style="text-align: left;">Version:</td>
+</tr>
+<tr>
+<td style="text-align: left;">3.2</td>
+<td style="text-align: left;"><strong>GitHub auth</strong></td>
+<td style="text-align: left;"><code>git clone [repo URL]</code> completes without auth errors</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">3.3</td>
+<td style="text-align: left;"><strong>Text editor / IDE</strong></td>
+<td style="text-align: left;">VS Code, RStudio, or preferred editor opens and displays Markdown files</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked</td>
+<td style="text-align: left;">IDE used:</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="section-4-r-hades-required-for-day-6-optional">Section 4 · R / HADES (Required for Day 6 Optional)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Tool</th>
+<th style="text-align: left;">What to Verify</th>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">4.1</td>
+<td style="text-align: left;"><strong>R version</strong></td>
+<td style="text-align: left;"><code>R.version$version.string</code> returns the version approved for the exercise. Compare it with the <a href="https://ohdsi.github.io/Hades/rSetup.html">HADES setup guide</a>.</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked · ☐ Not needed</td>
+<td style="text-align: left;">Version:</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.2</td>
+<td style="text-align: left;"><strong>RStudio or Posit Workbench</strong></td>
+<td style="text-align: left;">Opens and console is functional</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked · ☐ Not needed</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">4.3</td>
+<td style="text-align: left;"><strong>Java</strong></td>
+<td style="text-align: left;"><code>system("java -version")</code> in RStudio returns a version</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked · ☐ Not needed</td>
+<td style="text-align: left;">Version:</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.4</td>
+<td style="text-align: left;"><strong>DatabaseConnector</strong></td>
+<td style="text-align: left;"><code>library(DatabaseConnector)</code> loads without error</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked · ☐ Not needed</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">4.5</td>
+<td style="text-align: left;"><strong>HADES (core)</strong></td>
+<td style="text-align: left;"><code>library(CohortDiagnostics)</code> and <code>library(FeatureExtraction)</code> load without error</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked · ☐ Not needed</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">4.6</td>
+<td style="text-align: left;"><strong>JDBC Driver</strong></td>
+<td style="text-align: left;">Connection profile resolves with <code>createConnectionDetails(...)</code></td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked · ☐ Not needed</td>
+<td style="text-align: left;">Driver path:</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.7</td>
+<td style="text-align: left;"><strong>GitHub token</strong></td>
+<td style="text-align: left;">If needed for installation, verify authentication privately. Record only pass or blocked.</td>
+<td style="text-align: left;">☐ Pass · ☐ Blocked · ☐ Not needed</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="section-5-extraction-method-site-specific-day-4">Section 5 · Extraction Method (Site Specific, Day 4)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">What to Verify</th>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">5.1</td>
+<td style="text-align: left;"><strong>Extraction method</strong></td>
+<td style="text-align: left;">Identify your site's extraction path: exported Atlas SQL / local pipeline</td>
+<td style="text-align: left;">☐ Confirmed</td>
+<td style="text-align: left;">Method:</td>
+</tr>
+<tr>
+<td style="text-align: left;">5.2</td>
+<td style="text-align: left;"><strong>Output location</strong></td>
+<td style="text-align: left;">Confirm where extracts are written (path, bucket, or schema)</td>
+<td style="text-align: left;">☐ Confirmed</td>
+<td style="text-align: left;">Output path:</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="blockers-complete-before-day-1">Blockers (Complete Before Day 1)</h2>
+<p>List any items marked <strong>Blocked</strong> above and the action you have taken:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Blocked Item</th>
+<th style="text-align: left;">Action Taken / Notes</th>
+<th style="text-align: left;">Resolved?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">☐ Yes · ☐ No</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">☐ Yes · ☐ No</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">☐ Yes · ☐ No</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="trainer-use-readiness-summary">Trainer Use: Readiness Summary</h2>
+<blockquote>
+<p>Fill this in after collecting completed checklists from participants.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Participant</th>
+<th style="text-align: left;">ATLAS</th>
+<th style="text-align: left;">CDM SQL</th>
+<th style="text-align: left;">GitHub</th>
+<th style="text-align: left;">R/HADES</th>
+<th style="text-align: left;">Ready for Day 1?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p>See also: <a href="../environment-setup-handout/">Environment Setup Handout</a> · <a href="../../modules/00-environment-walkthrough/">Environment Setup Module</a></p>
+</blockquote></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

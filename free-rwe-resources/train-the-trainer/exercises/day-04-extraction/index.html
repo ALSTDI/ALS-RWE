@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/exercises/day-04-extraction/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercises · Day 4 — Data Extraction (Adapt to Your Site) | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/exercises/day-04-extraction/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="exercises-day-4-data-extraction-adapt-to-your-site">Exercises · Day 4 — Data Extraction (Adapt to Your Site)</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<div class="admonition info">
+<p class="admonition-title">This lab is a template</p>
+<p>Because extraction differs by institution, this lab is written as a fill-in
+framework rather than fixed steps. Replace the bracketed parts with your
+site's tools. See the <a href="../../modules/day-04-extraction/">Day 4 module</a> for the
+general workflow and the site setup table.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Setup and extraction are site specific</p>
+<p>These steps assume you have a generated cohort from Day 3 and read access to
+your synthetic training CDM. The method (ATLAS-exported SQL or a local pipeline) and
+the client (Databricks, DBeaver, Snowflake, Postgres, BigQuery, SQL Server,
+other) are whatever your site uses. Not everyone uses Databricks.</p>
+</div>
+<hr />
+<h2 id="step-1-pick-a-cohort">Step 1: Pick a cohort</h2>
+<p>Use the new-user riluzole cohort generated in Day 3 (or another cohort generated
+from synthetic training records). Record its <code>cohort_definition_id</code>.</p>
+<h2 id="step-2-extract-using-your-sites-method">Step 2: Extract using your site's method</h2>
+<p>Choose the path that matches your site:</p>
+<ul>
+<li><strong>SQL:</strong> use the generated cohort as the starting table for a separate extraction query. An ATLAS cohort generation script alone returns membership and dates, without the detailed clinical events.</li>
+<li><strong>Local pipeline:</strong> request a synthetic training extract using the practice workflow.</li>
+</ul>
+<p>Pull, at minimum, the cohort's drug exposures and condition occurrences within a
+defined window around cohort entry.</p>
+<h2 id="step-3-validate-the-count">Step 3: Validate the count</h2>
+<p>Independently re-count the cohort size and compare it to what ATLAS reported when
+the cohort was generated:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">-- Adjust schema and client to your site</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">subject_id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">persons</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">results</span><span class="p">.</span><span class="n">cohort</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">cohort_definition_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">your_cohort_id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Write down both numbers. Matching totals are one check. Compare membership, index dates, rows per person and event windows inside the approved environment. A person with no matching condition in the selected window may legitimately have no event rows.</p>
+<p>For the ALS example, count qualifying ALSFRS-R totals by person and index date first. Left join that summary to cohort entries to retain people without follow-up scores. Summarize medications separately before joining to avoid multiplying rows.</p>
+<h2 id="step-4-reconcile-if-numbers-disagree">Step 4: Reconcile (if numbers disagree)</h2>
+<ul>
+<li>Same CDM and vocabulary version in both places?</li>
+<li>Did a join silently drop unmapped records (concept_id 0)?</li>
+<li>Was a time window applied in one query but not the other?</li>
+<li>Did you extract from the same results schema the cohort was generated into?</li>
+</ul>
+<hr />
+<h2 id="homework">Homework</h2>
+<ul>
+<li>Document your site's extraction path in two or three sentences so a new team
+  member could reproduce it.</li>
+<li>Extract one additional domain (for example measurements) and validate a count.</li>
+</ul>
+<h2 id="instructor-notes">Instructor notes</h2>
+<details>
+<summary>Show facilitation notes</summary>
+
+- Before the session, fill in the site setup table in the Day 4 module so the
+  group is working from your real tools, not generic examples.
+- The learning objective is reconciliation, not a specific tool. Have each
+  participant state their warehouse and client out loud so the group sees how
+  much the environment varies while the logic stays the same.
+- If participants are on different stacks, pair them so they compare how the
+  same cohort extracts differently in each.
+</details></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

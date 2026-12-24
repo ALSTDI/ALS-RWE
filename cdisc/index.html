@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-root="../" data-route="cdisc/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDISC to OMOP for ALS trials | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/cdisc/">
+<link rel="icon" href="../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../assets/lab/lab.css">
+<link rel="stylesheet" href="../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="cdisc-to-omop-for-als-trials">CDISC to OMOP for ALS trials</h1>
+<p>Which parts of a trial can a research team reuse alongside a registry or health record? Start with the clinical fact you need to compare. An ALSFRS-R assessment, its assigned analysis week and an imputed change score can refer to the same visit and answer three different questions.</p>
+<p>Use this reference to plan an extraction, transformation and load (ETL) into the <strong>OMOP Common Data Model v5.4</strong>. The mappings below are candidates for review. A study’s metadata, protocol and vocabulary release determine what the team can safely represent.</p>
+<h2 id="build-a-conversion-plan">Build a conversion plan</h2>
+<p>Choose the files in a single release. Download a mapping worksheet for review and starter code for a first pass through the source tables. This tool uses field names only. It does not accept trial files, connect to a database or generate a validated OMOP load.</p>
+<div id="cdisc-plan"></div>
+
+<h2 id="identify-the-source-package">Identify the source package</h2>
+<ol>
+<li><strong>Confirm what was delivered.</strong> Request the data transfer specification, protocol and amendments, annotated case report forms, statistical analysis plan, reviewer guides and access conditions. Inventory each file by study, release, version and row count. Check whether dates are shifted, treatments masked or study identifiers pooled.</li>
+<li><strong>Read tabulations and analyses separately.</strong> CDISC’s Study Data Tabulation Model (SDTM) organizes trial observations. The Analysis Data Model (ADaM) describes data prepared for analysis. Read the <code>define.xml</code> that belongs to each folder. Look for variable labels, value-level metadata, controlled terms, origins and derivations.</li>
+<li><strong>Preserve the originals.</strong> SAS transport files often end in <code>.xpt</code>. Inspect the file version, encoding, labels, numeric formats, missing-value conventions and identifier lengths. Import identifiers as text. Compare imported rows, blank values and code frequencies with the source inventory before joining files.</li>
+<li><strong>Record the unit of each row.</strong> One row may describe a person, test, question, drug interval or analysis parameter. Confirm the actual keys in the metadata. A pooled ALS trial extract may use a different structure even if the original trials used CDISC.</li>
+</ol>
+<p>Read the <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC implementation guides</a>, <a href="https://www.cdisc.org/standards/data-exchange/define-xml">Define-XML specification</a>, <a href="https://www.cdisc.org/standards/terminology/controlled-terminology">controlled terminology</a> and <a href="https://www.cdisc.org/standards/foundational/adam/primer">ADaM traceability overview</a>.</p>
+<h2 id="crosswalk-by-clinical-fact">Crosswalk by clinical fact</h2>
+<p>A domain name is a starting point. Select OMOP tables by the meaning and domain of each standard concept. Keep trial-specific structures in documented companion tables when the common model cannot express a distinction. These companion tables are local design choices outside the OMOP specification.</p>
+<h3 id="people-visits-and-time-under-observation">People, visits and time under observation</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Candidate destination</th>
+<th>Decision to document</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DM · Demographics</td>
+<td><code>PERSON</code> plus trial participation</td>
+<td>Assign an internal <code>person_id</code> using an approved identity crosswalk. Keep study, site, planned arm and actual arm distinct. OMOP v5.4 requires a birth year. If absent, follow the PERSON conventions and account for exclusions.</td>
+</tr>
+<tr>
+<td>SV · Subject visits</td>
+<td><code>VISIT_OCCURRENCE</code> when a qualifying encounter is documented</td>
+<td>Separate actual start and end times from scheduled visit names. An assessment uploaded from home may have no associated clinical encounter.</td>
+</tr>
+<tr>
+<td>TA, TE, TV and SE · Arms, elements, visits and subject elements</td>
+<td>Trial design and participation tables</td>
+<td>Retain sequence, epoch and crossover. Compare each person’s observed periods with the planned schedule before constructing exposure intervals.</td>
+</tr>
+<tr>
+<td>DS and DM · Disposition and death information</td>
+<td>Follow-up table, <code>DEATH</code> for supported deaths</td>
+<td>Separate treatment discontinuation, withdrawal, loss to follow-up and confirmed death. Reconcile competing dates with the study documentation.</td>
+</tr>
+<tr>
+<td>Documented follow-up across domains</td>
+<td><code>OBSERVATION_PERIOD</code> under a justified coverage rule</td>
+<td>Describe which events could be captured and when. Enrollment through closeout does not guarantee complete capture of hospitalizations outside the trial.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="measurements-and-clinical-outcomes">Measurements and clinical outcomes</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Candidate destination</th>
+<th>ALS-specific check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QS, FT or RS · Questionnaires, functional tests or clinical classifications</td>
+<td><code>MEASUREMENT</code> or <code>OBSERVATION</code> by concept</td>
+<td>Verify the instrument, version, administration method, item, total and respondent. Check the actual assessment domain in the metadata.</td>
+</tr>
+<tr>
+<td>LB · Laboratory results</td>
+<td><code>MEASUREMENT</code></td>
+<td>For neurofilament light, record serum versus plasma, assay platform, lower limit and units. Preserve below-limit results and their operators.</td>
+</tr>
+<tr>
+<td>VS or a documented respiratory test domain</td>
+<td><code>MEASUREMENT</code></td>
+<td>Keep forced and slow vital capacity distinct. Map liters and percent predicted separately. Capture posture and reference equation where available.</td>
+</tr>
+<tr>
+<td>MH and AE · Medical history and adverse events</td>
+<td><code>CONDITION_OCCURRENCE</code> or other concept-appropriate table, with event details retained</td>
+<td>Separate a past diagnosis from an incident event. Preserve onset, seriousness, severity, outcome and attribution. An adverse event alone does not establish a causal relationship.</td>
+</tr>
+<tr>
+<td>PR · Procedures</td>
+<td><code>PROCEDURE_OCCURRENCE</code> when performed</td>
+<td>Distinguish an order or discussion of gastrostomy from placement, and placement from later use.</td>
+</tr>
+<tr>
+<td>EX, EC and CM · Exposure, exposure as collected and concomitant medications</td>
+<td><code>DRUG_EXPOSURE</code> for supported drug facts</td>
+<td>Reconcile collected and standardized records. Verify ingredient, route, dose, breaks and interval boundaries. Retain placebo, masking and assignment in the study layer.</td>
+</tr>
+<tr>
+<td>Device records and related assessments</td>
+<td><code>DEVICE_EXPOSURE</code> for documented device exposure, <code>MEASUREMENT</code> for appropriate results</td>
+<td>Distinguish delivery, use and measured hours of noninvasive ventilation. Preserve device settings and source provenance.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analysis-and-relationships">Analysis and relationships</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Preserve separately</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADSL · Subject-level analysis data</td>
+<td>Randomization, populations, treatment variables, censoring rules</td>
+<td>Eligibility for an analysis can differ from enrollment.</td>
+</tr>
+<tr>
+<td>ADaM analysis parameters</td>
+<td><code>PARAMCD</code>, <code>AVAL</code> or <code>AVALC</code>, <code>BASE</code>, <code>CHG</code>, <code>AVISIT</code>, record selection and derivation flags where supplied</td>
+<td>An imputed score or analysis-window assignment must remain distinguishable from a directly observed result.</td>
+</tr>
+<tr>
+<td>SUPP-- and RELREC</td>
+<td>Parent keys, supplemental qualifiers and relationship groups</td>
+<td>Joining on a person alone can attach one qualifier to every visit. Track the specific target records and retain the relationship type.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="trace-an-als-outcome">Trace an ALS outcome</h2>
+<details>
+<summary>ALSFRS-R from item to analysis endpoint</summary>
+<p>Identify the revised instrument in the study’s assessment metadata. If it appears in QS, inspect <code>QSCAT</code>, <code>QSTESTCD</code>, <code>QSORRES</code>, <code>QSSTRESN</code>, <code>QSDTC</code> and status fields where supplied. Check the original response, score, assessment mode and any supplemental qualifier. Distinguish a skipped item from a scored response.</p>
+<p>Keep item results, collected totals and recomputed totals distinguishable. Document how the study selects alternative feeding-related items and handles incomplete forms. Verify the permitted scoring algorithm and scale version before calculating a total.</p>
+<p>Trace the analysis parameter back to its assessment using the specified source variables, such as <code>SRCDOM</code>, <code>SRCVAR</code> and <code>SRCSEQ</code> where available. For derived records, follow the analysis plan through every contributing record. Compare baseline selection, window assignment, visit priority and missing-data rules before interpreting change.</p>
+<p><a href="https://www.cdisc.org/standards/foundational/qrs">CDISC guidance on questionnaires, ratings and scales</a></p>
+</details>
+<details>
+<summary>Laboratory results from LB to MEASUREMENT</summary>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>OMOP v5.4 target or retained metadata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LBTESTCD</code>, <code>LBTEST</code>, <code>LBSPEC</code>, <code>LBMETHOD</code> and a verified code such as <code>LBLOINC</code></td>
+<td>Resolve the standard <code>measurement_concept_id</code>. Retain the test identifier in <code>measurement_source_value</code> and the source concept when available.</td>
+</tr>
+<tr>
+<td><code>LBDTC</code></td>
+<td>Parse the specimen collection date and time into <code>measurement_date</code> and <code>measurement_datetime</code> when supported. Keep the original precision.</td>
+</tr>
+<tr>
+<td><code>LBORRES</code> and <code>LBORRESU</code></td>
+<td>Preserve the original result and units in <code>value_source_value</code> and <code>unit_source_value</code> within field limits. Retain the full source in staging.</td>
+</tr>
+<tr>
+<td><code>LBSTRESN</code>, <code>LBSTRESC</code> and <code>LBSTRESU</code></td>
+<td>Validate the standardized result against the source. Use <code>value_as_number</code> or <code>value_as_concept_id</code> as appropriate. Resolve <code>unit_concept_id</code> for the value actually loaded. Preserve comparators through <code>operator_concept_id</code> where supported.</td>
+</tr>
+<tr>
+<td><code>LBSTAT</code> and <code>LBREASND</code></td>
+<td>Preserve noncompletion and reason in the source audit. A test marked “not done” supplies no measured result.</td>
+</tr>
+</tbody>
+</table>
+<p>Select a valid <code>measurement_type_concept_id</code> for the source provenance. Link the person, supported encounter and original source row. Test unit conversions, censored values and duplicated samples independently.</p>
+</details>
+<details>
+<summary>Relative study days, incomplete dates and visits</summary>
+<p>Under the conventional SDTM rule, the subject reference start date (<code>RFSTDTC</code>) is day 1. The preceding day is −1. There is no day zero. Use the actual dates for duration calculations and verify whether the reference start is randomization, treatment initiation or another milestone.</p>
+<p>Where only study day survives, retain that relative time axis. Keep incomplete dates and precision flags in a companion table when a required date cannot be supported. Avoid manufacturing calendar dates from a visit label. Review date-shifting rules before linking sources.</p>
+<p><a href="https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-3/html">SDTMIG v3.3, section 4.4.4</a></p>
+</details>
+<h2 id="review-terminology-mappings">Review terminology mappings</h2>
+<p>Use a fixed <a href="https://athena.ohdsi.org/">OHDSI vocabulary release</a> and check the source dictionary version and permissions. These are search directions. A match on a display name does not establish equivalence.</p>
+<table>
+<thead>
+<tr>
+<th>Source terminology</th>
+<th>Candidate target</th>
+<th>Review before accepting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MedDRA event or history code</td>
+<td>Standard clinical concept, often SNOMED CT</td>
+<td>Confirm the coding level and source term. Check mapping coverage, multiple targets and target domain. Preserve safety coding for reporting.</td>
+</tr>
+<tr>
+<td>WHODrug or a sponsor product code</td>
+<td>RxNorm or RxNorm Extension</td>
+<td>Verify ingredients, strength, dose form and country-specific product. Retain the original product when only the ingredient can be supported. Keep masked products unresolved.</td>
+</tr>
+<tr>
+<td>LB test code or local assay name</td>
+<td>LOINC</td>
+<td>Confirm analyte, specimen, property, timing, scale and method. A local abbreviation can cover several different tests.</td>
+</tr>
+<tr>
+<td>Original and standardized units</td>
+<td>UCUM unit concepts where applicable</td>
+<td>Match the unit to the loaded result and document the conversion. Preserve the original precision and unit text.</td>
+</tr>
+<tr>
+<td>ALSFRS-R item or response code</td>
+<td>Instrument-specific question and answer concepts when available</td>
+<td>Review the scale version and each response meaning separately. Keep unmapped items and local scoring rules visible in the audit.</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://ohdsi.github.io/BookOfOhdsi-2ndEdition/representation/vocabularies.html">OHDSI vocabulary guide</a> describes concept roles and relationships. Check active <code>Maps to</code> and, where applicable, <code>Maps to value</code> relationships. Retain distinct mappings for the question and the answer.</p>
+<h2 id="preserve-identity-and-provenance">Preserve identity and provenance</h2>
+<ul>
+<li><strong>Study keys.</strong> Retain source system, study, release and <code>USUBJID</code> in the restricted crosswalk. Verify whether keys persist across releases. Reuse an internal identifier only when the linkage is supported. A site-local <code>SUBJID</code> can recur.</li>
+<li><strong>Source rows.</strong> Record the domain, row identifier such as <code>LBSEQ</code>, file and release. For <code>SUPP--</code>, interpret <code>RDOMAIN</code>, <code>IDVAR</code> and <code>IDVARVAL</code> with study and person keys. Inspect group-level qualifiers and repeated <code>QNAM</code> values before pivoting. Use <code>RELID</code> and the documented relationship keys within RELREC.</li>
+<li><strong>Vocabulary decisions.</strong> Pin the vocabulary version. Review source codes, their vocabulary, active standard targets, domain, validity and any one-to-many mappings. Follow the <a href="https://ohdsi.github.io/CommonDataModel/dataModelConventions.html">OHDSI conventions</a> for concept ID zero and null values. A numeric result of zero has a different meaning.</li>
+<li><strong>Audit trail.</strong> Store source keys, transformation rule, version, target table and row ID, exception reason and reviewer. A single observation can have multiple target rows. Keep clinical facts separate from the log of how they were transformed.</li>
+</ul>
+<h2 id="verify-before-pooling">Verify before pooling</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Evidence to retain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coverage</td>
+<td>Counts of people, visits and source rows by study, arm, site and release. Reconcile loaded, deferred, combined and excluded rows.</td>
+</tr>
+<tr>
+<td>Clinical meaning</td>
+<td>Review mappings for common and consequential low-frequency terms. Quantify unmapped and ambiguous values, unit failures and lost precision.</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>Inspect duplicate visits, intervals, crossovers, events after death and missing end dates. Compare relative days with calendar dates wherever both exist.</td>
+</tr>
+<tr>
+<td>Endpoint reproduction</td>
+<td>Reconstruct one analysis population and one endpoint using the original analysis rules. Document differences in denominator, observation window and imputation.</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>Record the ETL version, model and vocabulary versions, reviewer decisions and unresolved limitations. Re-run checks after each refresh.</td>
+</tr>
+</tbody>
+</table>
+<p>Use the <a href="https://ohdsi.github.io/CommonDataModel/cdm54.html">OMOP v5.4 table specification</a> and <a href="https://ohdsi.github.io/DataQualityDashboard/">OHDSI Data Quality Dashboard</a> alongside trial-specific reconciliation. A successful conversion alone cannot establish that an observational cohort can serve as an external comparator.</p>
+<p><a href="../trial-data/">Compare trial and observational data</a> · <a href="../training/trial-reuse/">Trial reuse lesson</a></p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../assets/hub/data.js?v=records1"></script>
+<script src="../assets/hub/tools.js?v=methods4"></script>
+<script src="../assets/hub/filelab.js?v=course3"></script>
+<script src="../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../assets/hub/venues.js?v=methods4"></script>
+<script src="../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../assets/hub/precedents.js?v=records1"></script>
+<script src="../assets/hub/review.js?v=arc-study1"></script>
+<script src="../assets/hub/teaching.js?v=records1"></script>
+<script src="../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../assets/hub/research.js?v=records1"></script>
+<script src="../assets/hub/app.js?v=methods4"></script>
+</body></html>

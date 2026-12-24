@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/modules/00-environment-walkthrough/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 0 · Environment Setup and Access | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/modules/00-environment-walkthrough/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="module-0-environment-setup-and-access">Module 0 · Environment Setup and Access</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<div class="admonition info">
+<p class="admonition-title">White-Label Program</p>
+<p>This module is designed for <strong>Train-the-Trainer programs</strong> built around the OHDSI ecosystem.<br />
+It intentionally avoids site-specific branding so it can be <strong>cloned and customized</strong> by any institution or trainer team.<br />
+Replace placeholders and add links for your local environment as needed.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Setup and extraction are site specific</p>
+<p>There is no single correct environment. Institutions differ in their data warehouse, SQL client, and extraction tooling. These materials use Databricks and DBeaver as examples, but not everyone uses Databricks. Your site may use Snowflake, Postgres, BigQuery, SQL Server, Posit Workbench, or another stack. Versions, SQL dialects, local mappings and access permissions vary. See the <a href="../../common_artifacts/environment-setup-handout/">Environment Setup Handout</a> for the participant quick guide.</p>
+</div>
+<hr />
+<h2 id="overview">Overview</h2>
+<p>This module ensures all participants have <strong>functional access</strong> to the systems, tools, and data sources required before the start of Day 1.<br />
+Each participant should complete the environment checklist and verify all access points work correctly.</p>
+<hr />
+<h2 id="objectives">Objectives</h2>
+<p>By the end of this module, participants will be able to:</p>
+<ol>
+<li>Access all required tools and environments (ATLAS and the CDM database).</li>
+<li>Verify permissions for data connections and tool execution.</li>
+<li>Install and test required local software (R, RStudio, Git, SQL client).</li>
+<li>Document readiness using the provided <strong>Environment Checklist Template</strong>.</li>
+</ol>
+<hr />
+<h2 id="systems-tools-setup">Systems &amp; Tools Setup</h2>
+<h3 id="atlas"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.19 14.19 6 18l3.81-8.19L18 6m-6-4A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 8.9a1.1 1.1 0 0 0-1.1 1.1 1.1 1.1 0 0 0 1.1 1.1 1.1 1.1 0 0 0 1.1-1.1 1.1 1.1 0 0 0-1.1-1.1"/></svg></span> ATLAS</h3>
+<ul>
+<li>Confirm <strong>login credentials</strong> and ability to create/edit cohorts.</li>
+<li>Test saving and exporting a cohort definition (JSON).</li>
+<li>Verify cohort characterization jobs can run successfully.</li>
+</ul>
+<h3 id="omop-cdm-access"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7s3.58 4 8 4 8-1.79 8-4-3.58-4-8-4M4 9v3c0 2.21 3.58 4 8 4s8-1.79 8-4V9c0 2.21-3.58 4-8 4s-8-1.79-8-4m0 5v3c0 2.21 3.58 4 8 4s8-1.79 8-4v-3c0 2.21-3.58 4-8 4s-8-1.79-8-4"/></svg></span> OMOP CDM Access</h3>
+<ul>
+<li>Confirm <strong>read access</strong> to a training CDM populated exclusively with synthetic records.</li>
+<li>Ensure network permissions and ODBC/connection strings are functional.</li>
+<li>Optional: Run <code>SELECT COUNT(*) FROM person;</code> in the approved training schema.</li>
+</ul>
+<h3 id="hades-environment-optional-day-6-track"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 21H2V3h2v16h2v-9h4v9h2V6h4v13h2v-5h4z"/></svg></span> HADES Environment (Optional — Day 6 Track)</h3>
+<ul>
+<li>Verify R, RStudio (or Posit Workbench), Java, and (on Windows) RTools. The <a href="https://ohdsi.github.io/Hades/rSetup.html">HADES R setup guide</a> names the R version the packages are tested against.</li>
+<li>For a full GitHub installation, follow the setup guide and your site’s credential policy. Keep tokens out of scripts, shared files, logs and screenshots.</li>
+<li>Confirm ability to install and load OHDSI packages:</li>
+</ul>
+<div class="language-r highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">install.packages</span><span class="p">(</span><span class="s">"remotes"</span><span class="p">)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">remotes</span><span class="o">::</span><span class="nf">install_github</span><span class="p">(</span><span class="s">"OHDSI/Hades"</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nf">library</span><span class="p">(</span><span class="n">Hades</span><span class="p">)</span>
+</span></code></pre></div>
+<ul>
+<li>Optional: Test Achilles or DQD on a small sample CDM if permissions allow.</li>
+</ul>
+<h3 id="local-tools"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 6h16v10H4m16 2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4c-1.11 0-2 .89-2 2v10a2 2 0 0 0 2 2H0v2h24v-2z"/></svg></span> Local Tools</h3>
+<ul>
+<li><strong>Git/GitHub:</strong> read access is enough to use the materials. Practice changes in an authorized training repository.</li>
+<li><strong>SQL client:</strong> Databricks, DBeaver, or similar with CDM connectivity.</li>
+<li><strong>Text editor:</strong> VS Code, RStudio, or preferred IDE.</li>
+</ul>
+<hr />
+<p>Review <a href="https://docs.github.com/en/get-started/start-your-journey/hello-world">GitHub basics</a> and the <a href="https://docs.github.com/en/get-started/using-git/about-git">command line introduction</a> before the session.</p>
+<h2 id="environment-checklist-template"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2h12a2 2 0 0 1 2 2zm-6 4v2H4a2 2 0 0 1-2-2V7h2v13zm-3-6 7-7-1.41-1.41L13 11.17 9.91 8.09 8.5 9.5z"/></svg></span> Environment Checklist Template</h2>
+<p>Trainers may clone and adapt this checklist for local use.<br />
+A downloadable Markdown version is available here:<br />
+<a href="../../common_artifacts/environment-checklist-template/">Download environment-checklist-template.md</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Area</th>
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">Verified (Y/N)</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ATLAS</td>
+<td style="text-align: left;">Login successful and can save cohorts</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">CDM Database</td>
+<td style="text-align: left;">Confirmed SQL read access</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">HADES</td>
+<td style="text-align: left;">R environment installed and packages load</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">GitHub</td>
+<td style="text-align: left;">Repo cloned and permissions confirmed</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">SQL Client</td>
+<td style="text-align: left;">Connected to CDM successfully</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Trainers: copy this table to your local documentation or export it as CSV for tracking participant readiness.</p>
+</blockquote>
+<hr />
+<h2 id="slides-kit-materials">Slides &amp; Kit Materials</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../../training/day-00-environment/kit/Instructor-Deck-with-Notes.pptx">Instructor Deck</a></td>
+<td style="text-align: left;">Full slide deck with speaker notes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../training/day-00-environment/kit/Participant-Handout.pptx">Participant Handout</a></td>
+<td style="text-align: left;">Abbreviated handout for participants</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../training/day-00-environment/kit/Kahoot-Quiz.csv">Kahoot Quiz</a></td>
+<td style="text-align: left;">Environment setup quiz</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="deliverables">Deliverables</h2>
+<ul>
+<li>Completed <strong>Environment Checklist</strong> uploaded or shared with instructors.</li>
+<li>Verified tool access and functional test results (ATLAS and the CDM).</li>
+</ul>
+<hr />
+<h2 id="tips-for-trainers">Tips for Trainers</h2>
+<ul>
+<li>Keep setup <strong>tool-agnostic</strong> and <strong>site-neutral</strong>. Replace institutional URLs and connection details in your fork.</li>
+<li>Encourage participants to complete setup <strong>at least 48 hours before Day 1</strong>.</li>
+<li>Maintain a shared support document or channel for troubleshooting access issues.</li>
+</ul>
+<hr />
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span> <strong>Next:</strong> <a href="../day-01-omop-cdm/">Day 1 · OMOP Common Data Model</a> — once all environment checks are complete.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

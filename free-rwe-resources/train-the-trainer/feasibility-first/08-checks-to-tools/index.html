@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/feasibility-first/08-checks-to-tools/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix: Which OHDSI Tool Answers Each Check | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/feasibility-first/08-checks-to-tools/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="appendix-which-ohdsi-tool-answers-each-check">Appendix: Which OHDSI Tool Answers Each Check</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p><em>Reference. Not part of the 30-minute clock.</em></p>
+<p>Each feasibility check on the <a href="../06-feasibility-checklist/">checklist</a> is answered by a specific tool in the OHDSI stack, or by a conversation with your data steward. This appendix maps them, using the same numbering as the checklist.</p>
+<h2 id="the-mapping">The mapping</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Feasibility check</th>
+<th style="text-align: left;">Primary tool</th>
+<th style="text-align: left;">What you do with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Concepts exist (and are standard)</td>
+<td style="text-align: left;"><strong>Athena</strong> and <strong>ATLAS → Search</strong></td>
+<td style="text-align: left;">Search the vocabularies; confirm a standard concept, its domain, and its class before you build anything</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Concepts are present in the data</td>
+<td style="text-align: left;"><strong>Achilles</strong> and <strong>ATLAS concept set → Included Concepts</strong></td>
+<td style="text-align: left;">Achilles profiles record and person counts per concept in a source; the concept set panel shows what your rules resolve to, with those counts</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Population fits</td>
+<td style="text-align: left;"><strong>Achilles</strong> (age, sex, and observation profiles), shown in <strong>ATLAS → Data Sources</strong></td>
+<td style="text-align: left;">Read the age and sex distribution and the domain reports for the source; the domain reports show which kinds of records a source holds</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Time can be anchored</td>
+<td style="text-align: left;"><strong>ATLAS → Cohort Definition</strong>, then <strong>Cohort Diagnostics</strong></td>
+<td style="text-align: left;">Define the index event and windows; Cohort Diagnostics breaks down index-event timing and observation time</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Outcome is capturable</td>
+<td style="text-align: left;"><strong>ATLAS → Search</strong> counts for the outcome concepts, and your data steward</td>
+<td style="text-align: left;">Check that the outcome is recorded as structured data in this type of source and in which domain; for the ALSFRS-R, count the records and ask where the scores are kept</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Sample size is sufficient</td>
+<td style="text-align: left;"><strong>ATLAS cohort generation</strong> (attrition), then <strong>Cohort Diagnostics</strong> (incidence, cohort counts)</td>
+<td style="text-align: left;">Generate to see counts and attrition locally; Cohort Diagnostics is a common check before a network study</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">Governance</td>
+<td style="text-align: left;">Your institution’s designated research office</td>
+<td style="text-align: left;">Follow your institution’s process for confirming which analyses are authorized.</td>
+</tr>
+</tbody>
+</table>
+<p>Data quality is a separate question that runs alongside these checks. The <strong>Data Quality Dashboard (DQD)</strong> reports whether the CDM meets a set of conformance, completeness, and plausibility checks, which informs how much weight to put on the counts you see.</p>
+<h2 id="notes-on-the-workhorses">Notes on the workhorses</h2>
+<p><strong>Achilles</strong> is the one that answers the most feasibility questions before you build anything. It is a characterization run over a data source that produces counts by domain, concept, age, sex, and calendar time. If your steward has run it and can show you the results, checks 2 and 3 can often be answered from those reports.</p>
+<p><strong>Cohort Diagnostics</strong> is the bridge from a single-site feasibility check to a network study. It runs a battery of diagnostics on one or more cohort definitions (incidence, index-event breakdown, cohort characterization, concept overlap) and is commonly reviewed before a network study is distributed. When you are ready to move from "feasible here" to "feasible across the network", this is the tool.</p>
+<p><strong>The Data Quality Dashboard (DQD)</strong> does not tell you whether your question is answerable. It reports whether the CDM passes a library of data quality checks. A source can contain your population and still fail checks that would undermine the study, so read the DQD results for the tables your question uses. DQD is not a governance tool, and it does not compare your counts with outside benchmarks.</p>
+<h2 id="how-this-connects-to-the-curriculum">How this connects to the curriculum</h2>
+<ul>
+<li>Concept and vocabulary work (checks 1–2): <a href="../../modules/day-01-omop-cdm/">Day 1 · OMOP CDM</a> and <a href="../../modules/day-02-vocab-dqd/">Day 2 · Vocabulary &amp; Data Quality</a>.</li>
+<li>Cohort definition and characterization (checks 4 to 6): <a href="../../modules/day-03-cohorts/">Day 3 · Cohort Definition</a>.</li>
+<li>Network execution with HADES/Strategus (check 6 at scale): <a href="../../modules/day-06-hades/">Day 6 · HADES</a>.</li>
+</ul>
+<p>Use these checks in sequence to find out where the source records, mappings or follow-up data limit the analysis. The course modules give you practice with each tool.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

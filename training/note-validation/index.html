@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-route="training/note-validation/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validate a search for ventilation use in notes | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/training/note-validation/">
+<link rel="icon" href="../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="validate-a-search-for-ventilation-use-in-notes">Validate a search for ventilation use in notes</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>A note search finds “NIV ordered” and “uses NIV nightly.” Only one states current use of noninvasive ventilation. How well does a natural language processing (NLP) rule distinguish them?</p>
+<h2 id="set-one-target-and-one-counting-unit">Set one target and one counting unit</h2>
+<p>For this exercise, count one person per index visit. A positive label requires explicit documentation of current home use at that visit. Classify orders, planned trials, past use, negated mentions and family history separately. Keep documentation of nonuse distinct from missing evidence. Save the note date and supporting words inside the approved review environment.</p>
+<h2 id="find-candidates-then-read-the-context">Find candidates, then read the context</h2>
+<p>A starter regular expression such as \b(NIV|BiPAP|noninvasive ventilation)\b with case ignored finds mentions. Review spelling variants, copied text and references to other people. Test how the rule handles “no NIV yet,” “father used NIV” and “started nocturnal ventilation.” The last example illustrates a wording the starter pattern misses.</p>
+<h2 id="check-performance-on-unseen-records">Check performance on unseen records</h2>
+<p>Have reviewers independently label a sample that includes both search hits and misses. Resolve differences using the written definition. Keep all notes from each person together when separating development and testing. Calculate positive predictive value and sensitivity by site. If sampling rates differ for hits and misses, account for that design when estimating performance.</p>
+<h2 id="practice">Practice</h2>
+<p>Reviewers label all 100 fictional index visits. A rule flags 30, of which 24 meet the definition. Reviewers find eight additional positives among the 70 unflagged visits. Calculate positive predictive value and sensitivity.</p>
+<p>Positive predictive value is 24 of 30 flagged visits (80%). Sensitivity is 24 of the 32 visits with documented use (75%). Inspect the six false positives and eight missed positives before revising the rule. Use a fresh test set for the next evaluation.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../assets/hub/data.js?v=records1"></script>
+<script src="../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../assets/hub/research.js?v=records1"></script>
+<script src="../../assets/hub/app.js?v=methods4"></script>
+</body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-root="../../../../../../" data-route="free-rwe-resources/train-the-trainer/training/feasibility-first/kit/Feasibility-Slide-Script/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feasibility First slide script | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/training/feasibility-first/kit/Feasibility-Slide-Script/">
+<link rel="icon" href="../../../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="feasibility-first-slide-script">Feasibility First slide script</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<blockquote>
+<p><strong>Synthetic data only</strong>
+Use only a confirmed synthetic source such as SynPUF for cohort discovery, rehearsal and classroom demonstrations. Never upload patient records or connect to a clinical database. Label all displayed counts and screenshots as synthetic. They do not represent ARC or ALS TDI study results. Published studies and source documentation are separate references.</p>
+</blockquote>
+<p>This script goes with <code>Feasibility-Instructor-Deck-with-Notes.pptx</code>. Use these updated prompts alongside the slide headlines. Use the counts from the verified synthetic demonstration when presenting. The follow-along pages start at <a href="../../../../feasibility-first/">Feasibility First</a>.</p>
+<h2 id="slide-1-is-my-question-feasible">Slide 1: Is My Question Feasible?</h2>
+<p>This is a 30-minute walkthrough for researchers new to OMOP and OHDSI. It goes from a question to a go or no-go decision, using a confirmed synthetic source in the public ATLAS demo. The running example is the ALS use case used across this program: motor neuron disease, riluzole, and the ALS Functional Rating Scale - Revised, the ALSFRS-R. The workflow is the same for any disease area, so invite people to keep their own question in mind.</p>
+<h2 id="slide-2-every-study-starts-with-a-question-and-an-unfamiliar-data-source">Slide 2: Every study starts with a question and an unfamiliar data source</h2>
+<p>Describe the position the audience is in. They have a question they care about. They do not know who runs the OMOP instance, what is in it, or how it was mapped, and they do not know whether the data can answer the question. Not knowing who to ask is where everyone starts, and the rest of the session turns that into a short list of checks.</p>
+<h2 id="slide-3-what-you-will-be-able-to-do-by-the-end">Slide 3: What you will be able to do by the end</h2>
+<p>State the objectives. Turn a loose idea into a specification you can test. Find who owns the OMOP instance and ask the right questions. Read the vocabulary well enough to know whether your concepts exist and are mapped. Use ATLAS to test concept presence and cohort counts, and read what the counts show. Decide whether the question is feasible here, feasible across the network, or needs reframing, before a protocol is written.</p>
+<h2 id="slide-4-the-running-question-motor-neuron-disease-riluzole-and-the-alsfrs-r">Slide 4: The running question: motor neuron disease, riluzole, and the ALSFRS-R</h2>
+<p>Read the question aloud: Among people with motor neuron disease who start riluzole, what do the data show about their ALSFRS-R scores over the following year? Everyone who works with ALS data can reason about it. Point out now that the question has a hard part, which the next slides come back to: it needs ALSFRS-R scores as structured data.</p>
+<h2 id="slide-5-check-feasibility-before-you-write-a-protocol">Slide 5: Check feasibility before you write a protocol</h2>
+<p>Start with a few searches and one cohort. Ask which data elements the question requires, then check whether the source contains them and whether they were mapped correctly.</p>
+<h2 id="slide-6-turn-the-idea-into-cohort-logic">Slide 6: Turn the idea into cohort logic</h2>
+<p>Walk through the specification. The target population is people with motor neuron disease, which needs diagnosis records for that concept or the terms below it, such as ALS. The exposure is a first riluzole exposure you can date, which needs drug records and enough history before them. The outcome is ALSFRS-R scores over the following year, which needs structured records with a date and a numeric score. A question becomes checkable only once it is this specific.</p>
+<h2 id="slide-7-feasibility-is-a-set-of-concrete-checks">Slide 7: Feasibility is a set of concrete checks</h2>
+<p>List the checks, which the later segments answer. Do the concepts exist, as standard concepts in the right domain? Are they present in your source, with record counts above zero? Does the source contain the right people? Can time be anchored on a datable index event with observation time around it? Is the outcome the kind of event this source records? Are there enough people who meet every criterion at once? Does governance allow what you want to do? Stress the difference between the first and the second: a concept can exist in the vocabulary and appear zero times in your data.</p>
+<h2 id="slide-8-the-alsfrs-r-has-loinc-codes-and-is-often-recorded-in-notes">Slide 8: The ALSFRS-R has LOINC codes and is often recorded in notes</h2>
+<p>This is the part of the question that will take real work. The scale has a LOINC code for the panel, 82954-9, for the total score, 82953-1, and for each item, so check which codes are present in the local vocabulary release. At many sites the scores are written in clinic notes and never reach a structured table, so a query on standard concepts finds nothing. That is not a reason to abandon the question. It is a reason to learn early where the scores are kept and what it would take to use them: text extraction, chart abstraction, or a source such as a registry that collects the scale directly.</p>
+<h2 id="slide-9-identify-who-manages-a-study-database">Slide 9: Identify who manages a study database</h2>
+<p>Use slides 9 and 10 for a role-play with a fictional institution. Keep data access questions hypothetical.</p>
+<p>Suggest where to look, in rough order: the informatics core of the clinical and translational science institute, the enterprise data warehouse or research analytics team, the department of biomedical informatics, the honest broker or research data request service, and the health sciences library's data services. Tell people to ask for the OMOP CDM instance and ATLAS access by name, because institutions often have several research data platforms, such as TriNetX or Epic Cosmos, with different tools and governance. A colleague who has published a cohort study with local data is often the fastest route to a name.</p>
+<h2 id="slide-10-ask-how-the-alsfrs-r-is-recorded-at-your-site">Slide 10: Ask how the ALSFRS-R is recorded at your site</h2>
+<p>Give the questions to ask the steward. On source and scope: which EHR or claims sources feed the CDM, which facilities and dates, and whether a neuromuscular or ALS clinic is included. On the outcome: are ALSFRS-R scores recorded as structured data, in flowsheets, or in notes, and are notes loaded into the CDM. On model and mapping: the CDM version, the vocabulary release, which domains are well populated, and the unmapped rate for conditions and drugs. On quality: whether Achilles and the Data Quality Dashboard have been run. On access: how researchers query the data, what training or approvals are needed, and whether aggregate counts are allowed before full review.</p>
+<h2 id="slide-11-a-concept-can-exist-in-the-vocabulary-and-be-absent-from-your-data">Slide 11: A concept can exist in the vocabulary and be absent from your data</h2>
+<p>This is the idea the demo depends on. Existence depends on the installed vocabulary and its release date. Presence is a property of one instance. Cohorts are built from standard concepts, such as SNOMED, RxNorm, and LOINC concepts, and source codes are mapped to them when the data are loaded. A record that was never captured as structured data cannot be found by any concept query.</p>
+<h2 id="slide-12-the-domain-tells-you-which-table-to-look-in">Slide 12: The domain tells you which table to look in</h2>
+<p>A short point for people new to the model. Motor neuron disease is in the Condition domain and its records are in the condition occurrence table. Riluzole is in the Drug domain and its records are in drug exposure. ALSFRS-R scores, where they are structured, are in observation or measurement, depending on the mapping. Check the synthetic source’s documentation before selecting a table. Looking in the wrong table and finding nothing is a common false alarm, so identify the domain first.</p>
+<h2 id="slide-13-confirm-a-synthetic-source-before-generating-the-cohort">Slide 13: Confirm a synthetic source before generating the cohort</h2>
+<p>Verify the source label and documentation before running a query. If SynPUF is unavailable and you cannot confirm another synthetic source, use the <a href="../../../../notebooks/Day3-Cohort-Building.ipynb">Day 3 synthetic notebook</a> to demonstrate cohort logic instead. Its inclusion rules differ from this exercise. Explain why claims may omit functional scores. Record the synthetic source and rehearsal date alongside any counts.</p>
+<h2 id="slide-14-search-build-concept-sets-define-the-cohort-generate">Slide 14: Search, build concept sets, define the cohort, generate</h2>
+<p>Describe the sequence, and show a cohort that was built and saved before class. In Search, look up amyotrophic lateral sclerosis, riluzole, and ALSFRS-R, and read the record counts for each. Build concept sets for motor neuron disease with descendants, riluzole with descendants, and the ALSFRS-R. Define the cohort: entry is the first riluzole exposure, the first inclusion rule requires a motor neuron disease diagnosis on or before index, and the second requires at least one numeric ALSFRS-R total in the following year. Save the denominator before adding this rule.</p>
+<h2 id="slide-15-read-the-observed-counts">Slide 15: Read the observed counts</h2>
+<p>A zero outcome count is a teaching scenario. Show only results from the confirmed synthetic source. If the entry count is zero, discuss what the group can still learn. If records remain, check that they contain valid totals and calculate the percentage with a follow-up result.</p>
+<h2 id="slide-16-work-out-which-kind-of-empty-it-is">Slide 16: Work out which kind of empty it is</h2>
+<p>After checking the dates and cohort rules, three possible causes can look the same on screen and call for different next steps. A concept problem: the codes are in the source and were left unmapped, which a steward may be able to fix. A population problem: the people are not in this source, so the question goes elsewhere. A data capture problem: the people are there and the information exists, but it was never recorded as structured data, which is the ALSFRS-R at many sites. For that one, find out where the scores are kept and what extraction would take.</p>
+<h2 id="slide-17-inspect-the-cohort-definition-separately-from-its-results">Slide 17: Inspect the cohort definition separately from its results</h2>
+<p>Discuss how a cohort definition can describe criteria without including clinical records. If export is available, inspect the synthetic demonstration definition and identify the entry event, time window and inclusion rules. Keep all runs in the synthetic environment. The next slides describe research planning decisions for discussion only.</p>
+<h2 id="slide-18-when-one-site-is-not-enough-the-study-runs-at-each-site-and-returns-results">Slide 18: When one site is not enough, the study runs at each site and returns results</h2>
+<p>ALS is uncommon, so one site may hold too few people. In an OHDSI network study the definition is written once, each site runs it behind its own firewall, and only aggregate results are returned. To gauge feasibility across the network, read published descriptions of data sources, look for sources that record functional scores, such as disease registries, and ask on the OHDSI Forums. You do not need to know HADES or Strategus to assess feasibility, only that they are how a network study is packaged and run.</p>
+<h2 id="slide-19-decide-before-you-write-a-protocol">Slide 19: Decide before you write a protocol</h2>
+<p>State the possible decisions. Feasible here: the population and the outcome are present and sufficient, so pilot locally. Feasible only across the network: present but too few, so scope it as a network study and engage early. Feasible with extraction: the scores are in notes, so plan for text extraction or abstraction. Not feasible as posed: no reachable source records what is needed, so reframe the question. Ask learners which missing observation limits the conclusion.</p>
+<h2 id="slide-20-check-feasibility-first">Slide 20: Check feasibility first</h2>
+<p>Close by reviewing the checks, the questions for a data steward, the ATLAS walkthrough and the one-page feasibility exercise. Complete the worksheet with the fictional study question and synthetic counts. Discuss planning for a separate research study without accessing any clinical records.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

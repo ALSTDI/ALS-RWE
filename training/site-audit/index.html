@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-route="training/site-audit/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigate an unmapped respiratory test across sites | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/training/site-audit/">
+<link rel="icon" href="../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="investigate-an-unmapped-respiratory-test-across-sites">Investigate an unmapped respiratory test across sites</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>An analyst receives one OMOP extract per hospital. At one site, a query finds almost no forced vital capacity (FVC) results after a software change. Where did the measurements go?</p>
+<h2 id="compare-the-source-and-the-export">Compare the source and the export</h2>
+<p>Keep the hospital, extract date, source system and vocabulary version on the audit log. By site and month, count eligible people, people with a pulmonary test, raw result rows and results returned by the standard concept set. Ask the site to distinguish a test that was never collected from a report stored outside the structured export.</p>
+<h2 id="inspect-source-values-before-remapping">Inspect source values before remapping</h2>
+<p>In OMOP MEASUREMENT, inspect measurement_source_value and unit_source_value alongside measurement_concept_id. A concept ID of 0 flags a missing standard mapping. Search both unmapped rows and rows mapped to unexpected concepts. Review local labels such as “FVC seated L” and “FVC % pred” with the site. Separate volume, percent predicted, posture and test method. Keep ambiguous labels in a review queue.</p>
+<h2 id="reconcile-the-change">Reconcile the change</h2>
+<p>Save each mapping decision, rationale and reviewer. Run the revised mapping on a test extract, repeat the same counts and compare the units, value distributions and distinct people before and after. A general data quality dashboard can flag anomalies. A study-specific audit tests whether the recovered observations answer this ALS question.</p>
+<h2 id="practice">Practice</h2>
+<p>A fictional hospital exports 120 test rows. The volume query returns 70. Of 50 unmapped rows, review confirms 30 FVC results in liters, 12 percent predicted and eight unclear. All 30 volume rows are valid and unique. How many can the revised volume query return?</p>
+<p>The revised query can return 100 volume results. Route the 12 percent predicted results to a separate measure and hold eight for review. All 120 rows are accounted for. Count distinct people separately because several tests can belong to one person.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../assets/hub/data.js?v=records1"></script>
+<script src="../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../assets/hub/research.js?v=records1"></script>
+<script src="../../assets/hub/app.js?v=methods4"></script>
+</body></html>

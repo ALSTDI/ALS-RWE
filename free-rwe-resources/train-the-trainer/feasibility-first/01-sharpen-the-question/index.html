@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/feasibility-first/01-sharpen-the-question/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharpen the Question Into Cohort Logic | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/feasibility-first/01-sharpen-the-question/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="sharpen-the-question-into-cohort-logic">Sharpen the Question Into Cohort Logic</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p><em>Segment 1 · 4–9 minutes</em></p>
+<p>A research idea is not yet a feasibility question. "Does riluzole change how ALS progresses?" cannot be tested against a database until you say which people, over which time windows, defined by which recorded events. Feasibility assessment is mostly the work of making a question precise enough that you can check whether each piece is present in the data.</p>
+<h2 id="from-idea-to-specification">From idea to specification</h2>
+<p>Take the running example and break it into the parts a database has to supply. A useful frame is target, exposure, outcome, and time.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">The question needs</th>
+<th style="text-align: left;">What the data must contain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Target population</strong></td>
+<td style="text-align: left;">People with motor neuron disease</td>
+<td style="text-align: left;">Diagnosis records for motor neuron disease or the terms below it, such as ALS</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Exposure</strong></td>
+<td style="text-align: left;">A first riluzole exposure you can date</td>
+<td style="text-align: left;">Drug records for riluzole, with enough history before them to call the exposure new</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Outcome</strong></td>
+<td style="text-align: left;">ALSFRS-R scores over the following year</td>
+<td style="text-align: left;">Structured ALSFRS-R records with a date and a numeric score</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Covariates</strong></td>
+<td style="text-align: left;">Age, sex, other ALS medications</td>
+<td style="text-align: left;">Demographics, drug records, and an observation period around the index date</td>
+</tr>
+</tbody>
+</table>
+<p>First measure follow-up coverage, keeping everyone who meets the entry rules in the denominator. Then assess whether repeated totals and baseline scores allow a description of change. A treatment-effect question also requires an appropriate comparator and a plan for confounding.</p>
+<h2 id="the-feasibility-questions-inside-the-specification">The feasibility questions inside the specification</h2>
+<p>Once the question is specified, feasibility is a sequence of concrete checks. Record what needs confirmation during a pilot.</p>
+<ol>
+<li><strong>Do the concepts exist in the vocabulary?</strong> Is there a standard concept for motor neuron disease, for riluzole, for the ALSFRS-R? Check the installed vocabulary version.</li>
+<li><strong>Are those concepts present in the data?</strong> A concept can exist in the vocabulary and never appear in your instance because that source never recorded it as structured data. The record count in your source decides this check, not the existence of the concept.</li>
+<li><strong>Is the population the right one?</strong> People with motor neuron disease must be in the source, and in a setting that records what you need. ALS is uncommon, so even a large source may hold few people.</li>
+<li><strong>Can you anchor time?</strong> You need a datable index event (here, the first riluzole exposure) and enough observation time around it to see prior history and follow-up.</li>
+<li><strong>Is the outcome the kind of event this source records?</strong> Billing claims alone seldom contain numeric ALSFRS-R scores. An EHR may hold the ALSFRS-R only in notes. A registry may collect it directly.</li>
+<li><strong>Is there enough of it?</strong> Even when everything is present, the count of people who satisfy all criteria at once may be too small to describe change over time.</li>
+<li><strong>Are you allowed to look?</strong> Getting aggregate counts for feasibility is usually lighter-touch than a full study, but your institution sets that line. Know it before you run anything.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">The part that will take real work: ALSFRS-R scores kept in notes</p>
+<p>If the scores at your site are in clinic notes, a query on standard concepts will not find them. The choices are to extract them from the notes (the CDM has <code>NOTE</code> and <code>NOTE_NLP</code> tables for the text and for what is extracted from it), to abstract them by hand for a sample, or to use a source that collects the scale as structured data, such as a registry. Compare the records each approach would capture and identify which visits might be missed.</p>
+<p>The <a href="../../als-use-case/">ALS use case</a> page has queries that count structured ALSFRS-R records and notes that mention the scale.</p>
+</div>
+<h2 id="what-you-take-into-the-rest-of-the-module">What you take into the rest of the module</h2>
+<p>You now have a specification, not only an idea. Every later step maps back to it:</p>
+<ul>
+<li>The <a href="../02-find-your-data-steward/">steward questions</a> confirm the source can supply each row of the table above.</li>
+<li>The <a href="../03-vocab-and-cdm-primer/">vocabulary primer</a> is how you check that concepts exist and are standard.</li>
+<li>The <a href="../04-atlas-feasibility-walkthrough/">ATLAS walkthrough</a> tests presence and counts against synthetic data.</li>
+<li>The <a href="../06-feasibility-checklist/">checklist</a> turns all of it into a go/no-go call.</li>
+</ul>
+<p>To work through this step with your own question, use the Analytic Use Case Generator, which takes an idea through the OHDSI analytic use cases and gives a feasibility scorecard. It is listed with the other <a href="../../tools/">companion tools</a>.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/exercises/day-06-prediction-optional/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercises · Day 6, Part 2 (Optional): Patient-Level Prediction | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/exercises/day-06-prediction-optional/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="exercises-day-6-part-2-optional-patient-level-prediction">Exercises · Day 6, Part 2 (Optional): Patient-Level Prediction</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<div class="admonition tip">
+<p class="admonition-title">Sample notebook</p>
+<p>Run the companion notebook in Colab (synthetic data, no credentials needed): <a href="https://colab.research.google.com/github/ALSTDI/ALS-RWE/blob/main/docs/free-rwe-resources/train-the-trainer/notebooks/Day6-Patient-Level-Prediction.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>
+or <a href="../../notebooks/Day6-Patient-Level-Prediction.ipynb">download it</a>.</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">What you will do</p>
+<ol>
+<li>State a prediction problem as a target cohort, an outcome cohort, and a time-at-risk.</li>
+<li>Run the PatientLevelPrediction workflow against your training CDM, or follow the same steps in the Colab notebook.</li>
+<li>Read the AUC and the calibration output.</li>
+<li>Change one design choice and compare the results.</li>
+</ol>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Setup is site specific</p>
+<p>This lab reuses the R environment, the connection details, and the dedicated cohort table from <a href="../day-06-hades-optional/">Day 6, Part 1</a>. If your CDM connection is not working yet, do Path B with the Colab notebook.</p>
+</div>
+<hr />
+<h2 id="step-1-state-the-prediction-problem">Step 1: State the prediction problem</h2>
+<p>Write one sentence in this form before you run anything:</p>
+<blockquote>
+<p>Among <strong>[target cohort]</strong>, who will have <strong>[outcome]</strong> within <strong>[time-at-risk]</strong> of cohort entry?</p>
+</blockquote>
+<p>For the guided lab, the target cohort is the new-user riluzole cohort (cohort ID 1) and the outcome is the cohort you added as homework in Part 1 (cohort ID 2), with a time-at-risk of 1 to 365 days after cohort entry.</p>
+<hr />
+<h2 id="step-2-path-a-run-the-workflow-in-r">Step 2, Path A: Run the workflow in R</h2>
+<p>Use the code block on the <a href="../../modules/day-06-prediction/">Part 2 module page</a>. Work through it in order:</p>
+<ol>
+<li><code>createDatabaseDetails()</code> names the CDM schema, the cohort table, the target cohort ID, and the outcome cohort ID.</li>
+<li><code>createCovariateSettings()</code> chooses the covariates.</li>
+<li><code>getPlpData()</code> extracts the data.</li>
+<li><code>createStudyPopulationSettings()</code> sets the time-at-risk and the handling of people who had the outcome before entry.</li>
+<li><code>runPlp()</code> splits the data, trains a lasso logistic regression, and evaluates it on the test set.</li>
+<li><code>plotPlp()</code> writes the evaluation plots.</li>
+</ol>
+<p>After each step, note what the step returned and how long it took.</p>
+<h2 id="step-2-path-b-follow-the-colab-notebook">Step 2, Path B: Follow the Colab notebook</h2>
+<p>The notebook uses a synthetic CDM and Python to show the same sequence: a target cohort, an outcome, covariates, a train and test split, a model, AUC, and calibration. It teaches the sequence of steps in a prediction study and does not run the PatientLevelPrediction package itself.</p>
+<hr />
+<h2 id="step-3-read-the-results">Step 3: Read the results</h2>
+<p>Answer these from your output:</p>
+<ol>
+<li>What is the AUC on the test set? What does that value say about how well the model ranks people?</li>
+<li>In the calibration output, where do predicted and observed risk agree, and where do they differ?</li>
+<li>Which covariates have the largest coefficients? Why would it be a mistake to read them as causes of the outcome?</li>
+<li>How many people in the target cohort had the outcome during the time-at-risk? Is that enough to trust the evaluation?</li>
+</ol>
+<hr />
+<h2 id="step-4-change-one-design-choice">Step 4: Change one design choice</h2>
+<p>Change one thing, rerun, and compare:</p>
+<ul>
+<li><strong>Time-at-risk:</strong> change <code>riskWindowEnd</code> from 365 to 180 and <code>minTimeAtRisk</code> from 364 to 179 to keep the same follow-up convention.</li>
+<li><strong>Covariates:</strong> add or remove one group of covariates.</li>
+<li><strong>Prior outcomes:</strong> switch <code>removeSubjectsWithPriorOutcome</code>.</li>
+</ul>
+<p>Write one sentence on what changed in the population size, the AUC, and the calibration, and why.</p>
+<hr />
+<h2 id="homework">Homework</h2>
+<ul>
+<li>Identify one question from your research area that calls for <strong>patient-level prediction</strong> and one that calls for <strong>population-level estimation</strong>, and explain the difference.</li>
+<li>Write a short plan for external validation: which other database could the model be tested on, and what would you expect to differ?</li>
+</ul>
+<hr />
+<h2 id="instructor-notes">Instructor Notes</h2>
+<details>
+<summary>Show facilitation notes</summary>
+
+- **Check the cohorts before the session.** The lab needs the target and outcome cohorts in the cohort table from Part 1. An outcome that is very rare in the training CDM will make the evaluation unstable; choose a more common outcome for teaching if needed.
+- **Route by access.** Participants with a working connection do Path A; everyone else does Path B. Bring both groups together for Step 3 so the interpretation is shared.
+- **No fixed answers.** The AUC and the calibration depend on the database and the outcome. Ask for the value and a reason, and avoid presenting a range as expected.
+- **Risk is not effect.** When a participant reads a covariate as a cause, return to the difference between prediction and estimation.
+
+</details>
+
+<hr />
+<p><a href="../../modules/day-06-prediction/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span> Back to module: Day 6, Part 2</a></p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

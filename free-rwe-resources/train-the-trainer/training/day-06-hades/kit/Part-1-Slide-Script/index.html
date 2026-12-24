@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-root="../../../../../../" data-route="free-rwe-resources/train-the-trainer/training/day-06-hades/kit/Part-1-Slide-Script/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 6, Part 1 slide script: HADES cohort diagnostics and feature extraction | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/training/day-06-hades/kit/Part-1-Slide-Script/">
+<link rel="icon" href="../../../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="day-6-part-1-slide-script-hades-cohort-diagnostics-and-feature-extraction">Day 6, Part 1 slide script: HADES cohort diagnostics and feature extraction</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>This script goes with <code>Part-1-Instructor-Deck-with-Notes.pptx</code>. Use the updated setup guidance here alongside the speaker notes. The code is on the <a href="../../../../modules/day-06-hades/">Day 6, Part 1 module page</a> and the <a href="../../../../exercises/day-06-hades-optional/">exercise page</a>.</p>
+<h2 id="slide-1-hades-cohort-diagnostics-and-feature-extraction">Slide 1: HADES: Cohort Diagnostics and Feature Extraction</h2>
+<p>Welcome to Day 6, Part 1. This is an optional half-day session for people who will run OHDSI analyses in R. It covers the HADES environment, checks on a cohort definition with the CohortDiagnostics package, and baseline covariates with the FeatureExtraction package. Patient-level prediction is taught separately in Part 2. The code for this session is on the Day 6, Part 1 module and exercise pages, so the slides hold only the headline for each step.</p>
+<h2 id="slide-2-what-this-session-covers">Slide 2: What this session covers</h2>
+<p>Give the plan for the half day. 9:30 to 9:50, an overview of HADES and how the packages fit together. 9:50 to 10:30, environment setup: DatabaseConnector, schemas, and drivers. 10:30 to 10:45, break. 10:45 to 11:45, hands-on work with CohortGenerator and CohortDiagnostics on the Day 3 cohort. 11:45 to 12:30, hands-on work with FeatureExtraction. 12:30 to 1:00, reading the output together and a preview of Part 2. By the end, participants can describe the packages, connect to a CDM, generate a cohort, run the cohort checks and read their output, and build a baseline covariate summary.</p>
+<h2 id="slide-3-hades-is-a-set-of-r-packages-that-run-against-an-omop-cdm">Slide 3: HADES is a set of R packages that run against an OMOP CDM</h2>
+<p>HADES stands for Health Analytics Data-to-Evidence Suite. It is a collection of open-source R packages maintained by the OHDSI community for characterization, population-level estimation, and patient-level prediction. Each package runs against data in the OMOP Common Data Model, so the same code can be used at different sites once the connection details are changed. ATLAS is where cohorts and concept sets are designed; the HADES packages are where analyses are run in code and kept under version control.</p>
+<h2 id="slide-4-the-packages-used-today-databaseconnector-cohortgenerator-cohortdiagnostics-featureextraction">Slide 4: The packages used today: DatabaseConnector, CohortGenerator, CohortDiagnostics, FeatureExtraction</h2>
+<p>Introduce each package by what it does in this session. DatabaseConnector connects R to the database that holds the CDM. CohortGenerator takes cohort definitions exported from ATLAS and generates them into a cohort table. CohortDiagnostics runs a set of checks on those cohorts and shows the results in a viewer. FeatureExtraction builds covariates, such as demographics, prior conditions, and prior drugs, for the people in a cohort. CohortMethod, for estimation, and PatientLevelPrediction, for prediction, build on these; prediction is the subject of Part 2.</p>
+<h2 id="slide-5-set-up-r-java-and-a-github-token-before-installing">Slide 5: Set up R, Java, and a GitHub token before installing</h2>
+<p>Follow the <a href="https://ohdsi.github.io/Hades/rSetup.html">HADES R setup guide</a> for current software versions and dependencies. For a full installation from GitHub, follow your institution’s credential policy and never display token values. Have participants complete the environment check and report only which steps worked.</p>
+<h2 id="slide-6-connect-to-the-cdm-with-databaseconnector">Slide 6: Connect to the CDM with DatabaseConnector</h2>
+<p>Show the createConnectionDetails call from the module page and explain each argument: the database platform, the server, the credentials, the port, and the folder that holds the JDBC driver. Connection details are local to each site, and credentials should come from a secure store, not from text typed into a script. Test the connection with a count of the person table. If the connection fails, check Java first, then the driver folder, then the network or VPN.</p>
+<h2 id="slide-7-name-the-cdm-schema-the-results-schema-and-a-dedicated-cohort-table">Slide 7: Name the CDM schema, the results schema, and a dedicated cohort table</h2>
+<p>Three names are needed for the rest of the session: the schema where the CDM lives, a schema where you can write, and the name of a cohort table. Use a dedicated cohort table for this lab. Do not point CohortGenerator at the cohort table that ATLAS writes to, because creating cohort tables can replace an existing table of the same name. Keep the dedicated table after the session, since Part 2 reads the target and outcome cohorts from it.</p>
+<h2 id="slide-8-generate-the-day-3-cohort-with-cohortgenerator">Slide 8: Generate the Day 3 cohort with CohortGenerator</h2>
+<p>Participants export the new-user riluzole cohort from ATLAS as JSON and SQL, save both in a cohorts folder, and list the cohort in a small settings file. CohortGenerator reads those files, creates the cohort tables, and generates the cohort. Have each person compare the count in the new table with the count ATLAS reported for the same definition on the same data source. A difference usually means a different schema or a different version of the definition.</p>
+<h2 id="slide-9-run-cohortdiagnostics-on-the-generated-cohort">Slide 9: Run CohortDiagnostics on the generated cohort</h2>
+<p>The package name can mislead people who work in healthcare: these are checks of a cohort definition, not clinical diagnostics of patients. The executeDiagnostics function runs the checks and writes the results to a folder, and the viewer opens from those results. The run can take a while on a large database, so start it and use the wait to walk through what the output will show. The code on the module page was not run against a database when the page was corrected, so compare it with the package documentation for the version installed at your site.</p>
+<h2 id="slide-10-included-source-concepts-show-which-source-codes-are-in-your-data">Slide 10: Included source concepts show which source codes are in your data</h2>
+<p>This output lists the source codes that were recorded in your data for the concepts in each concept set, with their counts. Ask participants which codes appear most often and whether any code they expected is missing. This is the same idea as the Included Source Codes tab from Day 2, now counted against the site's own records.</p>
+<h2 id="slide-11-orphan-concepts-point-to-codes-the-concept-set-may-have-left-out">Slide 11: Orphan concepts point to codes the concept set may have left out</h2>
+<p>Orphan concepts are concepts that are not in the concept set, appear in the data, and look related to the concepts that were chosen, found by matching concept names and relationships. A long list is a prompt to review whether the concept set is too narrow. Some of the concepts listed will be unrelated, so each one needs a judgment from someone who knows the clinical area.</p>
+<h2 id="slide-12-incidence-over-time-shows-changes-in-coding-and-data-capture">Slide 12: Incidence over time shows changes in coding and data capture</h2>
+<p>The incidence output shows how often people enter the cohort by calendar period, and it can be split by age and sex. Look for steps, spikes, and gaps. They often go along with a change in coding practice, a change in the source system, or the start or end of data capture, more than with a change in the population. Ask participants to offer an explanation for any pattern they see and to say how they would check it.</p>
+<h2 id="slide-13-visit-context-shows-where-the-index-events-were-recorded">Slide 13: Visit context shows where the index events were recorded</h2>
+<p>This output shows the kind of visit recorded around cohort entry, such as outpatient, inpatient, or emergency. Use it to check whether the entry event is being recorded in the setting the study design assumes. Ask the group what they expected for a first riluzole record at their site and whether the output agrees.</p>
+<h2 id="slide-14-build-baseline-covariates-with-featureextraction">Slide 14: Build baseline covariates with FeatureExtraction</h2>
+<p>FeatureExtraction builds covariates for the people in a cohort from the time before cohort entry. The default settings include demographics, conditions, drugs, procedures, and measurements. Asking for aggregated output gives one summary row for each covariate, with a count and a mean, which is what a baseline table needs. The same covariates are the inputs to propensity score models in CohortMethod and to prediction models in Part 2.</p>
+<h2 id="slide-15-read-the-covariate-summary-as-a-description-of-the-cohort">Slide 15: Read the covariate summary as a description of the cohort</h2>
+<p>Sort the summary by mean value and read the most prevalent covariates. Ask whether the age and sex distribution, the prior conditions, and the prior drugs are what participants expected for new riluzole users at their site, and whether anything is surprising. This is the R counterpart of the characterization run in ATLAS on Day 3, and the two should tell a similar story for the same cohort.</p>
+<h2 id="slide-16-lab-run-the-cohort-checks-and-the-covariate-summary-on-your-own-cohort">Slide 16: Lab: run the cohort checks and the covariate summary on your own cohort</h2>
+<p>Participants work through Parts B and C of the exercise page. Circulate and help with connection and driver problems first. Pair a clinician or research analyst with a data analyst for the review of the output, since each tends to notice different patterns. Ask each pair to write down one finding from the cohort checks that would change their concept set or their cohort definition.</p>
+<h2 id="slide-17-what-to-take-from-this-session">Slide 17: What to take from this session</h2>
+<p>Close with the main points. The HADES packages run the same code against any OMOP CDM once the connection details are set. A cohort has to be generated before it can be checked. The cohort checks show how the definition behaves in the site's own data: which codes are found, which related codes are left out, how entry changes over time, and where entry is recorded. A covariate summary describes who is in the cohort. None of the code in this session was run for you in advance against your database, so results and run times will differ by site.</p>
+<h2 id="slide-18-next-day-6-part-2-patient-level-prediction">Slide 18: Next: Day 6, Part 2, patient-level prediction</h2>
+<p>Preview Part 2. It uses the same connection and the same dedicated cohort table. As homework, participants add an outcome cohort to their cohorts folder and settings file and generate it into the same table, because Part 2 uses it as the outcome to predict. Ask them not to drop the cohort table.</p>
+<h2 id="slide-19-questions">Slide 19: Questions</h2>
+<p>Take questions. Point to the Day 6, Part 1 module and exercise pages for the code and to the package documentation for the versions installed at each site.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

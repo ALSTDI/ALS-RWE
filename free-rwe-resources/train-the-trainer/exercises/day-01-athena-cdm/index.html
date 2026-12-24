@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/exercises/day-01-athena-cdm/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 · Athena Vocabulary Exploration &amp; Quiz | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/exercises/day-01-athena-cdm/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="day-1-athena-vocabulary-exploration-quiz">Day 1 · Athena Vocabulary Exploration &amp; Quiz</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<div class="admonition info">
+<p class="admonition-title">Primary tool: Athena (no account needed)</p>
+<p>This exercise runs entirely in <a href="https://athena.ohdsi.org/">Athena</a> — no CDM credentials required.
+For SQL practice, use a synthetic training CDM connection and the <a href="../code_snippets/day-01-snippets/">Day 1 Code Snippets</a>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">No CDM access? Colab fallback</p>
+<p>If you don't yet have a CDM connection, a synthetic-data companion notebook is available:
+<a href="https://colab.research.google.com/github/ALSTDI/ALS-RWE/blob/main/docs/free-rwe-resources/train-the-trainer/notebooks/Day1-OMOP-CDM-and-Vocabularies.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>
+or <a href="../../notebooks/Day1-OMOP-CDM-and-Vocabularies.ipynb">download it</a>.</p>
+</div>
+<blockquote>
+<p><strong>Purpose:</strong> Learn to explore OMOP standardized vocabularies in <a href="https://athena.ohdsi.org/">Athena</a><br />
+and test your understanding of OMOP CDM concepts, vocabularies, and relationships.</p>
+</blockquote>
+<hr />
+<h2 id="athena-vocabulary-exploration-exercise">Athena Vocabulary Exploration Exercise</h2>
+<p>This exercise focuses exclusively on exploring the <strong>OMOP Standardized Vocabularies</strong> using <a href="https://athena.ohdsi.org/">Athena</a>.<br />
+You’ll investigate how OMOP organizes concepts, relationships, and hierarchies — using <em>amyotrophic lateral sclerosis</em> as an example condition.</p>
+<hr />
+<h3 id="learning-goals">Learning Goals</h3>
+<p>By the end of this exercise, participants will be able to:</p>
+<ul>
+<li>Navigate <strong>Athena</strong> and locate clinical concepts across vocabularies.  </li>
+<li>Distinguish between <strong>standard</strong> and <strong>non-standard</strong> concepts.  </li>
+<li>Interpret concept <strong>relationships</strong> (“Maps to,” “Mapped from,” “Is a,” “Subsumes”) and the hierarchy view.  </li>
+<li>Recognize the structure and purpose of <strong>OMOP vocabularies</strong> and <strong>domains</strong>.  </li>
+<li>Understand how vocabulary choice impacts analytic consistency and data quality.</li>
+</ul>
+<hr />
+<h2 id="section-1-getting-started-with-athena">Section 1 – Getting Started with Athena</h2>
+<h3 id="step-11-search-for-a-clinical-condition">Step 1.1 — Search for a Clinical Condition</h3>
+<ol>
+<li>Open <a href="https://athena.ohdsi.org/">Athena</a>.  </li>
+<li>Search for <strong>“Amyotrophic lateral sclerosis.”</strong>  </li>
+<li>Identify:</li>
+<li>The <strong>standard concept</strong> (the Concept column shows Standard)  </li>
+<li>A related <strong>non-standard concept</strong> (the Concept column shows Non-standard)  </li>
+<li>What the third filter value, <strong>Classification</strong>, is used for  </li>
+<li>The <strong>domain</strong>, <strong>vocabulary</strong>, and <strong>concept class</strong></li>
+</ol>
+<p><img alt="Supplemental Athena screenshot of a type 2 diabetes search" src="../../assets/day1/athena-search.png" /></p>
+<p><em>These older diabetes screenshots illustrate the interface only. Record results from your own ALS search.</em></p>
+<p><strong>Trainer Prompts</strong>
+- What distinguishes “standard” vs “non-standard” in OMOP?<br />
+- Which vocabularies are most common for <em>Condition</em> domains?<br />
+- Why are “mapping” relationships essential for standardization?</p>
+<hr />
+<h3 id="step-12-review-concept-details-and-hierarchies">Step 1.2 — Review Concept Details and Hierarchies</h3>
+<ol>
+<li>Open the <strong>Concept Details</strong> page for your chosen concept.  </li>
+<li>Explore relationships, ancestors / descendants, and concept class.</li>
+</ol>
+<p><img alt="Supplemental Athena example showing a concept’s details" src="../../assets/day1/concept-details.png" /></p>
+<p><strong>Trainer Prompts</strong>
+- How do “Is a” and “Subsumes” define hierarchy, and what does the <code>concept_ancestor</code> table add?<br />
+- Why might “Maps to” differ from “Is a”?<br />
+- When reviewing descendants, how do you decide what’s “too specific”?</p>
+<hr />
+<h2 id="section-2-vocabulary-interpretation-and-mapping-logic">Section 2 – Vocabulary Interpretation and Mapping Logic</h2>
+<h3 id="step-21-explore-relationships">Step 2.1 — Explore Relationships</h3>
+<p>Open the <strong>non-standard ICD10CM</strong> code G12.21 (amyotrophic lateral sclerosis) and inspect its mappings.</p>
+<p><img alt="Supplemental Athena example showing concept relationships" src="../../assets/day1/athena-relationships.png" /></p>
+<p><strong>Discussion Questions</strong>
+1. What happens if two ICD codes map to the same SNOMED concept?<br />
+2. How does that improve cross-institution consistency?<br />
+3. What does “Maps to value” mean?</p>
+<hr />
+<h3 id="step-22-vocabulary-hierarchy-practice">Step 2.2 — Vocabulary Hierarchy Practice</h3>
+<p>Search for <em>Motor neuron disease</em>, the broader concept above ALS.</p>
+<ul>
+<li>Count how many <strong>descendants</strong> the top-level concept has.  </li>
+<li>Identify one or two that might be <strong>too specific</strong>.  </li>
+<li>Review the <strong>vocabulary version</strong> and note updates.</li>
+</ul>
+<p><strong>Trainer Prompts</strong>
+- How often are the vocabularies released, and how would you find the version loaded at your site?<br />
+- What are the risks of using outdated vocabularies?<br />
+- How can version metadata be stored for reproducibility?</p>
+<hr />
+<h2 id="section-3-reflection-and-data-quality-awareness">Section 3 – Reflection and Data Quality Awareness</h2>
+<p><strong>Reflection Questions</strong>
+- How does using standardized vocabularies improve analytic reproducibility?<br />
+- What mapping errors could affect cohort counts?<br />
+- Why can’t non-standard codes be used directly?<br />
+- How does vocabulary hierarchy influence inclusion/exclusion?</p>
+<p><strong>Trainer Extension</strong>
+- Search for “ALSFRS-R” and look at the LOINC concepts for the scale, the total score, and the items.<br />
+  - Compare Measurement vs Observation domains.<br />
+  - Why does domain assignment matter for analytics?</p>
+<hr />
+<h2 id="deliverables">Deliverables</h2>
+<ul>
+<li>Completed answers to vocabulary questions.  </li>
+<li>2–3 screenshots from Athena (search, details, relationships).  </li>
+<li>Reflection notes summarizing insights.</li>
+</ul>
+<hr />
+<h2 id="trainer-overview-sample-discussion-notes">Trainer Overview (Sample Discussion Notes)</h2>
+<p><strong>Example Discussion</strong></p>
+<ul>
+<li><em>Standard concept:</em> <code>Amyotrophic lateral sclerosis</code> (concept_id 373182, SNOMED code 86044005)  </li>
+<li><em>Non-standard concept:</em> <code>G12.21 – Amyotrophic lateral sclerosis</code> (ICD10CM) → maps to concept_id 373182  </li>
+<li>OMOP standardizes to SNOMED so EHR diagnoses share a common meaning.  </li>
+<li>ICD codes map to SNOMED via “Maps to” relationships in Athena.</li>
+</ul>
+<hr />
+<h2 id="day-1-omop-vocabulary-cdm-quiz">Day 1 · OMOP Vocabulary &amp; CDM Quiz</h2>
+<blockquote>
+<p><strong>Goal:</strong> Test your understanding of the OMOP Common Data Model and standardized vocabularies.<br />
+Select each question to reveal the explanation.</p>
+</blockquote>
+<hr />
+<h2 id="1-concepts-standardization">1. Concepts &amp; Standardization</h2>
+<details class="question">
+<summary>Q1. What does it mean for a concept to be <em>standard</em> in OMOP?</summary>
+<p><strong>Answer:</strong><br />
+A <em>standard concept</em> can be used consistently across all OMOP databases for analysis.<br />
+These concepts serve as universal references that link different vocabularies (e.g., ICD → SNOMED).<br />
+Preserve the original source codes so a reviewer can check what was mapped.</p>
+</details>
+<hr />
+<details class="question">
+<summary>Q2. Which table contains information about how one concept maps to another?</summary>
+<p><strong>Answer:</strong><br />
+<code>concept_relationship</code>, which holds links such as “Maps to,” “Is a,” and “Subsumes.”<br />
+It connects source (non-standard) concepts to standard ones used for analytics.</p>
+</details>
+<hr />
+<details class="question">
+<summary>Q3. What is the main purpose of vocabulary standardization in OMOP?</summary>
+<p><strong>Answer:</strong><br />
+To allow consistent analysis across institutions and datasets.<br />
+Check whether the mapping loses specificity or maps one source code to multiple targets.</p>
+</details>
+<hr />
+<h2 id="2-core-cdm-structure">2. Core CDM Structure</h2>
+<details class="question">
+<summary>Q4. Which table records diagnoses at the person level?</summary>
+<p><strong>Answer:</strong><br />
+<code>condition_occurrence</code> — this table stores diagnosis and problem list entries at the person level.</p>
+</details>
+<hr />
+<details class="question">
+<summary>Q5. How are OMOP vocabularies linked to the CDM?</summary>
+<p><strong>Answer:</strong><br />
+By using <code>concept_id</code> foreign keys in domain tables (e.g., <code>condition_concept_id</code>).<br />
+An ID of zero in a standard event field can indicate an unmapped source value.</p>
+</details>
+<hr />
+<h2 id="3-vocabulary-navigation-in-athena">3. Vocabulary Navigation in Athena</h2>
+<details class="question">
+<summary>Q6. What does “Maps to” indicate in Athena?</summary>
+<p><strong>Answer:</strong><br />
+“Maps to” connects a <strong>non-standard</strong> source code (e.g., ICD-10-CM) to its <strong>standard</strong> concept (e.g., SNOMED).<br />
+It defines the translation needed for standardized analytics.</p>
+</details>
+<hr />
+<details class="question">
+<summary>Q7. If you search for <em>Amyotrophic lateral sclerosis</em> in Athena, which vocabulary is typically standard for the Condition domain?</summary>
+<p><strong>Answer:</strong><br />
+<strong>SNOMED CT</strong>, which supplies most of the standard concepts for conditions in OMOP.</p>
+</details>
+<hr />
+<h2 id="4-relationships-hierarchies">4. Relationships &amp; Hierarchies</h2>
+<details class="question">
+<summary>Q8. Which pair of relationship IDs defines the hierarchy between general and specific concepts?</summary>
+<p><strong>Answer:</strong><br />
+“Is a” and “Subsumes.”<br />
+These are the parent and child directions of the same link. The <code>concept_ancestor</code> table stores every ancestor and descendant pair computed from them; “Has ancestor” is not a relationship ID.</p>
+</details>
+<hr />
+<details class="question">
+<summary>Q9. You find two ICD codes that both <em>map to</em> the same SNOMED concept. What does this tell you about the OMOP model?</summary>
+<p><strong>Answer:</strong><br />
+OMOP standardizes multiple source codes to a single concept definition.<br />
+Review the original source concepts to see whether this grouping loses detail needed for your study.</p>
+</details>
+<hr />
+<h2 id="5-applied-reasoning">5. Applied Reasoning</h2>
+<details class="question">
+<summary>Q10. A data engineer loads a new EHR table but forgets to translate ICD-9 codes to SNOMED concepts. What is the most likely downstream issue?</summary>
+<p><strong>Answer:</strong><br />
+The analysis tools (ATLAS/HADES) won’t recognize the conditions correctly because they depend on standard concepts.<br />
+Non-standard codes will break standardization and analytic consistency.</p>
+</details>
+<hr />
+<blockquote>
+<p>Use the <a href="../../common_artifacts/omop-vocab-sql-cheat-sheet/">Cheat Sheet</a> and<br />
+<a href="../../training/day-01-omop-cdm/kit/Instructor-Deck-with-Notes.pptx">Day 1 Slides</a> to review these concepts.<br />
+For deeper exploration, repeat the <a href="./">Athena Vocabulary Exercise</a> with a different condition.</p>
+</blockquote>
+<hr />
+<h3 id="instructor-note">Instructor Note</h3>
+<p>You can turn this into an in-class poll (Kahoot, PollEv) or reuse it for post-training self-checks.<br />
+Answers are embedded but collapsed by default to encourage active recall.</p>
+<hr />
+<details class="info">
+<summary>Trainer Reference – Suggested Answers</summary>
+<h2 id="section-1-getting-started-with-athena_1">Section 1 – Getting Started with Athena</h2>
+<h3 id="step-11-search-for-a-clinical-condition_1">Step 1.1 — Search for a Clinical Condition</h3>
+<p><strong>Discussion Prompts &amp; Suggested Answers</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Prompt</th>
+<th style="text-align: left;">Answer / Talking Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">What distinguishes “standard” vs “non-standard” in OMOP?</td>
+<td style="text-align: left;">Standard concepts (<code>standard_concept = 'S'</code>) are the concepts stored in the clinical tables and used for analysis; non-standard (<code>NULL</code>) are source codes that require mapping. Classification concepts (<code>'C'</code>), such as ATC drug classes, group standard concepts and are not stored in the clinical tables.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Which vocabularies are most common for <em>Condition</em> domains?</td>
+<td style="text-align: left;"><strong>SNOMED CT</strong> supplies most standard condition concepts. Source vocabularies include <strong>ICD-9-CM</strong> and <strong>ICD-10-CM</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Why are “mapping” relationships essential for standardization?</td>
+<td style="text-align: left;">“Maps to” relationships connect local or source-specific codes to a shared standard concept, ensuring consistent meaning and comparable analytics across sites.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="step-12-review-concept-details-and-hierarchies_1">Step 1.2 — Review Concept Details and Hierarchies</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Prompt</th>
+<th style="text-align: left;">Answer / Talking Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">How do “Is a” and “Subsumes” define hierarchy, and what does <code>concept_ancestor</code> add?</td>
+<td style="text-align: left;">“Is a” points from a child to its direct parent (e.g., <em>Amyotrophic lateral sclerosis</em> <strong>is a</strong> <em>Motor neuron disease</em>), and “Subsumes” is the same link read from parent to child. The <code>concept_ancestor</code> table stores every ancestor and descendant pair at any distance, which is what “include descendants” uses.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Why might “Maps to” differ from “Is a”?</td>
+<td style="text-align: left;">“Maps to” connects a source concept to the standard concept that represents it (a standard concept maps to itself), while “Is a” expresses hierarchy between a narrower and a broader concept.</td>
+</tr>
+<tr>
+<td style="text-align: left;">When reviewing descendants, how do you decide what’s “too specific”?</td>
+<td style="text-align: left;">Compare the broad motor neuron disease set with the ALS-specific set. Ask a clinician to review any additional diagnoses before including them.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="section-2-vocabulary-interpretation-and-mapping-logic_1">Section 2 – Vocabulary Interpretation and Mapping Logic</h2>
+<h3 id="step-21-explore-relationships_1">Step 2.1 — Explore Relationships</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Suggested Answer / Talking Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">What happens if two ICD codes map to the same SNOMED concept?</td>
+<td style="text-align: left;">Both are recorded with the same standard concept. The codes may be equivalent, or the standard concept may be broader than one of them, in which case detail from the source code is lost unless you look at the source concept.</td>
+</tr>
+<tr>
+<td style="text-align: left;">How does that improve cross-institution consistency?</td>
+<td style="text-align: left;">Different coding systems converge on one shared concept ID, so the same query can be run at each site. Counts still depend on each site's data and mapping choices.</td>
+</tr>
+<tr>
+<td style="text-align: left;">What does “Maps to value” mean?</td>
+<td style="text-align: left;">Some source concepts combine a question and an answer. “Maps to” gives the standard concept for the variable, and “Maps to value” gives the standard concept that goes in <code>value_as_concept_id</code> (used in the Measurement and Observation domains).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="step-22-vocabulary-hierarchy-practice_1">Step 2.2 — Vocabulary Hierarchy Practice</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Prompt</th>
+<th style="text-align: left;">Answer / Talking Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">How often are the vocabularies released?</td>
+<td style="text-align: left;">Check the current release notes and the date your site loaded its copy. Note the <strong>vocabulary_version</strong> in the <code>vocabulary</code> table.</td>
+</tr>
+<tr>
+<td style="text-align: left;">What are the risks of using outdated vocabularies?</td>
+<td style="text-align: left;">Mappings may be deprecated or missing; new terms could be excluded, leading to data quality issues or incorrect cohorts.</td>
+</tr>
+<tr>
+<td style="text-align: left;">How can version metadata be stored for reproducibility?</td>
+<td style="text-align: left;">Document versions in ETL logs, study protocol, or CDM metadata (<code>vocabulary</code> table fields).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="section-3-reflection-and-data-quality-awareness_1">Section 3 – Reflection and Data Quality Awareness</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Suggested Answer / Talking Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">How does using standardized vocabularies improve analytic reproducibility?</td>
+<td style="text-align: left;">The same concept IDs and the same query can be used at every site, which supports comparable multi-site results.</td>
+</tr>
+<tr>
+<td style="text-align: left;">What mapping errors could affect cohort counts?</td>
+<td style="text-align: left;">Missing or incorrect “Maps to” links can misclassify or exclude patients.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Why can’t non-standard codes be used directly?</td>
+<td style="text-align: left;">The standard concept fields in the clinical tables hold standard concepts, so a query on source concepts in those fields finds nothing. Source concepts are kept in the source concept fields.</td>
+</tr>
+<tr>
+<td style="text-align: left;">How does vocabulary hierarchy influence inclusion/exclusion?</td>
+<td style="text-align: left;">The ancestor/descendant range affects cohort breadth — too high = over-inclusive, too low = overly narrow.</td>
+</tr>
+<tr>
+<td style="text-align: left;">ALSFRS-R example: what does domain assignment change?</td>
+<td style="text-align: left;">The domain of the standard concept decides which table the record goes into. Check the domain of the ALSFRS-R LOINC concepts in Athena; the ALS TDI data set stores the scores in <code>observation</code>. Finding the concept in Athena says nothing about whether a site has any records, since the scores are often kept in notes.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="key-takeaways">Key Takeaways</h2>
+<ul>
+<li><strong>SNOMED CT</strong> supplies most standard concepts for clinical conditions in OMOP.  </li>
+<li><strong>Mapping relationships</strong> (“Maps to,” “Maps to value”) connect source codes to standard concepts.  </li>
+<li><strong>Hierarchy</strong> (“Is a,” “Subsumes,” and the <code>concept_ancestor</code> table) controls the breadth of concept sets.  </li>
+<li><strong>Version tracking</strong> is essential for reproducibility across time and data partners.  </li>
+</ul>
+<hr />
+<p><em>Instructor Tip:</em> Review these answers <strong>after</strong> learners share findings to reinforce reasoning.<br />
+Keep this section collapsed in MkDocs — it’s hidden by default and easy to expand during class.</p>
+</details>
+<hr />
+<p><a href="../../modules/day-01-omop-cdm/">Back to the module: <strong>Day 1 · OMOP CDM</strong></a></p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

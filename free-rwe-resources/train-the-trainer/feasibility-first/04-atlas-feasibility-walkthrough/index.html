@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/feasibility-first/04-atlas-feasibility-walkthrough/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATLAS Feasibility Walkthrough | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/feasibility-first/04-atlas-feasibility-walkthrough/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="atlas-feasibility-walkthrough">ATLAS Feasibility Walkthrough</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p><em>Segment 4 · 18–26 minutes. This page is both the follow-along guide and the live-demo script.</em></p>
+<p>Use the <a href="https://atlas-demo.ohdsi.org/">public ATLAS demo</a> for synthetic examples only. Check the available sources, permissions and browser access before class. If generation is unavailable, walk through a saved definition or use the <a href="../../notebooks/Day3-Cohort-Building.ipynb">synthetic cohort notebook</a>.</p>
+<h2 id="what-you-are-working-with">What you are working with</h2>
+<p>When available, choose SynPUF, a synthetic Medicare claims source. A claims extract can include diagnoses and billed services while omitting the numerical result of a functional assessment. Record the synthetic counts, including zeros, and the source and date. Label every export “Synthetic data only.”</p>
+<div class="admonition tip">
+<p class="admonition-title">Practice before class</p>
+<p>Use the <a href="../../training/feasibility-first/kit/">instructor kit</a> to prepare the cohort. Save the definition and compare the entry, diagnosis and outcome counts separately.</p>
+</div>
+<h2 id="step-1-confirm-the-concepts-exist-search">Step 1 — Confirm the concepts exist (Search)</h2>
+<p>Open <strong>Search</strong> in the left menu and type <code>amyotrophic lateral sclerosis</code>.</p>
+<ul>
+<li>A standard concept appears (SNOMED, domain <strong>Condition</strong>).</li>
+<li>Read the record count columns for this source. An unavailable or suppressed count is different from a confirmed zero.</li>
+<li>Open the hierarchy and find the parent <strong>Motor neuron disease</strong>. That broader concept, with its descendants, is the one the cohort will use.</li>
+</ul>
+<p>Now search <code>riluzole</code>. The RxNorm ingredient is standard and belongs to the <strong>Drug</strong> domain. Read its record counts.</p>
+<p>Now search <code>ALSFRS-R</code>. Check the LOINC total (82953-1) separately from items and the panel. If the installed release lacks a code, compare with <a href="https://athena.ohdsi.org/">Athena</a>. Search counts can reflect an earlier characterization run. Record which counts you can confirm.</p>
+<h2 id="step-2-build-concept-sets">Step 2 — Build concept sets</h2>
+<p>Go to <strong>Concept Sets → New Concept Set</strong>. Build and name three:</p>
+<ul>
+<li><strong>Motor neuron disease:</strong> add the parent concept and check Descendants.</li>
+<li><strong>Riluzole:</strong> add the RxNorm ingredient and check Descendants.</li>
+<li><strong>ALSFRS-R:</strong> use the LOINC total score concept (82953-1). Keep item concepts in a separate set.</li>
+</ul>
+<p>For each, use the <strong>Included Concepts</strong> tab to see what the expression resolves to, and the <strong>Included Source Codes</strong> tab to check what you are capturing.</p>
+<h2 id="step-3-define-the-cohort">Step 3 — Define the cohort</h2>
+<p>Go to <strong>Cohort Definitions</strong> and open the cohort you built before class, or build it step by step so the group sees each requirement narrow the count:</p>
+<ol>
+<li><strong>Entry event:</strong> the first riluzole drug exposure.</li>
+<li><strong>Inclusion rule 1:</strong> a motor neuron disease diagnosis on or before the index date.</li>
+<li><strong>Follow-up check:</strong> save the cohort with the first two criteria as the denominator. In a copy, require at least one ALSFRS-R total in days 1 to 365 after entry. Check the concept’s assigned domain, numeric value and range. Use a separate query for item records or nonstandard mappings.</li>
+</ol>
+<h2 id="step-4-generate-and-read-the-counts">Step 4 — Generate and read the counts</h2>
+<p>Open <strong>Generation</strong> and generate the definitions against the same training source. Review attrition and count distinct people at each step.</p>
+<ul>
+<li>How many have a first recorded riluzole exposure?</li>
+<li>How many also have a documented MND diagnosis by entry?</li>
+<li>Of those, how many have a follow-up total? Express the fraction only if the denominator is positive.</li>
+</ul>
+<p>If no one meets the entry criteria, this exercise cannot establish whether the outcome is missing. Try a diagnosis-only cohort to study coverage separately. Requiring a future score changes who is selected. Retain the original denominator to describe missing follow-up.</p>
+<h2 id="step-5-work-out-which-kind-of-empty-it-is">Step 5 — Work out which kind of empty it is</h2>
+<p>When a cohort comes back empty, several causes look the same on screen and call for different next steps:</p>
+<ul>
+<li><strong>A concept problem.</strong> The codes are in the source and were left unmapped, so a query on standard concepts misses them. Ask your steward about mapping.</li>
+<li><strong>A population problem.</strong> The people are not in this source, or are too few. Take the question to a source that has them.</li>
+<li>
+<p><strong>A data capture problem.</strong> The people are there and the information exists, but it was never recorded as structured data. This is the ALSFRS-R at many sites. The next step is to find out where the scores are kept (often clinic notes) and what it would take to extract them.</p>
+</li>
+<li>
+<p><strong>A logic or timing problem.</strong> Verify the index date, date filters, observation requirements and domain. Compare counts before and after applying the window.</p>
+</li>
+</ul>
+<p>Use the <a href="../../als-use-case/">ALS use case</a> to count structured totals in a synthetic training database. For the text exercise, use fictional notes.</p>
+<h2 id="step-6-take-the-definition-with-you">Step 6 — Take the definition with you</h2>
+<p>The public ATLAS demo cannot run your study, and the definition you built there can be used elsewhere:</p>
+<ul>
+<li><strong>Export the cohort definition</strong> (JSON) for reuse in an ATLAS training environment with synthetic records only.</li>
+<li>Use the exported JSON and SQL with the <strong>HADES R packages</strong> (for example CohortGenerator), after checking the package version, SQL dialect, permissions and source conventions. The Book of OHDSI (chapter 8) describes designing an analysis in a public ATLAS and running the exported code where the data are.</li>
+</ul>
+<h2 id="what-you-showed-in-this-walkthrough">What you showed in this walkthrough</h2>
+<ul>
+<li>You can confirm concept existence and standard status from Search.</li>
+<li>You can tell concept existence from concept presence by reading counts.</li>
+<li>You can build a cohort and see each requirement narrow it.</li>
+<li>You can tell a concept problem, a population problem, and a data capture problem apart, and act differently on each.</li>
+</ul>
+<p>Next, explore <a href="../05-network-feasibility/">network feasibility</a> as a planning exercise. To see which OHDSI tool answers each feasibility check, see the <a href="../08-checks-to-tools/">checks-to-tools appendix</a>.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

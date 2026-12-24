@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/feasibility-first/03-vocab-and-cdm-primer/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulary and CDM Essentials | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/feasibility-first/03-vocab-and-cdm-primer/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="vocabulary-and-cdm-essentials">Vocabulary and CDM Essentials</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p><em>Segment 3 · 14–18 minutes</em></p>
+<p>You do not need to master the OMOP CDM to assess feasibility. You need enough of the vocabulary model to answer two questions: does a standard concept exist for the thing I care about, and is it actually present in the data. This page gives you that much, oriented toward feasibility. For the full treatment, see <a href="../../modules/day-01-omop-cdm/">Day 1 · OMOP CDM</a> and <a href="../../modules/day-02-vocab-dqd/">Day 2 · Vocabulary &amp; Data Quality</a>.</p>
+<h2 id="the-cdm-in-one-paragraph">The CDM in one paragraph</h2>
+<p>OMOP defines a common structure for records from sources such as EHRs and claims. Local teams transform patient information into <code>PERSON</code>, source-specific observation spans into <code>OBSERVATION_PERIOD</code>, and clinical events into domain tables. A common structure makes cohort definitions easier to reuse. Verify the installed vocabulary, source coverage and local mappings at each site.</p>
+<h2 id="concepts-standard-and-non-standard">Concepts, standard and non-standard</h2>
+<p>Every clinical idea in OMOP is a <strong>concept</strong> with a numeric <code>concept_id</code>. The critical distinction for feasibility is standard versus non-standard.</p>
+<ul>
+<li>A <strong>standard concept</strong> is the one canonical representation OMOP uses for a clinical idea. Conditions are standardized to SNOMED CT, drugs to RxNorm and its extension, measurements largely to LOINC. When you build a cohort, you build it from standard concepts.</li>
+<li>A <strong>non-standard (source) concept</strong> is a code from the original source, such as an ICD-10-CM diagnosis or an NDC drug code. These are mapped to standard concepts through the vocabulary's "Maps to" relationships during ETL.</li>
+</ul>
+<p>For feasibility, the consequence is this: your source might record ALS as an ICD-10-CM code (G12.21), but you query for the SNOMED standard concept. If the ETL mapped ICD-10 to SNOMED correctly, your query finds those people. If a code was left unmapped, those records are invisible to a standard-concept query even though the information is sitting in the source. That is why "what is the unmapped rate?" is a steward question, not a technicality.</p>
+<h2 id="domains-decide-where-to-look">Domains decide where to look</h2>
+<p>A concept belongs to a <strong>domain</strong>, and the domain tells you which table holds its records. Check it before you count:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Idea</th>
+<th style="text-align: left;">Domain</th>
+<th style="text-align: left;">Table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Motor neuron disease, ALS</td>
+<td style="text-align: left;">Condition</td>
+<td style="text-align: left;"><code>CONDITION_OCCURRENCE</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Riluzole, edaravone</td>
+<td style="text-align: left;">Drug</td>
+<td style="text-align: left;"><code>DRUG_EXPOSURE</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Serum creatinine</td>
+<td style="text-align: left;">Measurement</td>
+<td style="text-align: left;"><code>MEASUREMENT</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">ALSFRS-R scores</td>
+<td style="text-align: left;">Observation or Measurement</td>
+<td style="text-align: left;">depends on how the site mapped them, and often not structured at all</td>
+</tr>
+</tbody>
+</table>
+<p>If you look for a drug in the condition table you will find nothing and wrongly conclude the data is missing. Always confirm the domain first.</p>
+<h2 id="concept-sets-and-hierarchies">Concept sets and hierarchies</h2>
+<p>You rarely want a single concept. "Motor neuron disease" has more specific descendants, including ALS. OMOP vocabularies are hierarchical, so you can select a parent concept and include its descendants in one move. A <strong>concept set</strong> is a named, reusable bundle of concepts plus rules like "include descendants" or "exclude" a branch. You will build concept sets in ATLAS for motor neuron disease, riluzole, and the ALSFRS-R, and reuse them across every cohort.</p>
+<h2 id="the-three-checks-this-primer-enables">The three checks this primer enables</h2>
+<p>When you open ATLAS in the next section, you are looking for exactly three things:</p>
+<ol>
+<li><strong>Existence.</strong> Search returns a standard concept for your idea, in the expected domain.</li>
+<li><strong>Standard status.</strong> The concept is marked standard, so a cohort query will use it directly.</li>
+<li><strong>Presence and count.</strong> The concept has a nonzero record count in this data source, and enough of it to matter.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Keep two ideas apart and most confusion disappears</p>
+<p><strong>Existence</strong> depends on the vocabulary release and installed content. <strong>Presence and count</strong> depend on the source and its transformation. A concept can exist in the vocabulary and appear zero times in your data.</p>
+</div>
+<h2 id="terms-you-will-hear-briefly">Terms you will hear, briefly</h2>
+<ul>
+<li><strong>Phenotype</strong> — the definition that identifies people with a condition or characteristic from CDM data. A cohort definition is an executable phenotype.</li>
+<li><strong>Cohort</strong> — the set of people who meet a phenotype's entry and qualifying rules over specified time.</li>
+<li><strong>Achilles</strong> — a tool that profiles a data source: counts by domain, concept, age, and so on.</li>
+<li><strong>Vocabulary version</strong> — the dated release of the OMOP vocabularies loaded in your instance. Two instances on different versions can map the same source code differently.</li>
+</ul></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

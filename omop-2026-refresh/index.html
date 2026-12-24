@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-root="../" data-route="omop-2026-refresh/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Data Refresh | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/omop-2026-refresh/">
+<link rel="icon" href="../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../assets/lab/lab.css">
+<link rel="stylesheet" href="../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="2026-data-refresh">2026 Data Refresh</h1>
+<p>Companion to the <a href="../als-tdi-omop-data-set/">ALS TDI OMOP Data Set</a> release notes. This page covers what a recipient needs to work with the 2026 release and how it differs from the 2025 release (version 0.1.0). Read it before comparing the two.</p>
+<hr />
+<h2 id="1-scope">1. Scope</h2>
+<p>All counts here refer to the September 2026 extract. The release covers <strong>708 ARC participants with linked biological samples</strong>, drawn from a registry of 2,014. The mapped instruments and concept sets are unchanged from version 0.1.0: 43 measurement concepts (35 laboratory analytes and 8 self-reported ALS gene concepts) and the same condition concept set. The personal medical history grid is now taken from all four survey rounds rather than round 1 only (see Section 3).</p>
+<p><code>procedure_occurrence</code>, <code>device_exposure</code>, <code>specimen</code>, <code>note</code> and the remaining CDM domains are not populated. Tables use the CDM v5.4 column set. Check local concept loading and run data quality checks before using OHDSI tools.</p>
+<p><strong>Data vintage:</strong> registry surveys 2026-07-05 · central-laboratory results 2026-09-11 · EHR documents 2026-08-05 · release assembled 2026-09-13.</p>
+<h2 id="2-vocabulary">2. Vocabulary</h2>
+<p>Built against the <strong>Athena v5.0 release of 27 February 2026</strong> (version 0.1.0 used 30-AUG-2024). Use that edition for reproducibility. If using a different release, check that the expected gene and history concepts resolve and review vocabulary changes. Vocabularies in use: SNOMED, LOINC (in <code>measurement_source_value</code> on EHR rows), RxNorm, NUCC, UCUM, OMOP Genomic, PPI.</p>
+<p>The release notes list seven local concept definitions (<code>2000000057</code> through <code>2000000062</code> and <code>2000000396</code>). One status, <code>2000000060</code>, is defined but unpopulated. Confirm the supplied concept file and load it alongside the standard tables.</p>
+<p>ALS gene concepts: SOD1 <code>35948140</code> · C9orf72 <code>35954626</code> · TARDBP <code>35964178</code> · FUS <code>19643404</code> · NEK1 <code>35957944</code> · PFN1 <code>35949229</code> · SPG11 <code>35950925</code> · VCP <code>35958302</code>.</p>
+<h2 id="3-structure-and-semantics">3. Structure and semantics</h2>
+<p><strong>Three measurement sources, machine-distinguishable.</strong> <code>measurement_type_concept_id</code> partitions the table: <code>32856</code> central laboratory (56,445 rows, 420 participants), <code>32817</code> EHR-derived (16,934 rows, 47 participants; new in this release), <code>32862</code> self-reported gene results (80 rows, 75 participants). EHR rows carry the registry analyte concepts with the original LOINC code in <code>measurement_source_value</code>, are already deduplicated, and are the only rows with <code>measurement_datetime</code> populated. EHR-derived visits carry <code>care_site_id</code> 21; all others carry 20.</p>
+<p><strong>Measurements and observations link to visits.</strong> <code>visit_occurrence</code> (22,969 rows) spans five classes including survey, ALSFRS-R, participant data, blood draw, EHR lab. Across these classes, 100% of <code>measurement</code> and <code>observation</code> rows resolve to a visit of the matching class. Death dates follow separate rules described below.</p>
+<p><strong>Observation periods span recorded non-death event dates</strong>, deliberately including retrospective self-reported dates such as symptom onset and medication history. These dates can precede active follow-up. Death dates are the one exception: they are year-imputed (nine are placeholders) and are excluded from the period calculation, so a period may end before a participant's recorded death date. No other period ends after the extraction date. Participants with no dated event (10 of 708) carry no period. If your person-time method requires data-capture contact only, derive spans by filtering events on the type concepts above.</p>
+<p><strong>Survey responses and repeated ALSFRS-R assessments</strong></p>
+<p>Apart from ALSFRS-R and conditions, each survey item carries one current instance per participant, using the most recent informative answer. Diagnosis, El Escorial certainty and onset site resolved this way for the first time in this release, so version 0.1.0 reports different values for them: <strong>replace it rather than pooling</strong>. Multi-select items (family history, occupational industry, onset site) carry one row per selected value. Interval-anchored follow-up questions ("hospitalized in the past 3 months?") are outside the mapped footprint of both releases. ALSFRS-R is the longitudinal record: one row per scale item per assessment, 17,313 assessments over 670 participants; same-day duplicate assessments are retained.</p>
+<p><strong>Personal history in the observation table</strong> includes affirmative reports from all rounds, with one row per participant per condition, dated to the round that first reported it (485 rows, 304 participants). A later blank is silence, not retraction. The module contains no explicit negations. Note the lifestyle smoking item maps round 1's lifetime-history question only; the follow-up rounds ask a different question (current smoking) that is not mapped.</p>
+<p><strong>Medications are deduplicated</strong> (3,142 rows, 529 participants); version 0.1.0 emitted one row per source re-export, so its counts are inflated roughly fourfold and are not comparable. Imputed death dates use 31 December of the death year, capped at the extraction date.</p>
+<h2 id="4-known-limitations">4. Known limitations</h2>
+<ul>
+<li>Nine <code>death</code> rows carry the placeholder date <strong>1900-01-01</strong> for deaths with an unknown date. Exclude this placeholder from event-time calculations.</li>
+<li><code>unit_concept_id</code> is <code>0</code> on dimensionless ratios by design (A/G, BUN/creatinine); elsewhere it is populated on 94.3% of central-laboratory and 90.1% of EHR rows. Rows whose source unit could not be established are excluded rather than delivered unitless.</li>
+<li>Bulbar and trunk onset sites map to <code>value_as_concept_id = 0</code> with the verbatim site in <code>value_source_value</code>.</li>
+<li>Free-text "other" write-in fields are not mapped (family history and personal medical history forms).</li>
+<li>A small number of participants carry no diagnosis row (only recorded answer was uninformative) or no onset site (onset is taken from the New Enrollee Survey only).</li>
+<li>EHR encounter structure is not imported; EHR-derived visits are date-based extract visits.</li>
+</ul>
+<h2 id="5-working-with-these-data">5. Working with these data</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What to know</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joining registry blood draws to EHR labs</td>
+<td>Both carry the same 35 registry analyte concepts; LOINC is in <code>measurement_source_value</code></td>
+<td>For pairs, match within person on comparable analyte, specimen, method, units and a defined date window. Check ties and duplicate matches. See the <a href="../sql-lab/">SQL lab</a>.</td>
+</tr>
+<tr>
+<td>Distinguishing data sources</td>
+<td>Type concepts partition sources: <code>32856</code> lab, <code>32817</code> EHR, <code>32862</code> self-report</td>
+<td>Filter on the type concept</td>
+</tr>
+<tr>
+<td>Person-time or incidence</td>
+<td>Periods include retrospective self-reported dates by design</td>
+<td>Derive contact-based spans via type concepts if needed</td>
+</tr>
+<tr>
+<td>Longitudinal history of a survey item</td>
+<td>Only ALSFRS-R is longitudinal</td>
+<td>Other items reflect the most recent informative answer</td>
+</tr>
+<tr>
+<td><code>ethnicity_concept_id = 0</code></td>
+<td>Means unknown, by design</td>
+<td>Treat <code>0</code> as unknown</td>
+</tr>
+<tr>
+<td>Units vs. version 0.1.0</td>
+<td>Unit labels and concepts were corrected in this release (hemoglobin g/dL, mmol/L electrolytes, cells/uL differentials, ALT labelling)</td>
+<td>See the DIVERGENCES documentation before cross-release comparison</td>
+</tr>
+<tr>
+<td>Date formats</td>
+<td>Registry dates are US format, EHR dates are ISO 8601</td>
+<td>Parse explicitly</td>
+</tr>
+<tr>
+<td>Any comparison with version 0.1.0</td>
+<td>Diagnosis, certainty, onset site, measurements, medications and visit structure all differ</td>
+<td>Replace it with this release</td>
+</tr>
+<tr>
+<td>Loading vocabularies</td>
+<td>Gene and custom concepts need the 27-FEB-2026 release plus the supplied local concepts</td>
+<td>Load both</td>
+</tr>
+</tbody>
+</table>
+<p>Working from the raw survey exports instead: yes/no columns sometimes carry an HTML checkmark instead of "Yes", and free text mixes three apostrophe encodings. Normalize both.</p>
+<h2 id="6-provenance">6. Provenance</h2>
+<p>The registry-side transform and the EHR side (built with the open-source <strong><a href="https://alstdi.github.io/RegistryForgeALS/">Registry Forge ALS</a></strong>; <a href="https://doi.org/10.1093/jamiaopen/ooag200">Boyce et al., <em>JAMIA Open</em> (2026)</a>) are documented in the METHODS and QC files that accompany the delivery. Documents containing participant names are excluded by policy and are never a pipeline input. Detailed documentation and person-level inclusion accounting are available to data recipients on request.</p>
+<h2 id="7-caution">7. Caution</h2>
+<p>These data are participant self-report plus central-laboratory results plus patient-mediated EHR extracts. The file has not undergone comprehensive clinical adjudication.</p>
+<p>Questions and data problem reports: <a href="mailto:dboyce@als.net">dboyce@als.net</a>.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../assets/hub/data.js?v=records1"></script>
+<script src="../assets/hub/tools.js?v=methods4"></script>
+<script src="../assets/hub/filelab.js?v=course3"></script>
+<script src="../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../assets/hub/venues.js?v=methods4"></script>
+<script src="../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../assets/hub/precedents.js?v=records1"></script>
+<script src="../assets/hub/review.js?v=arc-study1"></script>
+<script src="../assets/hub/teaching.js?v=records1"></script>
+<script src="../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../assets/hub/research.js?v=records1"></script>
+<script src="../assets/hub/app.js?v=methods4"></script>
+</body></html>

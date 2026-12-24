@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/community/faq/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/community/faq/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="faq"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15H6l-4 4V3a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1m5-6v14l-4-4H8a1 1 0 0 1-1-1v-1h14V8h1a1 1 0 0 1 1 1M8.19 4c-.87 0-1.57.2-2.11.59-.52.41-.78.98-.77 1.77l.01.03h1.93c.01-.3.1-.53.28-.69a1 1 0 0 1 .66-.23c.31 0 .57.1.75.28.18.19.26.45.26.75 0 .32-.07.59-.23.82-.14.23-.35.43-.61.59-.51.34-.86.64-1.05.91C7.11 9.08 7 9.5 7 10h2c0-.31.04-.56.13-.74s.26-.36.51-.52c.45-.24.82-.53 1.11-.93s.44-.81.44-1.31c0-.76-.27-1.37-.81-1.82C9.85 4.23 9.12 4 8.19 4M7 11v2h2v-2zm6 2h2v-2h-2zm0-9v6h2V4z"/></svg></span> FAQ</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>Answers to the most common questions from past cohorts, organized by topic.</p>
+<hr />
+<h2 id="omop-cdm-fundamentals">OMOP CDM Fundamentals</h2>
+<details class="question">
+<summary>What is the OMOP CDM and what problem does it solve?</summary>
+<p>The <strong>Observational Medical Outcomes Partnership Common Data Model (OMOP CDM)</strong> is a standardized relational database schema for health data, maintained by the OHDSI community. A local transformation maps available source data to shared fields and concepts. Check coverage, coding and follow-up at each site before comparing results.</p>
+</details>
+<details class="question">
+<summary>What is the difference between a standard and a non-standard concept?</summary>
+<p>A <strong>standard concept</strong> (<code>standard_concept = 'S'</code>) is the canonical concept used for analysis in OMOP. ATLAS cohort criteria commonly query the standard concept fields. Source vocabularies such as ICD-9-CM, ICD-10-CM, and NDC contain <strong>non-standard concepts</strong> that map to standard ones via <code>Maps to</code> relationships. A third status, <strong>classification</strong> (<code>standard_concept = 'C'</code>), is used for grouping concepts such as ATC drug classes: they are not stored in the clinical tables and reach the data through their standard descendants.</p>
+<p>In practice, a concept set made only of ICD-10-CM codes (non-standard) will not match records in the standard concept fields. Build concept sets on standard concepts, or classification concepts with descendants, and use the <strong>Included Source Codes</strong> tab in ATLAS to check coverage.</p>
+</details>
+<details class="question">
+<summary>Why does OMOP use SNOMED for conditions but RxNorm for drugs?</summary>
+<p>Standard status is assigned concept by concept, and in each domain a small number of vocabularies supply most of the standard concepts:</p>
+<ul>
+<li><strong>Conditions / Diagnoses → SNOMED CT</strong>: a rich, hierarchical ontology with broad international adoption.</li>
+<li><strong>Drugs → RxNorm</strong> (ingredients and clinical drug forms) / <strong>ATC</strong> (drug classes): RxNorm is maintained by the NLM and is the standard for US drug data; ATC provides a classification hierarchy for drugs.</li>
+<li><strong>Measurements / Labs → LOINC</strong>: the standard for clinical observation codes.</li>
+<li><strong>Procedures → SNOMED CT</strong>, <strong>CPT4</strong>, <strong>HCPCS</strong>, and <strong>ICD-10-PCS</strong>.</li>
+</ul>
+<p>The key insight is that OMOP normalizes across all these vocabularies into a single <code>concept</code> table, and the <code>concept_ancestor</code> table provides cross-vocabulary hierarchy traversal.</p>
+</details>
+<details class="question">
+<summary>What is the <code>concept_ancestor</code> table used for?</summary>
+<p><code>concept_ancestor</code> stores pre-computed transitive ancestor/descendant pairs for all concepts that have hierarchical relationships. It is what makes <strong>"include descendants"</strong> work in a concept set.</p>
+<p>Instead of listing every specific drug product for riluzole, you join <code>drug_exposure</code> to <code>concept_ancestor</code> on <code>ancestor_concept_id = [riluzole ingredient concept]</code> and the join automatically returns all products and formulations below that ingredient in the hierarchy.</p>
+</details>
+<details class="question">
+<summary>What is an observation period, and why does it matter for cohort logic?</summary>
+<p>The <code>observation_period</code> table describes source-defined spans of observation. Review how the site constructed them before treating them as continuous follow-up.</p>
+<p>For example, a registry may include a retrospective report of symptom onset. A 365-day span between onset and a medication record does not establish a year of medication surveillance. Check prior observation and prior exposure separately, and describe a new user as newly observed in that source.</p>
+</details>
+<hr />
+<h2 id="atlas-concept-sets">Atlas &amp; Concept Sets</h2>
+<details class="question">
+<summary>Why does my concept set return 0 results when I validate it with SQL?</summary>
+<p>The most common causes:</p>
+<ol>
+<li><strong>Non-standard concepts in the set.</strong> Open the <strong>Included Concepts</strong> tab in Atlas and check the standard concept column. A concept shown as Non-Standard will not match records in the standard concept fields of the CDM.</li>
+<li><strong>Missing "Include Descendants."</strong> You added the parent concept (e.g., Motor neuron disease) but did not toggle "Include Descendants," so the query only looks for that exact concept_id — not the more specific concepts below it.</li>
+<li><strong>Schema or CDM version mismatch.</strong> You are querying a different schema or CDM version than Atlas generated against.</li>
+<li><strong>Concept_id = 0 in CDM records.</strong> Your CDM may have a high proportion of unmapped source codes (concept_id 0), which will not match any standard concept set.</li>
+</ol>
+</details>
+<details class="question">
+<summary>What do the Included Concepts and Included Source Codes tabs show in Atlas?</summary>
+<ul>
+<li><strong>Included Concepts:</strong> every concept the concept set expression resolves to (the concepts you added, plus their descendants where you checked Descendants), with its standard status.</li>
+<li><strong>Included Source Codes:</strong> the source codes (ICD-10-CM, NDC, and so on) that map to those concepts. Compare these vocabulary mappings with the actual source codes and unmapped rows in your data.</li>
+</ul>
+<p>A concept set that looks complete under Included Concepts may still have gaps if the source codes at your site do not map to it. Local codes absent from the vocabulary require a separate review. The <strong>Mapped</strong> checkbox in the expression is a different thing: it adds mapped source concepts to the set itself. Tab labels differ a little between ATLAS versions.</p>
+</details>
+<details class="question">
+<summary>What is the 'exit strategy' in a cohort definition?</summary>
+<p>The exit strategy defines when a person <em>leaves</em> the cohort. Common options in Atlas:</p>
+<ul>
+<li><strong>End of observation period:</strong> person stays in the cohort until their data ends.</li>
+<li><strong>End of continuous drug exposure + gap:</strong> useful for drug era cohorts — the person exits when a specified gap in drug supply has elapsed (e.g., 30 days without a fill).</li>
+<li><strong>Fixed duration:</strong> the person exits a set number of days after index.</li>
+</ul>
+<p>This choice can change follow-up time and overlapping episodes even when the number of eligible people stays constant.</p>
+</details>
+<details class="question">
+<summary>Can I export a cohort SQL from Atlas and run it myself?</summary>
+<p>Yes — this is a core skill of the program. In Atlas, open any cohort definition, open the <strong>Export</strong> tab, and choose SQL and your dialect. The exported SQL has parameters (CDM schema, target cohort table, cohort ID) that you fill in before running it, and it can overwrite rows in the destination table. Use a dedicated, approved training table for generation. A simpler check is to count the rows ATLAS already generated in the results schema cohort table.</p>
+</details>
+<hr />
+<h2 id="data-quality">Data Quality</h2>
+<details class="question">
+<summary>What does the Data Quality Dashboard check?</summary>
+<p>DQD runs a library of checks against the CDM and labels each check type with the terms of the Kahn framework: a category, a subcategory where one applies, and a context.</p>
+<ul>
+<li><strong>Conformance:</strong> do values follow the expected format, type, and relational rules? (For example, all <code>drug_concept_id</code> values exist in the <code>concept</code> table and belong to the Drug domain.)</li>
+<li><strong>Completeness:</strong> are values present where expected? (For example, what percent of <code>condition_occurrence</code> rows have a concept_id of 0?)</li>
+<li><strong>Plausibility:</strong> are values believable? (For example, no birth years in the future and no events dated before birth.)</li>
+</ul>
+<p>Most DQD check types are labeled verification, meaning the data are compared with expectations that come from the system itself. DQD covers part of the framework: no check type is labeled uniqueness plausibility, and DQD does not compare your rates with published benchmarks, which is validation work a study team does separately. See the <a href="../../modules/day-02-vocab-dqd/">Day 2 module</a> for the table of labels.</p>
+<p>Each check has a <strong>threshold</strong>, the percent of failing rows a site will accept. A failed check means the failure rate exceeds the threshold. A failure is not always fatal to an analysis, and the task is to judge which failures threaten <em>your specific study question</em>.</p>
+</details>
+<details class="question">
+<summary>If my DQD has failures, should I stop my analysis?</summary>
+<p>Not necessarily. The question is whether the specific failures affect the analysis you want to run. A high rate of unmapped conditions (concept_id = 0) may have little effect on a drug utilization study that uses no condition data. The same failure can undermine a cohort whose entry event is built on conditions.</p>
+<p>The process: read the failure → identify what it affects → decide if it threatens your specific question → document your decision in the study protocol.</p>
+</details>
+<hr />
+<h2 id="environment-technical-setup">Environment &amp; Technical Setup</h2>
+<details class="question">
+<summary>Why can't I connect DatabaseConnector to my database?</summary>
+<p>Check the following with your local administrator.</p>
+<ol>
+<li><strong>Java not installed, or not found by R.</strong> Run <code>system("java -version")</code> inside RStudio (not a terminal). If it returns an error, follow the Java step in the <a href="https://ohdsi.github.io/Hades/rSetup.html">HADES R setup guide</a> and restart RStudio.</li>
+<li><strong>JDBC driver not downloaded.</strong> Run <code>downloadJdbcDrivers("[your dbms]")</code> to get the right driver file.</li>
+<li><strong>Wrong <code>pathToDriver</code> in <code>createConnectionDetails</code>.</strong> The path must point to the folder <em>containing</em> the <code>.jar</code> file, not the <code>.jar</code> file itself.</li>
+<li><strong>Firewall or VPN.</strong> Your institution's network may block the database port from outside the VPN. Connect to VPN first.</li>
+<li><strong>Wrong <code>dbms</code> string.</strong> Examples include <code>"postgresql"</code>, <code>"sql server"</code>, <code>"oracle"</code>, <code>"bigquery"</code>, <code>"spark"</code>, <code>"snowflake"</code>. Check the DatabaseConnector documentation for the exact string.</li>
+</ol>
+</details>
+<details class="question">
+<summary>My Atlas cohort count doesn't match my SQL count. Why?</summary>
+<p>Common reconciliation checklist:</p>
+<ol>
+<li><strong>Same CDM and vocabulary version?</strong> Atlas generates against the CDM it is connected to; your SQL client may be pointing to a different schema or snapshot.</li>
+<li><strong>Same results schema?</strong> The cohort table is in a <em>results</em> schema, not the CDM schema. Confirm both Atlas and your query target the same results schema and cohort table.</li>
+<li><strong>Different things being counted.</strong> A cohort count is persons (or cohort entries), and a query on a domain table counts records. Compare persons with persons and records with records.</li>
+<li><strong>Date window mismatch.</strong> A cohort inclusion rule with a temporal window (e.g., "365 days prior observation") may apply differently in Atlas-generated SQL vs. a simplified manual query.</li>
+</ol>
+</details>
+<details class="question">
+<summary>What is the difference between Databricks and DBeaver?</summary>
+<ul>
+<li><strong>Databricks</strong> is a cloud data platform / SQL warehouse — it's where your CDM data lives and where SQL queries execute <em>against the database</em>. It has a built-in notebook interface.</li>
+<li><strong>DBeaver</strong> is a SQL client application you install locally — it connects to any JDBC-compatible database (including Databricks, Postgres, Snowflake, SQL Server) and lets you write and run SQL. Protect local exports, query history and saved connections according to site policy.</li>
+</ul>
+<p>Many sites use both: Databricks hosts the CDM, and analysts use DBeaver (or Databricks notebooks) to query it.</p>
+</details>
+<hr />
+<h2 id="program-logistics">Program Logistics</h2>
+<details class="question">
+<summary>Can I use the materials from this program at my institution?</summary>
+<p>Check the <a href="https://github.com/ALSTDI/ALS-RWE/blob/main/LICENSE">repository license</a> and any third-party terms. Keep the license notice with covered material. Use the <a href="../../resources/">plain slide template</a> and keep site-specific connection details in a private, approved workspace.</p>
+</details>
+<details class="question">
+<summary>Are sessions recorded?</summary>
+<p>Your local organizer sets the schedule and recording policy. The materials are available for independent study.</p>
+</details>
+<details class="question">
+<summary>I missed a session. How do I catch up?</summary>
+<p>Read the module, complete its exercise and compare your results with the facilitator prompts. Use the downloadable slides or ask your instructor about local support.</p>
+</details>
+<details class="question">
+<summary>How do I report a bug or suggest an improvement to the site?</summary>
+<p>Open an issue on the <a href="https://github.com/ALSTDI/ALS-RWE/issues">ALSTDI/ALS-RWE GitHub repository</a>. Include a brief description of what you found or what you'd like to see.</p>
+</details>
+<hr />
+<blockquote>
+<p><a href="../weekly-meeting/">Weekly Meeting <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span></a> · <a href="../office-hours/">Office Hours <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span></a> · <a href="../../resources/">Resources <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span></a></p>
+</blockquote></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

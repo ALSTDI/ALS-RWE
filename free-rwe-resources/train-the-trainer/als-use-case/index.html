@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-root="../../../" data-route="free-rwe-resources/train-the-trainer/als-use-case/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ALS Use Case: Motor Neuron Disease, ALS Medications, and the ALSFRS-R | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/als-use-case/">
+<link rel="icon" href="../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="the-als-use-case-motor-neuron-disease-als-medications-and-the-alsfrs-r">The ALS Use Case: Motor Neuron Disease, ALS Medications, and the ALSFRS-R</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>Follow an ALS example from vocabulary lookup to feasibility assessment. An initial motor neuron disease (MND) screen can include several diagnoses. An ALS-specific analysis needs a narrower, reviewed definition.</p>
+<h2 id="the-running-question">The running question</h2>
+<blockquote>
+<p>Among people with a recorded motor neuron disease diagnosis, how often is a Revised ALS Functional Rating Scale (ALSFRS-R) total available in the year after their first recorded riluzole exposure?</p>
+</blockquote>
+<p>Count people who meet the entry criteria before looking at follow-up. Keep people without a score in that denominator. Report how many have at least one total in days 1 to 365, how many have repeated totals and how many have only item-level records. This exercise describes data coverage. Estimating treatment effects would require a different design.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Part of the question</th>
+<th style="text-align: left;">Domain</th>
+<th style="text-align: left;">How it is defined in this program</th>
+<th style="text-align: left;">Where it is taught</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Motor neuron disease</td>
+<td style="text-align: left;">Condition</td>
+<td style="text-align: left;">The SNOMED concept "Motor neuron disease" (code 37340000) with its descendants, which include amyotrophic lateral sclerosis (ALS, concept_id 373182)</td>
+<td style="text-align: left;">Day 1 hierarchy, Day 2 concept sets, Day 3 inclusion rule</td>
+</tr>
+<tr>
+<td style="text-align: left;">ALS medications</td>
+<td style="text-align: left;">Drug</td>
+<td style="text-align: left;">The RxNorm ingredients riluzole and edaravone with their descendants, plus other ALS medications your site records</td>
+<td style="text-align: left;">Day 2 concept sets, Day 3 entry event, Day 5 pathways</td>
+</tr>
+<tr>
+<td style="text-align: left;">ALSFRS-R</td>
+<td style="text-align: left;">Observation or Measurement, depending on the site</td>
+<td style="text-align: left;">The LOINC codes for the scale, the total score, and the items</td>
+<td style="text-align: left;">Day 1 domains, Day 2 data quality, Feasibility First</td>
+</tr>
+</tbody>
+</table>
+<p>Confirm every concept ID and code in <a href="https://athena.ohdsi.org/">Athena</a> for the vocabulary version your site runs. The lookup queries below do that inside your own CDM.</p>
+<h2 id="motor-neuron-disease-and-the-terms-below-it">Motor neuron disease and the terms below it</h2>
+<p>Compare the broad set with a second concept set based on amyotrophic lateral sclerosis (SNOMED CT code <code>86044005</code>). Review the extra diagnoses with a clinician and report how counts change. The release documentation identifies OMOP concept ID <code>373182</code> for ALS. Verify that mapping locally.</p>
+<p>The examples use <code>cdm</code> as the schema. Bind the colon-prefixed parameter to the OMOP concept ID returned by the first query or replace it with that numeric ID in a training copy.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">-- Find the concept, then list what sits below it</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">concept_id</span><span class="p">,</span><span class="w"> </span><span class="n">concept_name</span><span class="p">,</span><span class="w"> </span><span class="n">standard_concept</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="n">concept</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">vocabulary_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'SNOMED'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">concept_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'37340000'</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">standard_concept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'S'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">invalid_reason</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">concept_id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">concept_name</span><span class="p">,</span><span class="w"> </span><span class="n">ca</span><span class="p">.</span><span class="n">min_levels_of_separation</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">FROM</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="n">concept_ancestor</span><span class="w"> </span><span class="n">ca</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="n">concept</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">concept_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ca</span><span class="p">.</span><span class="n">descendant_concept_id</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">ca</span><span class="p">.</span><span class="n">ancestor_concept_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">motor_neuron_disease_concept_id</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">ca</span><span class="p">.</span><span class="n">min_levels_of_separation</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">concept_name</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Trace ICD-10-CM G12.21 (amyotrophic lateral sclerosis) through the active <code>Maps to</code> relationships in your vocabulary using the <a href="../exercises/code_snippets/day-01-snippets/">Day 1 queries</a>. Verify that your extract uses these mappings.</p>
+<h2 id="als-medications">ALS medications</h2>
+<p>Build separate ingredient sets for riluzole and edaravone, including descendants. Use only the riluzole set for entry. Confirm whether the source records orders, administrations, dispensing or self-reports. Two points about data capture come up in the labs:</p>
+<ul>
+<li>A medication given by infusion in a clinic may be recorded as a procedure, or not at all, and will then be missing from <code>drug_exposure</code>.</li>
+<li>Medications supplied outside the health system may not appear in an EHR-derived CDM.</li>
+</ul>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">concept_id</span><span class="p">,</span><span class="w"> </span><span class="n">concept_name</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="n">concept</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">vocabulary_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'RxNorm'</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">concept_class_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Ingredient'</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">standard_concept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'S'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">invalid_reason</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="k">LOWER</span><span class="p">(</span><span class="n">concept_name</span><span class="p">)</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'riluzole'</span><span class="p">,</span><span class="w"> </span><span class="s1">'edaravone'</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Riluzole also sits under the ATC class N07XX (other nervous system drugs). That class is a classification concept and is too broad to use as an ALS medication set, which is why the labs list ingredients.</p>
+<h2 id="the-alsfrs-r-coded-in-loinc-often-recorded-in-notes">The ALSFRS-R: coded in LOINC, often recorded in notes</h2>
+<p>LOINC distinguishes the panel, individual questions and total score. For the primary coverage check, use a numeric total from 0 through 48. Count item-level records and panel mentions separately. Check the local vocabulary for active mappings, standard status and assigned domains.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">LOINC code</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">82954-9</td>
+<td style="text-align: left;">Amyotrophic lateral sclerosis functional rating scale - revised [ALSFRS-R] (the panel)</td>
+</tr>
+<tr>
+<td style="text-align: left;">82953-1</td>
+<td style="text-align: left;">Total score [ALSFRS-R]</td>
+</tr>
+<tr>
+<td style="text-align: left;">82940-8</td>
+<td style="text-align: left;">Speech [ALSFRS-R]</td>
+</tr>
+<tr>
+<td style="text-align: left;">82941-6</td>
+<td style="text-align: left;">Salivation [ALSFRS-R]</td>
+</tr>
+<tr>
+<td style="text-align: left;">82948-1</td>
+<td style="text-align: left;">Walking [ALSFRS-R]</td>
+</tr>
+</tbody>
+</table>
+<p>The remaining items have their own codes in the same panel, including an alternate "cutting food" item for people with a gastrostomy. LOINC describes the scale as twelve items, each rated 0 to 4, for a total of 0 to 48.</p>
+<p>A clinic may store the score in a structured form, a note or both. Check which sources reached the extract. These initial counts cover the entire database. Restrict to the study cohort and follow-up dates when calculating the coverage proportion.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">-- 1. The ALSFRS-R concepts in your vocabulary, with the domain each one is assigned to</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">concept_id</span><span class="p">,</span><span class="w"> </span><span class="n">concept_code</span><span class="p">,</span><span class="w"> </span><span class="n">concept_name</span><span class="p">,</span><span class="w"> </span><span class="n">domain_id</span><span class="p">,</span><span class="w"> </span><span class="n">standard_concept</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="n">concept</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">vocabulary_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'LOINC'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">concept_name</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'%ALSFRS-R%'</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">concept_code</span><span class="p">;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1">-- 2. Count candidate numeric totals, separately for each source table.</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">SELECT</span><span class="w"> </span><span class="s1">'observation'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">source_table</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">n_rows</span><span class="p">,</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">person_id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">persons</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">FROM</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="n">observation</span><span class="w"> </span><span class="n">o</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="n">concept</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">concept_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">observation_concept_id</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">vocabulary_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'LOINC'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">concept_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'82953-1'</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">value_as_number</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">48</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="k">UNION</span><span class="w"> </span><span class="k">ALL</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="k">SELECT</span><span class="w"> </span><span class="s1">'measurement'</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">person_id</span><span class="p">)</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="k">FROM</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="n">measurement</span><span class="w"> </span><span class="n">m</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="n">concept</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">concept_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">measurement_concept_id</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">vocabulary_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'LOINC'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">concept_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'82953-1'</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">value_as_number</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">48</span><span class="p">;</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="c1">-- 3. If your CDM has a NOTE table, do the notes mention the scale?</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">notes</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">person_id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">persons</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="k">FROM</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="n">note</span>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">LOWER</span><span class="p">(</span><span class="n">note_text</span><span class="p">)</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'%alsfrs%'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>A zero count means this query found no qualifying totals. Check the vocabulary release, local codes, source fields, value types, domain mapping and extraction scope before concluding that scores were never collected. Review out-of-range values and distinguish missing totals from incomplete item sets. If both tables contain scores, look for duplicates before combining them.</p>
+<p>Run the note query only against a training table of synthetic notes. A text match can be a template, reference to the original ALSFRS, or an earlier result copied into a later note. Validate the score, instrument version and assessment date against a reviewed sample before using extracted results.</p>
+<h2 id="how-the-als-tdi-omop-data-set-records-these">How the ALS TDI OMOP data set records these</h2>
+<p>The <a href="../../../als-tdi-omop-data-set/">ALS TDI OMOP data set</a> is an example of a source that does hold structured ALSFRS-R scores. As documented on that page and in the <a href="../../../omop-2026-refresh/">2026 data refresh</a>:</p>
+<ul>
+<li><strong>ALSFRS-R</strong> item and total rows are recorded in <code>observation</code> with numeric scores in <code>value_as_number</code>. Confirm the concept-to-item mapping for the release. Check for duplicate assessments on the same day and link items to the correct assessment before deriving a total.</li>
+<li><strong>Diagnosis</strong> entries use <code>condition_occurrence</code>. The release includes controls and asymptomatic carriers. Inspect the participant group and source response before counting ALS cases.</li>
+<li><strong>Medication</strong> records come from participant reports in <code>drug_exposure</code>. In this release <code>1900-01-01</code> can indicate an unknown start. Flag it before choosing an index date. The recorded history can predate active follow-up, so a year-long observation period alone cannot verify a new start.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>LOINC, ALSFRS-R panel: <a href="https://loinc.org/82954-9">https://loinc.org/82954-9</a></li>
+<li>LOINC, ALSFRS-R total score: <a href="https://loinc.org/82953-1/">https://loinc.org/82953-1/</a></li>
+<li>ALS TDI OMOP data set documentation on this site: <a href="../../../als-tdi-omop-data-set/">overview</a> and <a href="../../../omop-2026-refresh/">2026 data refresh</a></li>
+<li>OMOP CDM v5.4 table reference (NOTE and NOTE_NLP): <a href="https://ohdsi.github.io/CommonDataModel/cdm54.html">https://ohdsi.github.io/CommonDataModel/cdm54.html</a></li>
+</ul></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

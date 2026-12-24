@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/exercises/day-02-vocab-dqd/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercises · Day 2 — Concept Sets in Atlas and SQL Validation | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/exercises/day-02-vocab-dqd/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="exercises-day-2-concept-sets-in-atlas-and-sql-validation">Exercises · Day 2 — Concept Sets in Atlas and SQL Validation</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<div class="admonition info">
+<p class="admonition-title">Primary tool: Atlas</p>
+<p>These exercises use <strong>Atlas</strong> to build concept sets and <strong>your site's CDM</strong> for SQL validation.
+Open Atlas and confirm you can create a new concept set before starting.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">No CDM access? Colab fallback</p>
+<p>If you don't yet have a CDM connection, a synthetic-data companion notebook is available:
+<a href="https://colab.research.google.com/github/ALSTDI/ALS-RWE/blob/main/docs/free-rwe-resources/train-the-trainer/notebooks/Day2-Concept-Sets-and-Data-Quality.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>
+or <a href="../../notebooks/Day2-Concept-Sets-and-Data-Quality.ipynb">download it</a>.</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">What you will do</p>
+<ol>
+<li>Build a concept set in Atlas using descendants.</li>
+<li>Inspect the Included Source Codes tab to confirm coverage.</li>
+<li>Validate the concept set against the CDM with SQL.</li>
+<li>Read one Data Quality Dashboard result and decide whether it affects your study.</li>
+</ol>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Setup and extraction are site specific</p>
+<p>Every institution's environment is different. These steps use Databricks and DBeaver as the SQL client because that is what the reference site uses, but your site may use something else (for example Snowflake, Postgres, BigQuery, SQL Server, or Posit Workbench). The SQL dialect, vocabulary release, source coverage and tool versions can differ. Substitute your local client, connection string, and data access steps wherever Databricks is mentioned.</p>
+</div>
+<hr />
+<h2 id="step-1-build-a-concept-set-warm-up">Step 1: Build a concept set (warm-up)</h2>
+<ol>
+<li>Open Atlas and go to <strong>Concept Sets</strong>, then <strong>New Concept Set</strong>.</li>
+<li>Search for <strong>riluzole</strong> and choose the RxNorm ingredient. Add it to the set and turn on <strong>Descendants</strong> so the products below it are captured.</li>
+<li>Save separate sets for riluzole and edaravone for use in the entry and exclusion rules. Create a combined set only for an all-medication question.</li>
+<li>Save the set with a clear name, for example <code>TtT Day2 ALS medications</code>.</li>
+<li>Build a second set for Day 3, <code>TtT Day2 Motor neuron disease</code>: search for <strong>Motor neuron disease</strong> (SNOMED code 37340000), add it, and turn on <strong>Descendants</strong>.</li>
+</ol>
+<h2 id="step-2-inspect-included-concepts-and-included-source-codes">Step 2: Inspect Included Concepts and Included Source Codes</h2>
+<ol>
+<li>Open the <strong>Included Concepts</strong> tab. The ingredients and the products below them show Standard. Nothing should show Non-Standard. In the Motor neuron disease set, find amyotrophic lateral sclerosis among the included concepts.</li>
+<li>Open the <strong>Included Source Codes</strong> tab. These are the source codes that map to the concepts in your set. Skim them and ask: does this look like complete coverage for your site, or are obvious codes missing?</li>
+</ol>
+<h2 id="step-3-validate-against-the-cdm-with-sql">Step 3: Validate against the CDM with SQL</h2>
+<p>Copy the concept ID of the riluzole ingredient from ATLAS, then run the count yourself in your SQL client. A simple query (adjust schema and client to your site):</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">-- How many drug exposures are riluzole or one of its products?</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">exposures</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">de</span><span class="p">.</span><span class="n">person_id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">persons</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="n">drug_exposure</span><span class="w"> </span><span class="n">de</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">JOIN</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="n">concept_ancestor</span><span class="w"> </span><span class="n">ca</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">     </span><span class="k">ON</span><span class="w"> </span><span class="n">ca</span><span class="p">.</span><span class="n">descendant_concept_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">de</span><span class="p">.</span><span class="n">drug_concept_id</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">ca</span><span class="p">.</span><span class="n">ancestor_concept_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">riluzole_ingredient_concept_id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Compare the exposure row count with the corresponding descendant-inclusive record count (DRC), after checking how your ATLAS source calculates it. RC refers to the exact concept. Distinct people are a separate measure. Cached counts from Achilles may predate the current extract. Larger differences usually trace to a different schema, a different vocabulary version, or a set that does not include descendants.</p>
+<div class="admonition tip">
+<p class="admonition-title">Runnable practice without a CDM</p>
+<p>If you do not yet have a CDM connection, the Day 1 sample notebook builds a tiny synthetic CDM in the notebook itself, so you can practice the same <code>concept_ancestor</code> join logic with no credentials.</p>
+</div>
+<h2 id="step-4-read-one-data-quality-result">Step 4: Read one data quality result</h2>
+<ol>
+<li>Open a Data Quality Dashboard result for your training CDM (or a sample DQD report).</li>
+<li>Find one <strong>failed</strong> check and note (a) its Kahn <strong>category</strong> (conformance, completeness, or plausibility); (b) its <strong>subcategory</strong> if one is shown; (c) its <strong>context</strong> (verification or validation); and (d) its <strong>threshold</strong>.</li>
+<li>Decide, in one sentence, whether that failure would affect a study of riluzole and ALSFRS-R scores. The judgment is the goal of this step, more than the pass and fail counts.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Kahn labels in a DQD report</p>
+<p>Use this to place any check you find. DQD gives every check type a category, a subcategory where one applies, and a context.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Subcategories</th>
+<th>DQD check types with that label (examples)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conformance</td>
+<td>value · relational · computational</td>
+<td><code>fkDomain</code> (value), <code>isForeignKey</code> (relational), <code>fkClass</code> (computational)</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>none</td>
+<td><code>standardConceptRecordCompleteness</code> (rows with <code>concept_id = 0</code>), <code>measureValueCompleteness</code></td>
+</tr>
+<tr>
+<td>Plausibility</td>
+<td>uniqueness · atemporal · temporal</td>
+<td><code>plausibleValueHigh</code> (atemporal), <code>plausibleAfterBirth</code> (temporal); none for uniqueness</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verification</strong> compares the data with expectations that come from the system itself; <strong>validation</strong> compares the data with an external benchmark. Most DQD check types are labeled verification. The validation label is used for <code>isRequired</code>, <code>measurePersonCompleteness</code>, and the plausibleGender checks. DQD does not compare your rates with published estimates; that kind of validation is separate work. Labels read from the <a href="https://ohdsi.github.io/DataQualityDashboard/articles/CheckTypeDescriptions.html">DQD check type definitions</a>, version 2.6.3, on 1 October 2026.</p>
+</div>
+<h2 id="step-5-count-structured-alsfrs-r-records">Step 5: Count structured ALSFRS-R records</h2>
+<p>Run the ALSFRS-R queries on <a href="../../als-use-case/">The ALS use case</a> page: the concepts in your vocabulary, the structured records in <code>observation</code> and <code>measurement</code>, and, if your CDM has a <code>NOTE</code> table, the notes that mention the scale. Write down the counts. If the vocabulary has the concepts and the tables have no records, say where you think the scores are kept at your site and who could confirm it.</p>
+<hr />
+<h2 id="homework">Homework</h2>
+<ul>
+<li>Build a concept set for the ALSFRS-R (the LOINC total score and items) and note which domain the concepts belong to.</li>
+<li>Write two sentences on one data quality failure: what it is, and whether it threatens an analysis you care about.</li>
+</ul>
+<h2 id="instructor-notes">Instructor notes</h2>
+<details>
+<summary>Show facilitation notes</summary>
+
+- Have a volunteer share their screen for the concept set build so the group sees the descendant toggle in action.
+- Expect the Included Source Codes tab to surprise people. It is a quick way to show how source codes reach standard concepts and where coverage is missing.
+- The SQL step is where site differences show. Ask each participant to name their own client and warehouse so the group sees the variety.
+</details></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

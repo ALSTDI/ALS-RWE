@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-root="../" data-route="data-guide/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find and link ALS research data | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/data-guide/">
+<link rel="icon" href="../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../assets/lab/lab.css">
+<link rel="stylesheet" href="../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="find-and-link-als-research-data">Find and link ALS research data</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>Can a clinic blood test fill a gap between two research visits? Start by finding out which specimens, people and dates the study can actually link. A matching test name is only the first step.</p>
+<h2 id="start-with-the-delivery">Start with the delivery</h2>
+<p>Ask the data steward for a file inventory, a data dictionary, a release date and the permitted uses. Keep the original delivery unchanged in the approved workspace. Record the source system, site, export batch, file format, time span and what one row represents. Count people, visits, specimens and results separately.</p>
+<p>The <a href="https://www.als.net/arc/data-commons/">ARC Data Commons</a> and a particular OMOP release can cover different parts of the study. Compare the <a href="../ga4gh/">data dictionary</a> with the <a href="../als-tdi-omop-data-set/">release notes</a>. Request a separate inventory for recordings, notes or molecular files. The examples below describe formats a team might encounter across studies.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Where to look</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registry</td>
+<td>Survey CSV files, form metadata and repeat-instance keys</td>
+<td>Distinguish enrollment from onset and diagnosis. Identify the respondent and scale version.</td>
+</tr>
+<tr>
+<td>Electronic health record (EHR)</td>
+<td>FHIR JSON bundles, C-CDA XML documents, HTML, RTF and PDF attachments</td>
+<td>Count participants with usable content by health system. A connected portal can return very little history.</td>
+</tr>
+<tr>
+<td>Clinical notes</td>
+<td>Neurology reports, respiratory therapy notes and scanned attachments</td>
+<td>Separate service date, signature date and dates recalled in the text. Check whether scans have readable text.</td>
+</tr>
+<tr>
+<td>Pharmacy and claims</td>
+<td>Orders, dispensing files, paid or reversed transactions and coverage periods</td>
+<td>Choose the event that answers the question. A prescription alone cannot establish medication use.</td>
+</tr>
+<tr>
+<td>Speech and movement</td>
+<td>Audio files, accelerometer samples, task logs and derived feature tables</td>
+<td>Link the recording to a session. Check language, device, wear time, placement and processing version.</td>
+</tr>
+<tr>
+<td>Laboratory and molecular data</td>
+<td>Specimen manifest, laboratory export, assay files and genetic test reports</td>
+<td>Follow the specimen from collection to result. Record units, method, batch and detection limits.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/42891488/">Boyce et al.</a> describe the mix of document formats in participant-directed ARC exports. <a href="https://alstdi.github.io/RegistryForgeALS/">Registry Forge</a> provides one example of how to organize them for curation.</p>
+<p>Use the <a href="../guid/">GUID and linkage guide</a> to check which identifiers are compatible. For trial transfers, use the <a href="../cdisc/">CDISC to OMOP crosswalk</a>.</p>
+<h2 id="follow-one-laboratory-result">Follow one laboratory result</h2>
+<ol>
+<li><strong>Resolve the person.</strong> Use the approved crosswalk from each source identifier to the study key. Include the source system in the lookup. Report unresolved and ambiguous links separately. Keep the identity crosswalk outside the analytic files.</li>
+<li><strong>Resolve the event.</strong> In <a href="https://hl7.org/fhir/R4/observation.html">FHIR Observation</a>, examine the test code, components, value, unit, specimen, status and clinically relevant time. Check the specimen record for collection time. A report issue date can be later. Reconcile amended results and repeated exports.</li>
+<li><strong>Check comparability.</strong> Match person, analyte and specimen. Check assay compatibility and unit conversions before comparing numbers. For example, serum creatinine of 8.1 mg/L equals 0.81 mg/dL. A urine creatinine result requires a separate comparison.</li>
+<li><strong>Set the time rule.</strong> For a method comparison, consider a prespecified window around collection. For a baseline predictor, only use information available by baseline. Confirm whether date shifting preserves relative timing across sources.</li>
+<li><strong>Account for every candidate.</strong> Retain the source IDs and time difference. Flag ties, unmatched results and records selected more than once. Two nearby samples may represent separate draws. Count duplicates separately from clinically distinct repeats.</li>
+</ol>
+<p>In the <a href="../sql-lab/">ALS SQL lab</a>, compare exercises 6 and 7. The first join creates 20 candidate pairs. The second keeps all seven registry serum creatinine results and finds four eligible matches. Change the seven-day window to three days. Which match disappears?</p>
+<h2 id="read-clinical-text-in-context">Read clinical text in context</h2>
+<p>Natural language processing (NLP) can help locate passages for review. First write the precise question. For example, did the participant report current use of noninvasive ventilation (NIV) at home?</p>
+<table>
+<thead>
+<tr>
+<th>Fictional note excerpt</th>
+<th>Annotation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Uses NIV nightly at home.”</td>
+<td>Current use by the participant</td>
+</tr>
+<tr>
+<td>“Discussed NIV. Has not started.”</td>
+<td>Discussed, explicitly not yet used</td>
+</tr>
+<tr>
+<td>“Father used NIV.”</td>
+<td>Family history</td>
+</tr>
+<tr>
+<td>“Used NIV during last admission.”</td>
+<td>Past inpatient use. Home use remains unknown.</td>
+</tr>
+</tbody>
+</table>
+<p>Start with a search for candidate terms such as <em>NIV</em>, <em>bilevel</em> and <em>noninvasive ventilation</em>. Inspect nearby sentences, headings, copied text and who experienced the event. Keep the document ID, evidence span, date, assertion and review decision in a protected annotation table.</p>
+<p>Review a sample of both hits and misses against a written rubric. Measure how many hits are correct and how many true cases the search finds in an independently reviewed sample. Hold out entire people for testing and examine performance by site. <a href="https://pubmed.ncbi.nlm.nih.gov/19435614/">ConText</a> illustrates why negation, timing and family references need separate handling. Try the <a href="../case-lab/">clinical notes lab</a> with fictional text.</p>
+<h2 id="keep-molecular-data-traceable">Keep molecular data traceable</h2>
+<p>Use a chain of study person, specimen, aliquot, assay run and result identifiers. The same person can contribute several samples, and the same sample can be tested twice.</p>
+<ul>
+<li><strong>Genetics.</strong> FASTQ contains sequence reads and quality scores. BAM or CRAM commonly stores alignments. VCF records variant calls. Retain genome build, assay scope, calling method and quality filters. A participant report, a laboratory report and a variant file provide different levels of evidence. Check whether the assay evaluated the <em>C9orf72</em> repeat expansion before assigning a negative result. See the <a href="https://samtools.github.io/hts-specs/">GA4GH file specifications</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/37691292/">ALS genetic testing consensus guidelines</a>.</li>
+<li><strong>Proteins and metabolites.</strong> Ask for the feature dictionary, specimen type, platform, plate, batch, normalization method and quality flags. Separate below-detection values from missing samples. Before pooling, check whether one site or disease group appears only in a single batch. The <a href="https://pubmed.ncbi.nlm.nih.gov/40665048/">Global Neurodegeneration Proteomics Consortium</a> provides a cross-cohort example.</li>
+</ul>
+<h2 id="check-the-omop-transformation">Check the OMOP transformation</h2>
+<p>Extraction, transformation and loading (ETL) should leave a reproducible path back to each source. Record the common data model and vocabulary versions. For every mapping, document the source field, target table, standard concept, units, exceptions and decision owner.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Evidence to keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coverage</td>
+<td>Source and target counts by site, year and data type. Explain exclusions, deduplication and one-to-many mappings.</td>
+</tr>
+<tr>
+<td>Meaning</td>
+<td>For a sample, trace original values through the target concept, source value, type and unit. Review frequent unmapped values and any rare terms central to the question.</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>Check that date formats, relative dates, shifted dates, placeholders and imputed death dates remain distinguishable.</td>
+</tr>
+<tr>
+<td>Linkage</td>
+<td>Count orphan rows, unexpected duplicates and links across people. Verify that joins preserve the intended number of people and events.</td>
+</tr>
+<tr>
+<td>Research fitness</td>
+<td>Reproduce a small cohort by hand. Compare the people included and excluded before and after mapping.</td>
+</tr>
+</tbody>
+</table>
+<p>Use the <a href="https://ohdsi.github.io/CommonDataModel/cdm54.html">OMOP CDM 5.4 specification</a> to interpret the tables and the <a href="https://ohdsi.github.io/DataQualityDashboard/">OHDSI Data Quality Dashboard</a> to run structural checks. The <a href="https://pubmed.ncbi.nlm.nih.gov/42847178/">ALS harmonization study</a> describes how collaborating groups handled gaps in the standard vocabulary.</p>
+<p><strong>Deliverable.</strong> Share a coverage table, a mapping log and a short statement of which analyses the release supports. Keep person-level records in the approved environment.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../assets/hub/data.js?v=records1"></script>
+<script src="../assets/hub/tools.js?v=methods4"></script>
+<script src="../assets/hub/filelab.js?v=course3"></script>
+<script src="../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../assets/hub/venues.js?v=methods4"></script>
+<script src="../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../assets/hub/precedents.js?v=records1"></script>
+<script src="../assets/hub/review.js?v=arc-study1"></script>
+<script src="../assets/hub/teaching.js?v=records1"></script>
+<script src="../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../assets/hub/research.js?v=records1"></script>
+<script src="../assets/hub/app.js?v=methods4"></script>
+</body></html>

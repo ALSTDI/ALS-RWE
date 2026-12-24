@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/exercises/day-06-hades-optional/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercises · Day 6, Part 1 (Optional): HADES Cohort Diagnostics and Feature Extraction | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/exercises/day-06-hades-optional/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="exercises-day-6-part-1-optional-hades-cohort-diagnostics-and-feature-extraction">Exercises · Day 6, Part 1 (Optional): HADES Cohort Diagnostics and Feature Extraction</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<div class="admonition abstract">
+<p class="admonition-title">What you will do</p>
+<ol>
+<li>Set up a DatabaseConnector connection to your training CDM.</li>
+<li>Run CohortDiagnostics on a cohort from Day 3 and read three key diagnostic outputs.</li>
+<li>Run FeatureExtraction to build a baseline characterization table.</li>
+</ol>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Setup and extraction are site specific</p>
+<p>Follow the <a href="https://ohdsi.github.io/Hades/rSetup.html">HADES setup guide</a> and the <a href="../../modules/day-06-hades/">Part 1 module</a> for dependencies and a private training connection. This exercise assumes synthetic data, an unused cohort table prefix and a separate writable training schema. <a href="../day-06-prediction-optional/">Part 2</a> uses the same table.</p>
+</div>
+<hr />
+<h2 id="part-a-environment-check">Part A: Environment Check</h2>
+<p>Before running any HADES code, verify your setup. Run this block in RStudio:</p>
+<div class="language-r highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Check R version</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">R.version</span><span class="o">$</span><span class="n">version.string</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Check Java</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nf">system</span><span class="p">(</span><span class="s">"java -version"</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Attempt to load key packages</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nf">library</span><span class="p">(</span><span class="n">DatabaseConnector</span><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nf">library</span><span class="p">(</span><span class="n">CohortDiagnostics</span><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nf">library</span><span class="p">(</span><span class="n">FeatureExtraction</span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nf">library</span><span class="p">(</span><span class="n">CohortGenerator</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># If any library() call fails, install the missing package:</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="c1"># install.packages("&lt;PackageName&gt;")  for packages on CRAN, or</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="c1"># remotes::install_github("OHDSI/&lt;PackageName&gt;")</span>
+</span></code></pre></div>
+<p>If <code>library(DatabaseConnector)</code> fails, install it:
+<div class="language-r highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nf">install.packages</span><span class="p">(</span><span class="s">"DatabaseConnector"</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p>Fill in the <a href="../../common_artifacts/environment-checklist-template/">Environment Checklist Template</a> with your R/Java/HADES status before proceeding.</p>
+<hr />
+<h2 id="part-b-cohortdiagnostics">Part B: CohortDiagnostics</h2>
+<h3 id="step-b1-prepare-cohort-definition-files">Step B1: Prepare cohort definition files</h3>
+<p>Export your Day 3 riluzole cohort from ATLAS:
+1. In ATLAS, open your cohort definition.
+2. Export the JSON and parameterized OHDSI SQL in the SQL Server template format used by CohortGenerator. Include statistics if you plan to review inclusion rules. Check your ATLAS version’s export options.
+3. Save to a local project folder, e.g., <code>cohorts/</code> with a <code>CohortsToCreate.csv</code> index file.</p>
+<p>Save the JSON as <code>cohorts/RiluzoleNewUsers.json</code> and the SQL as <code>cohorts/RiluzoleNewUsers.sql</code>, so the file names match the cohort name. The <code>CohortsToCreate.csv</code> format:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cohortId,cohortName
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>1,RiluzoleNewUsers
+</span></code></pre></div></p>
+<h3 id="step-b2-run-diagnostics">Step B2: Run diagnostics</h3>
+<div class="language-r highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nf">library</span><span class="p">(</span><span class="n">CohortGenerator</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nf">library</span><span class="p">(</span><span class="n">CohortDiagnostics</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># Run the connection and schema setup from the Part 1 module first.</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">exists</span><span class="p">(</span><span class="s">"connectionDetails"</span><span class="p">),</span><span class="w"> </span><span class="nf">exists</span><span class="p">(</span><span class="s">"cdmDatabaseSchema"</span><span class="p">),</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">          </span><span class="nf">exists</span><span class="p">(</span><span class="s">"cohortDatabaseSchema"</span><span class="p">),</span><span class="w"> </span><span class="nf">exists</span><span class="p">(</span><span class="s">"cohortTable"</span><span class="p">))</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1"># Use a dedicated cohort table for this lab. Do not point CohortGenerator at the</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="c1"># cohort table ATLAS writes to, because createCohortTables() can replace a table.</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">cohortTableNames</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">getCohortTableNames</span><span class="p">(</span><span class="n">cohortTable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cohortTable</span><span class="p">)</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">cohortDefinitionSet</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">getCohortDefinitionSet</span><span class="p">(</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">  </span><span class="n">settingsFileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cohorts/CohortsToCreate.csv"</span><span class="p">,</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">  </span><span class="n">jsonFolder</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="s">"cohorts/"</span><span class="p">,</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">  </span><span class="n">sqlFolder</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s">"cohorts/"</span><span class="p">,</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">  </span><span class="n">cohortFileNameValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cohortName"</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="p">)</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="c1"># Generate the cohorts into the dedicated table</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="nf">createCohortTables</span><span class="p">(</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">  </span><span class="n">connectionDetails</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">connectionDetails</span><span class="p">,</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">  </span><span class="n">cohortDatabaseSchema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cohortDatabaseSchema</span><span class="p">,</span>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">  </span><span class="n">cohortTableNames</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">cohortTableNames</span>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="p">)</span>
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="nf">generateCohortSet</span><span class="p">(</span>
+</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="w">  </span><span class="n">connectionDetails</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">connectionDetails</span><span class="p">,</span>
+</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="w">  </span><span class="n">cdmDatabaseSchema</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">cdmDatabaseSchema</span><span class="p">,</span>
+</span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="w">  </span><span class="n">cohortDatabaseSchema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cohortDatabaseSchema</span><span class="p">,</span>
+</span><span id="__span-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="w">  </span><span class="n">cohortTableNames</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">cohortTableNames</span><span class="p">,</span>
+</span><span id="__span-3-30"><a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="w">  </span><span class="n">cohortDefinitionSet</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">cohortDefinitionSet</span>
+</span><span id="__span-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="p">)</span>
+</span><span id="__span-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>
+</span><span id="__span-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a><span class="nf">executeDiagnostics</span><span class="p">(</span>
+</span><span id="__span-3-34"><a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="w">  </span><span class="n">cohortDefinitionSet</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">cohortDefinitionSet</span><span class="p">,</span>
+</span><span id="__span-3-35"><a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a><span class="w">  </span><span class="n">exportFolder</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="s">"diagnostics_output"</span><span class="p">,</span>
+</span><span id="__span-3-36"><a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a><span class="w">  </span><span class="n">databaseId</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="s">"ALS_TRAINING"</span><span class="p">,</span>
+</span><span id="__span-3-37"><a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a><span class="w">  </span><span class="n">connectionDetails</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">connectionDetails</span><span class="p">,</span>
+</span><span id="__span-3-38"><a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a><span class="w">  </span><span class="n">cdmDatabaseSchema</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">cdmDatabaseSchema</span><span class="p">,</span>
+</span><span id="__span-3-39"><a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a><span class="w">  </span><span class="n">cohortDatabaseSchema</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">cohortDatabaseSchema</span><span class="p">,</span>
+</span><span id="__span-3-40"><a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a><span class="w">  </span><span class="n">cohortTableNames</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="n">cohortTableNames</span><span class="p">,</span>
+</span><span id="__span-3-41"><a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a><span class="w">  </span><span class="n">runInclusionStatistics</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span>
+</span><span id="__span-3-42"><a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a><span class="w">  </span><span class="n">runIncludedSourceConcepts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span>
+</span><span id="__span-3-43"><a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a><span class="w">  </span><span class="n">runOrphanConcepts</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span>
+</span><span id="__span-3-44"><a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a><span class="w">  </span><span class="n">runTimeSeries</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span>
+</span><span id="__span-3-45"><a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a><span class="w">  </span><span class="n">runVisitContext</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span>
+</span><span id="__span-3-46"><a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a><span class="w">  </span><span class="n">runBreakdownIndexEvents</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span>
+</span><span id="__span-3-47"><a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a><span class="w">  </span><span class="n">runIncidenceRate</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span>
+</span><span id="__span-3-48"><a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a><span class="w">  </span><span class="n">minCellCount</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="m">5</span>
+</span><span id="__span-3-49"><a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a><span class="p">)</span>
+</span><span id="__span-3-50"><a id="__codelineno-3-50" name="__codelineno-3-50" href="#__codelineno-3-50"></a>
+</span><span id="__span-3-51"><a id="__codelineno-3-51" name="__codelineno-3-51" href="#__codelineno-3-51"></a><span class="c1"># Merge the results and open the viewer</span>
+</span><span id="__span-3-52"><a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a><span class="nf">createMergedResultsFile</span><span class="p">(</span><span class="s">"diagnostics_output"</span><span class="p">,</span><span class="w"> </span><span class="n">sqliteDbPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"diagnostics.sqlite"</span><span class="p">)</span>
+</span><span id="__span-3-53"><a id="__codelineno-3-53" name="__codelineno-3-53" href="#__codelineno-3-53"></a><span class="nf">launchDiagnosticsExplorer</span><span class="p">(</span><span class="n">sqliteDbPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"diagnostics.sqlite"</span><span class="p">,</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3838</span><span class="p">,</span>
+</span><span id="__span-3-54"><a id="__codelineno-3-54" name="__codelineno-3-54" href="#__codelineno-3-54"></a><span class="w">                          </span><span class="n">runOverNetwork</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="n">launch.browser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Check the function names against your installed version</p>
+<p>Compare this template with <a href="https://ohdsi.github.io/CohortGenerator/articles/GeneratingCohorts.html">Generating Cohorts</a> and <a href="https://ohdsi.github.io/CohortDiagnostics/articles/RunningCohortDiagnostics.html">Running Cohort Diagnostics</a>. The example uses names such as <code>RiluzoleNewUsers.sql</code> for the source files. Use a fresh output folder and SQLite path for a repeat run. Test the template with your installed versions before teaching.</p>
+</div>
+<h3 id="step-b3-read-the-diagnostics-output">Step B3: Read the diagnostics output</h3>
+<p>In the Shiny viewer, navigate to each section and answer these questions:</p>
+<p><strong>Included Source Concepts:</strong>
+- Which source codes appear most frequently in your CDM for this cohort?
+- Are there codes you expected to see that are missing?</p>
+<p><strong>Orphan Concepts:</strong>
+- Are there concepts in the data that look related to your concept set and are not included?
+- Does the list suggest your concept set is too narrow?</p>
+<p><strong>Incidence Rate Time Series:</strong>
+- Is the incidence rate stable over time, or are there spikes or gaps?
+- Can you explain any unusual patterns (e.g., a data collection artifact, a coding change)?</p>
+<p><strong>Visit Context:</strong>
+- What proportion of index events occur in outpatient vs. inpatient settings?
+- Does this match what you would expect for a new riluzole prescription?</p>
+<p>Record your answers in a brief notes file: <code>diagnostics_output/notes.md</code>.</p>
+<hr />
+<h2 id="part-c-featureextraction">Part C: FeatureExtraction</h2>
+<h3 id="step-c1-build-a-default-covariate-table">Step C1: Build a default covariate table</h3>
+<div class="language-r highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nf">library</span><span class="p">(</span><span class="n">FeatureExtraction</span><span class="p">)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Use default covariate settings (demographics, conditions, drugs, measurements)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">covariateSettings</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">createDefaultCovariateSettings</span><span class="p">()</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">covariateData</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">getDbCovariateData</span><span class="p">(</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="n">connectionDetails</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">connectionDetails</span><span class="p">,</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span><span class="n">cdmDatabaseSchema</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">cdmDatabaseSchema</span><span class="p">,</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">  </span><span class="n">cohortDatabaseSchema</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">cohortDatabaseSchema</span><span class="p">,</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">  </span><span class="n">cohortTable</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="n">cohortTable</span><span class="p">,</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">  </span><span class="n">cohortIds</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">),</span><span class="w">   </span><span class="c1"># your riluzole cohort ID</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">  </span><span class="n">covariateSettings</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">covariateSettings</span><span class="p">,</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">  </span><span class="n">aggregated</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="w">    </span><span class="c1"># one summary row per covariate</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">)</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="nf">summary</span><span class="p">(</span><span class="n">covariateData</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="step-c2-summarize-and-inspect">Step C2: Summarize and inspect</h3>
+<div class="language-r highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># The 20 binary covariates with the highest proportion in the cohort</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nf">library</span><span class="p">(</span><span class="n">dplyr</span><span class="p">)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">covariateData</span><span class="o">$</span><span class="n">covariates</span><span class="w"> </span><span class="o">%&gt;%</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nf">inner_join</span><span class="p">(</span><span class="n">covariateData</span><span class="o">$</span><span class="n">covariateRef</span><span class="p">,</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"covariateId"</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nf">arrange</span><span class="p">(</span><span class="nf">desc</span><span class="p">(</span><span class="n">averageValue</span><span class="p">))</span><span class="w"> </span><span class="o">%&gt;%</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="nf">select</span><span class="p">(</span><span class="n">covariateName</span><span class="p">,</span><span class="w"> </span><span class="n">averageValue</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="nf">head</span><span class="p">(</span><span class="m">20</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span><span class="nf">collect</span><span class="p">()</span>
+</span></code></pre></div>
+<p><strong>Questions to answer:</strong>
+1. Which prior conditions are most prevalent? Are they what you expected for new riluzole users at your site?
+2. Which demographic features are available? Check <code>covariatesContinuous</code> for age if it was generated as a continuous variable. Do not infer mean age from a list of the most common binary features.
+3. Do any covariate values surprise you?</p>
+<hr />
+<h2 id="homework">Homework</h2>
+<ul>
+<li>Read one CohortDiagnostics output section that surprised you and write two sentences explaining what it means for your analysis.</li>
+<li>Add an outcome cohort to your <code>cohorts/</code> folder and <code>CohortsToCreate.csv</code> (cohortId 2), and generate it into the same cohort table. Part 2 uses it as the outcome to predict.</li>
+<li>Optional: install and run Achilles on your training CDM and browse the Ares viewer output.</li>
+</ul>
+<hr />
+<h2 id="instructor-notes">Instructor Notes</h2>
+<details>
+<summary>Show facilitation notes</summary>
+
+- **Java is a frequent blocker.** Before the session, confirm that `system("java -version")` returns a version from within RStudio for each participant, and follow the Java step in the HADES R setup guide if it does not. The Databricks setup guide in the kit is a placeholder template without platform-specific instructions.
+- **CohortDiagnostics first.** Even if the group never runs CohortMethod or PatientLevelPrediction, running CohortDiagnostics on a cohort they built in Day 3 is useful. The "Included Source Concepts" and "Orphan Concepts" tabs directly reinforce Day 2 vocabulary lessons.
+- **Keep the cohort table.** Part 2 reads the target and outcome cohorts from the cohort table created in Part B, so ask participants not to drop it.
+- **Pair different backgrounds.** Pair a clinician or research analyst with a data analyst for the CohortDiagnostics review, since each tends to notice different patterns.
+
+</details>
+
+<hr />
+<p><a href="../../modules/day-06-hades/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span> Back to module: Day 6, Part 1</a> &emsp; <a href="../day-06-prediction-optional/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span> Day 6, Part 2 exercise</a></p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

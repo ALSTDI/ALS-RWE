@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-route="training/model-validation/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluate an ALS prediction model at a new clinic | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/training/model-validation/">
+<link rel="icon" href="../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="evaluate-an-als-prediction-model-at-a-new-clinic">Evaluate an ALS prediction model at a new clinic</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>A model estimates whether a six-month ALSFRS-R will be recorded. A second clinic uses a different follow-up schedule. How can the research team test whether the predictions still hold?</p>
+<h2 id="define-what-the-model-predicts">Define what the model predicts</h2>
+<p>For this fictional project, predict the probability of a complete assessment on days 150 to 210 after entry. Define eligibility and the observation period before extracting predictors. Count a documented death before the window separately in reporting and specify how it contributes to the target. Distinguish a missing visit from an incomplete data feed. This model predicts documentation, so interpreting its output as disease progression would change the question.</p>
+<h2 id="prevent-information-leakage">Prevent information leakage</h2>
+<p>Freeze the model, preprocessing and outcome definition before testing. Use only information available at entry. Exclude future appointments booked after entry and summaries calculated from later visits. Keep repeated recordings from each person together. Reserve an independent clinic for evaluation. If a team adjusts the model using that clinic, reserve new data to evaluate the revision.</p>
+<h2 id="compare-predictions-with-observations">Compare predictions with observations</h2>
+<p>Assess discrimination, the ability to rank outcomes, and calibration, the agreement between probabilities and observed rates. Compare average predictions with observed proportions across the range of risk, with uncertainty. Inspect missing inputs and errors by clinic and baseline function. Repeat checks after changes in documentation or visit scheduling. Apply the same scrutiny to regression and machine learning models.</p>
+<h2 id="practice">Practice</h2>
+<p>In a fictional validation group of 100 people with complete ascertainment, mean predicted follow-up is 80%. Sixty people have a recorded score in the window. What can you say about performance?</p>
+<p>The model predicts 80 documented follow-ups in aggregate. The observed count is 60. The average prediction exceeds the observed proportion by 20 percentage points. This comparison alone cannot tell whether the model ranks people accurately. Inspect calibration across risk groups and check how the new clinic records visits.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../assets/hub/data.js?v=records1"></script>
+<script src="../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../assets/hub/research.js?v=records1"></script>
+<script src="../../assets/hub/app.js?v=methods4"></script>
+</body></html>

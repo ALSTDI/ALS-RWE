@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/common_artifacts/sql-validation-mini-lab/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Validation Mini Lab (Days 2 to 4) | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/common_artifacts/sql-validation-mini-lab/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="sql-validation-mini-lab-days-2-to-4">SQL Validation Mini Lab (Days 2 to 4)</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>This mini lab guides you through <strong>validating Atlas outputs in your SQL client</strong> (Databricks or DBeaver).<br />
+Use the same source, vocabulary release and run date when comparing ATLAS results with a manual query. Match the unit of analysis before interpreting differences. Rows, distinct people and cohort entries are separate counts.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>An authorized synthetic training CDM, ATLAS access and a SQL client.</li>
+<li>Read access is sufficient to inspect existing results. Running generation scripts also requires a dedicated writable training schema. Never target the shared ATLAS cohort table.</li>
+<li>Review the <a href="../omop-vocab-sql-cheat-sheet/">SQL examples</a>. Adjust the schema and replace ID lists in the templates before execution.</li>
+</ul>
+<h2 id="lab-submission">Lab submission</h2>
+<p>Keep work in an approved local project folder. Submit the cohort logic, query versions and permitted aggregate comparisons. Use synthetic records for every query, screenshot and submission. Exclude person identifiers, raw results, credentials and internal connection details.</p>
+<hr />
+<h2 id="day-2-validate-concept-sets-in-sql">Day 2: Validate Concept Sets in SQL</h2>
+<h3 id="1-export-concept-set-from-atlas">1) Export Concept Set from Atlas</h3>
+<ol>
+<li>In Atlas, open your <strong>Concept Set</strong>.</li>
+<li>Open the <strong>Export</strong> tab and copy the <strong>concept identifier list</strong> (the included concept IDs). Save the expression <strong>JSON</strong> as well, for version control.</li>
+<li>Save both in your approved folder, for example <code>conceptset_&lt;name&gt;_v1.json</code> and <code>conceptset_&lt;name&gt;_v1_ids.txt</code>.</li>
+</ol>
+<blockquote>
+<p>Record the vocabulary release and exact concept list used for this run.</p>
+</blockquote>
+<h3 id="2-run-in-your-sql-client">2) Run in Your SQL Client</h3>
+<ol>
+<li>Open <strong>Databricks</strong> (SQL Warehouse) or <strong>DBeaver</strong>.</li>
+<li>Paste the concept IDs into the query below, or recreate the logic with <code>concept</code> + <code>concept_ancestor</code> (see examples).</li>
+<li><strong>Run</strong> and record: <code>N</code> concepts returned, any non-standard concepts, domain distribution.</li>
+</ol>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">-- Quick check for standard flags in your concept set list</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">concept_id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">concept_name</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">domain_id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">vocabulary_id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">standard_concept</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">omop</span><span class="p">.</span><span class="n">concept</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">concept_id</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="cm">/* paste IDs from Atlas export */</span><span class="w"> </span><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="3-compare-interpret">3) Compare &amp; Interpret</h3>
+<ul>
+<li>Do counts in SQL match the number of concepts expected from Atlas?</li>
+<li>Any <strong>non-standard</strong> concepts? If yes, how did they get into the set? (A classification concept added with descendants is expected to show <code>C</code>.)</li>
+<li>Save results and a brief note to <code>labs/day2_sql_validation/notes.md</code>.</li>
+</ul>
+<hr />
+<h2 id="day-3-validate-cohort-sql-in-your-client">Day 3: Validate Cohort SQL in Your Client</h2>
+<h3 id="1-export-cohort-sql-from-atlas">1) Export Cohort SQL from Atlas</h3>
+<ol>
+<li>Open your <strong>Cohort Definition</strong>.</li>
+<li>Open the <strong>Export</strong> tab, choose <strong>SQL</strong>, and pick the dialect for your database. The SQL has parameters (CDM schema, target cohort table, cohort ID) to fill in before you run it.</li>
+<li>Save as <code>cohort_&lt;name&gt;_v1.sql</code>.</li>
+</ol>
+<blockquote>
+<p>Record the generation date, definition ID, source and cohort entry rule.</p>
+</blockquote>
+<h3 id="2-identify-key-tables-and-joins">2) Identify Key Tables and Joins</h3>
+<ul>
+<li>Scan the SQL and <strong>comment</strong> where the entry events and inclusion rules are applied.</li>
+<li>Find the primary domain table(s): <code>condition_occurrence</code>, <code>drug_exposure</code>, etc.</li>
+</ul>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">-- Example: simple condition-based entry events</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">person_id</span><span class="p">,</span><span class="w"> </span><span class="n">condition_concept_id</span><span class="p">,</span><span class="w"> </span><span class="n">condition_start_date</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">omop</span><span class="p">.</span><span class="n">condition_occurrence</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">condition_concept_id</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="cm">/* concept set IDs */</span><span class="w"> </span><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="3-run-compare-counts">3) Run &amp; Compare Counts</h3>
+<ul>
+<li>With read access, count the generated cohort using the <a href="../../exercises/day-03-cohorts/">Day 3 query</a>. A reduced condition-only query checks candidate events, not the complete cohort.</li>
+<li>Compare <strong>row counts</strong> (and distinct person counts) with Atlas results.</li>
+<li>Note any differences and hypotheses (date windows, null handling, observation periods).</li>
+</ul>
+<blockquote>
+<p>Save an annotated version of your SQL with comments explaining each step.</p>
+</blockquote>
+<hr />
+<h2 id="day-4-validate-extraction-output">Day 4: Validate Extraction Output</h2>
+<h3 id="1-build-export-an-extraction-spec">1) Build &amp; Export an Extraction Spec</h3>
+<ul>
+<li>Using your site's extraction path (ATLAS-exported SQL or a local pipeline), set up a cohort-aligned extraction.</li>
+<li>Export or obtain the <strong>SQL / spec</strong> used to pull rows.</li>
+</ul>
+<h3 id="2-re-run-manually-in-sql-client">2) Re-run Manually in SQL Client</h3>
+<ul>
+<li>Paste the extraction SQL into Databricks/DBeaver and run.</li>
+<li>Compare permitted aggregate counts by date window and visit type. Run equivalent filters against the cohort and the extract.</li>
+</ul>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">-- Distinct cohort members and people with a recorded condition by day 365</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1">-- Databricks SQL. Keep the event filter in the join to preserve the denominator.</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">subject_id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cohort_size</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">person_id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">with_condition</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">results</span><span class="p">.</span><span class="n">cohort</span><span class="w"> </span><span class="k">c</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">omop</span><span class="p">.</span><span class="n">condition_occurrence</span><span class="w"> </span><span class="n">e</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">person_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">subject_id</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">condition_start_date</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="n">DATE_ADD</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">cohort_start_date</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">                                </span><span class="k">AND</span><span class="w"> </span><span class="n">DATE_ADD</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">cohort_start_date</span><span class="p">,</span><span class="w"> </span><span class="mi">365</span><span class="p">)</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">condition_concept_id</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="cm">/* replace with numeric condition IDs */</span><span class="w"> </span><span class="p">)</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">cohort_definition_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">your_cohort_id</span><span class="p">;</span>
+</span></code></pre></div>
+<h3 id="3-compare-document">3) Compare &amp; Document</h3>
+<ul>
+<li>Do your manual counts match tool outputs?</li>
+<li>If not, list potential causes (filters, join cardinality, missing links).</li>
+<li>Save an approved aggregate summary to <code>labs/day4_sql_validation/summary.md</code>.</li>
+</ul>
+<hr />
+<h2 id="troubleshooting-checklist">Troubleshooting Checklist</h2>
+<ul>
+<li><strong>Schema:</strong> Are you querying the correct schema (<code>omop.</code> vs site-specific)?</li>
+<li><strong>Dialect:</strong> Did you export SQL in a dialect close to your DB (Postgres/SQL Server/SparkSQL)?</li>
+<li><strong>Filters:</strong> Check date windows, <code>observation_period</code>, and null handling.</li>
+<li><strong>Joins:</strong> Verify keys (<code>person_id</code>, <code>visit_occurrence_id</code>, <code>condition_concept_id</code>).</li>
+</ul>
+<hr />
+<h2 id="submission-checklist">Submission Checklist</h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Atlas export(s) (SQL/JSON) saved</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> SQL scripts (with comments) saved</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Counts &amp; differences documented</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Results checked against local disclosure rules</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Approved materials stored in the designated training folder</li>
+</ul>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li><a href="../omop-vocab-sql-cheat-sheet/">OMOP SQL Examples</a></li>
+<li><a href="https://ohdsi.github.io/TheBookOfOhdsi/DataQuality.html">Book of OHDSI – Data Quality (Chapter 15)</a></li>
+<li><a href="https://ohdsi.github.io/TheBookOfOhdsi/StandardizedVocabularies.html">Book of OHDSI – Standardized Vocabularies</a></li>
+<li><a href="https://ohdsi.github.io/TheBookOfOhdsi/CommonDataModel.html">Book of OHDSI – Common Data Model</a></li>
+</ul>
+<hr />
+<p><em>This lab strengthens the habit of validating GUI-driven logic in a familiar SQL environment — a core skill for OMOP analysts and trainers.</em></p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

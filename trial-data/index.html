@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-root="../" data-route="trial-data/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare ALS trial and observational data | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/trial-data/">
+<link rel="icon" href="../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../assets/lab/lab.css">
+<link rel="stylesheet" href="../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="compare-als-trial-and-observational-data">Compare ALS trial and observational data</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>A trial can show how investigators collected an outcome, provide a benchmark for study planning or contribute a comparison group. Each use needs a different level of evidence. Start with the protocol and a single outcome such as change in the revised ALS Functional Rating Scale (ALSFRS-R) at week 24.</p>
+<p>Use the <a href="../regulatory/">ALS regulatory precedent library</a> to see which studies informed a specific decision and read the agency’s review. To inventory study designs before choosing a comparator, start a <a href="../scoping-review/">scoping review</a>.</p>
+<h2 id="find-the-files">Find the files</h2>
+<p>Look up the trial on <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> to identify the registration number, eligibility criteria, intervention, planned outcomes and any participant data sharing statement. Ask the sponsor or repository for the approved data package, protocol amendments, case report forms, statistical analysis plan, data dictionary and release notes.</p>
+<p>The <a href="https://ncri1.partners.org/ProACT/Data/Index/1">PRO-ACT catalog</a> lists pooled ALS trial data by topic. Check the documentation for each table and apply for access through the repository. A pooled extract may use its own variable names, relative days or harmonized measures. Confirm which trial, treatment and timing details are available before choosing a design.</p>
+<h2 id="read-a-cdisc-package">Read a CDISC package</h2>
+<p><a href="../cdisc/">Open the ALS CDISC to OMOP mapper</a> to compare domains, build a conversion plan and inspect starter code.</p>
+<p>The Clinical Data Interchange Standards Consortium (CDISC) provides separate structures for tabulating trial observations and preparing trial analyses. A file extension alone cannot identify the structure. Look for the following materials.</p>
+<table>
+<thead>
+<tr>
+<th>Material</th>
+<th>What to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Annotated case report form and study protocol</td>
+<td>Where investigators recorded a response, who provided it and when it was due</td>
+</tr>
+<tr>
+<td>Study Data Tabulation Model (SDTM), often in an <code>sdtm</code> folder</td>
+<td>Domain files such as <code>dm.xpt</code>, <code>qs.xpt</code> and <code>lb.xpt</code>. Read SAS transport files with an XPT reader that preserves column names and labels.</td>
+</tr>
+<tr>
+<td>Analysis Data Model (ADaM), often in an <code>adam</code> folder</td>
+<td><code>adsl.xpt</code> for participant-level information. Look up the file that holds the outcome, population flag, baseline, visit window and analysis value.</td>
+</tr>
+<tr>
+<td><code>define.xml</code> and reviewer guides</td>
+<td>Variable definitions, controlled terms, origins, derivations and study-specific deviations. Use the metadata that accompanies each folder.</td>
+</tr>
+</tbody>
+</table>
+<p>Consult the <a href="https://www.cdisc.org/standards/foundational/sdtmig">SDTM implementation guide</a>, <a href="https://www.cdisc.org/standards/foundational/qrs">questionnaire and rating scale guidance</a>, <a href="https://www.cdisc.org/standards/foundational/adam">ADaM standards</a> and <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/study-data-technical-conformance-guide-technical-specifications-document">FDA study data technical guide</a>. Confirm the versions used for the actual study.</p>
+<h2 id="trace-one-outcome-into-omop">Trace one outcome into OMOP</h2>
+<p>Map observed facts first. Retain trial assignment, protocol visits, analysis flags and derivations in linked study tables so that another analyst can reconstruct the trial endpoint. These are candidate mappings for review against the <a href="https://ohdsi.github.io/CommonDataModel/cdm54.html">OMOP specification</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Starting point</th>
+<th>What to preserve</th>
+<th>Candidate destination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DM and ADSL</td>
+<td>Study and participant keys, arm, randomization date, eligibility and analysis populations</td>
+<td>PERSON for demographics and a separate trial participation table</td>
+</tr>
+<tr>
+<td>QS or the documented assessment domain</td>
+<td>Scale version, item or total, original response, score, respondent and actual date</td>
+<td>OBSERVATION or MEASUREMENT according to the standard concept and documented conventions</td>
+</tr>
+<tr>
+<td>LB for labs</td>
+<td>Original and standardized values, specimen, method, units and collection date</td>
+<td>MEASUREMENT with source values and units</td>
+</tr>
+<tr>
+<td>EX for study exposure and CM for other medication</td>
+<td>Ingredient, dose, route, start and end, placebo, event type and uncertainty</td>
+<td>DRUG_EXPOSURE for supported drug facts. Retain assigned arm separately.</td>
+</tr>
+<tr>
+<td>DS for disposition and death records</td>
+<td>Withdrawal, completion, follow-up status and documented death date</td>
+<td>Participant follow-up table and DEATH for verified deaths only</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> Suppose one participant has a baseline total of 41 and an observed score of 37 on day 172. The analysis file assigns that observation to week 24. Trace the parameter code (<code>PARAMCD</code>), analysis value (<code>AVAL</code>), baseline (<code>BASE</code>) and change (<code>CHG</code>) back to the source records. Here the change is 37 − 41 = −4 points. Retain day 172 and the assigned visit label. If an analysis value was imputed, flag it separately from observed scores.</p>
+<p>Reconcile participant counts by study and arm, missing forms, duplicate visits and calculated changes. Investigate discrepancies before combining sources. A planned research visit may have no corresponding clinical encounter.</p>
+<h2 id="could-a-trial-supply-an-external-comparison">Could a trial supply an external comparison?</h2>
+<p>Imagine a single-arm ALS study that reports function at week 24. Investigators propose comparing its participants with people in the placebo arm of a completed trial. Before looking at outcome differences, complete this comparison.</p>
+<ol>
+<li><strong>Population.</strong> Reapply both protocols where possible. Compare onset site, symptom duration, prior rate of functional change, respiratory status, genotype where relevant and background treatment. Mark criteria that cannot be measured.</li>
+<li><strong>Time zero.</strong> Align eligibility, treatment assignment and the start of follow-up. Check whether either trial selected participants after an observation period. Requiring a later completed assessment for entry selects people who remained under observation.</li>
+<li><strong>Measurement.</strong> Verify original versus revised ALSFRS, self-report versus interview, baseline rules, visit windows and scoring. Prespecify how to handle competing assessments, withdrawal and death before week 24.</li>
+<li><strong>Comparability.</strong> Examine care era, geography and availability of supportive care. Quantify overlap and covariate balance before and after any adjustment. Report how many people the comparison excludes.</li>
+<li><strong>Decision.</strong> If treatment assignment is unavailable, the scale versions cannot be reconciled or key severity measures have little overlap, use descriptive benchmarks. A historical placebo group loses the protection of randomization when compared across trials.</li>
+</ol>
+<p>See <a href="https://pubmed.ncbi.nlm.nih.gov/30626653/">ALS trial eligibility research</a> and the FDA’s <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-design-and-conduct-externally-controlled-trials-drug-and-biological-products">February 2023 draft guidance on external controls</a>. The example is for study planning.</p>
+<h2 id="emulate-a-target-trial-in-routine-care">Emulate a target trial in routine care</h2>
+<p>A separate question asks what might happen if eligible people with ALS began one of two therapies for the same symptom. Write the hypothetical randomized trial first. Then document how closely the observational data can reproduce each decision.</p>
+<table>
+<thead>
+<tr>
+<th>Protocol choice</th>
+<th>Illustrative rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eligibility</td>
+<td>People with reviewed ALS who could receive either therapy, with 180 days of observable pharmacy history and no recorded use of either during that interval</td>
+</tr>
+<tr>
+<td>Strategies and start</td>
+<td>Initiate A or B on the first qualifying dispensing date. Assess eligibility and start follow-up on that date. Resolve simultaneous starts in advance.</td>
+</tr>
+<tr>
+<td>Outcome and contrast</td>
+<td>Compare 180-day risk of a first all-cause hospitalization after starting A versus B. Report the risk difference in percentage points.</td>
+</tr>
+<tr>
+<td>Follow-up</td>
+<td>Continue after treatment switches for this initiation question. Treat death before admission as a competing event. Record loss of coverage separately.</td>
+</tr>
+<tr>
+<td>Adjustment</td>
+<td>Use baseline severity, respiratory support, prior admissions, symptom burden and access to care. Inspect overlap, balance and extreme weights.</td>
+</tr>
+<tr>
+<td>Sensitivity checks</td>
+<td>Vary prior coverage requirements, assess loss to follow-up and examine how missing severity data could change the comparison.</td>
+</tr>
+</tbody>
+</table>
+<p>If the extract contains only self-reported medications with uncertain dates or lacks hospitalization coverage, this design needs another source. Matching cannot recover unmeasured treatment indications. Review <a href="https://pubmed.ncbi.nlm.nih.gov/27237061/">Hernán and colleagues on time zero</a> and the <a href="../training/comparisons/">treatment comparison lesson</a>.</p>
+<p><strong>Team exercise.</strong> Build a two-column inventory for the trial and the <a href="../ga4gh/">ARC data dictionary</a>. For each eligibility rule and outcome, label the evidence <em>direct</em>, <em>derived</em>, <em>missing</em> or <em>uncertain</em>. Identify one missing field that would change the study decision.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../assets/hub/data.js?v=records1"></script>
+<script src="../assets/hub/tools.js?v=methods4"></script>
+<script src="../assets/hub/filelab.js?v=course3"></script>
+<script src="../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../assets/hub/venues.js?v=methods4"></script>
+<script src="../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../assets/hub/precedents.js?v=records1"></script>
+<script src="../assets/hub/review.js?v=arc-study1"></script>
+<script src="../assets/hub/teaching.js?v=records1"></script>
+<script src="../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../assets/hub/research.js?v=records1"></script>
+<script src="../assets/hub/app.js?v=methods4"></script>
+</body></html>

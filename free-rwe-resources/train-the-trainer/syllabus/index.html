@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" data-root="../../../" data-route="free-rwe-resources/train-the-trainer/syllabus/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus: OHDSI Train-the-Trainer (Core Sessions and Optional Modules) | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/syllabus/">
+<link rel="icon" href="../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="syllabus-ohdsi-train-the-trainer-core-sessions-and-optional-modules">Syllabus: OHDSI Train-the-Trainer (Core Sessions and Optional Modules)</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>This master syllabus outlines the <strong>required readings, tools, and assignments</strong> for the OHDSI Train-the-Trainer program: a required core (environment setup, then Days 1 to 4), optional sessions on treatment pathways (Day 5) and HADES (Day 6, taught as Part 1 and Part 2), with every session a half day, and <strong>optional advanced modules</strong> for continued professional development.<br />
+The program bridges Epic Clarity experience with OMOP/OHDSI skills through both GUI-based (Atlas, Athena) and SQL-based (Databricks, DBeaver) learning.</p>
+<hr />
+<h2 id="a-session-syllabus-days-1-to-4-required-days-5-and-6-optional">A) Session Syllabus (Days 1 to 4 required; Days 5 and 6 optional)</h2>
+<blockquote>
+<p>Tip: Chapters refer to the <a href="https://ohdsi.github.io/TheBookOfOhdsi/">Book of OHDSI</a>.<br />
+For broader context on data sources and study design, see the <a href="https://rwd.guide/">RWD Guide</a>.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th><strong>Week / Day</strong></th>
+<th><strong>Focus</strong></th>
+<th><strong>Primary Readings / Viewings</strong></th>
+<th><strong>Tools &amp; Docs</strong></th>
+<th><strong>Homework / Follow-up</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Day 0 – Environment Setup</strong></td>
+<td>Verify access and installations</td>
+<td>OHDSI.org – <a href="https://www.ohdsi.org/who-we-are/">Who We Are</a> · OHDSI Forum “Introduce Yourself”</td>
+<td><a href="../common_artifacts/environment-checklist-template/">Environment Checklist Template</a> · ATLAS login · SQL client setup (Databricks / DBeaver)</td>
+<td>Complete environment checklist · Test CDM connection and ATLAS login</td>
+</tr>
+<tr>
+<td><strong>Day 1 – OMOP CDM &amp; Athena Vocabulary Exploration</strong></td>
+<td>Understand CDM structure and vocabularies</td>
+<td><em>Book of OHDSI</em> Ch. 4 <strong>The Common Data Model</strong> (§ 4.1 Design Principles · 4.2 Data Model Conventions · 4.3 CDM Standardized Tables); Ch. 5 <strong>Standardized Vocabularies</strong> (§ 5.1 Why Vocabularies, and Why Standardizing · 5.2 Concepts · 5.3 Relationships · 5.4 Hierarchy)</td>
+<td><a href="https://athena.ohdsi.org/">Athena Browser</a> · Example CDM entity–relationship diagram (ERD)</td>
+<td>Identify standard and non-standard concepts in Athena · Document mappings (<code>Maps to</code>, <code>Is a</code>) and the hierarchy shown in <code>concept_ancestor</code></td>
+</tr>
+<tr>
+<td><strong>Day 2 – Concept Sets in Atlas &amp; Introduction to Data Quality Concepts (with SQL Validation)</strong></td>
+<td>Build concept sets in Atlas and validate them using SQL tools</td>
+<td><em>Book of OHDSI</em> Ch. 15 <strong>Data Quality</strong>; Ch. 10 § 10.3 Concept Sets; Ch. 5 § 5.2.8 Classification Concepts</td>
+<td>Atlas Concept Sets · SQL Clients (Databricks / DBeaver) · <a href="../common_artifacts/omop-vocab-sql-cheat-sheet/">OMOP SQL Examples</a></td>
+<td>Export Atlas SQL for concept sets · Run and validate logic in Databricks/DBeaver · Reflect on vocabulary mapping and data quality concepts</td>
+</tr>
+<tr>
+<td><strong>Day 3 – Cohort Definition &amp; Characterization with ATLAS (SQL Exploration)</strong></td>
+<td>Design and characterize cohorts; explore cohort SQL</td>
+<td><em>Book of OHDSI</em> Ch. 10 <strong>Defining Cohorts</strong>; Ch. 11 <strong>Characterization</strong> (§ 11.2 and § 11.7)</td>
+<td>ATLAS Cohort Editor · Characterization Module · SQL Clients</td>
+<td>Export cohort SQL from Atlas · Annotate key joins and logic in SQL client · Compare table usage across OMOP domains</td>
+</tr>
+<tr>
+<td><strong>Day 4 – Data Extraction &amp; SQL Validation (site specific)</strong></td>
+<td>Retrieve OMOP data for analysis and cross-check results</td>
+<td><em>Book of OHDSI</em> Ch. 9 <strong>SQL and R</strong></td>
+<td>ATLAS SQL export · Databricks / DBeaver · <a href="../common_artifacts/omop-vocab-sql-cheat-sheet/">OMOP SQL Examples</a></td>
+<td>Re-run the extraction SQL manually in your SQL client · Validate counts and compare results</td>
+</tr>
+<tr>
+<td><strong>Day 5 – Treatment Pathway Analysis (Optional)</strong></td>
+<td>Sequence treatments and visualize pathways</td>
+<td><em>Book of OHDSI</em> Ch. 11 <strong>Characterization</strong> (§ 11.3 Treatment Pathways and § 11.9 Cohort Pathways in ATLAS)</td>
+<td>ATLAS Cohort Pathways</td>
+<td>Generate and interpret pathway plots · Summarize one analytical insight</td>
+</tr>
+<tr>
+<td><strong>Day 6, Part 1 – HADES: Cohort Diagnostics and Feature Extraction (Optional)</strong></td>
+<td>Set up the R environment, run diagnostics on a cohort, build baseline covariates</td>
+<td><em>Book of OHDSI</em> Ch. 8 <strong>OHDSI Analytics Tools</strong>; Ch. 11 § 11.8 Cohort Characterization in R</td>
+<td><a href="https://ohdsi.github.io/Hades/">HADES R Packages</a> · CohortGenerator · CohortDiagnostics · FeatureExtraction</td>
+<td>Run diagnostics on your Day 3 cohort and note what each output shows</td>
+</tr>
+<tr>
+<td><strong>Day 6, Part 2 – HADES: Patient-Level Prediction (Optional)</strong></td>
+<td>State a prediction problem, train a model, read discrimination and calibration</td>
+<td><em>Book of OHDSI</em> Ch. 13 <strong>Patient-Level Prediction</strong></td>
+<td>PatientLevelPrediction · Colab notebook (synthetic data)</td>
+<td>Run the prediction workflow or the notebook and report the AUC and calibration</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="b-optional-advanced-modules-after-the-sessions">B) Optional / Advanced Modules (After the Sessions)</h2>
+<p>These modules are not part of the session sequence and can be assigned for continued self-study.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Module #</strong></th>
+<th><strong>Topic</strong></th>
+<th><strong>Primary Readings</strong></th>
+<th><strong>Key Tools / Docs</strong></th>
+<th><strong>Optional Context / Use Case</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>7. Team Building &amp; Project Management</strong></td>
+<td>Cross-functional teamwork in OHDSI</td>
+<td><em>Book of OHDSI</em> Ch. 1 (The OHDSI Community) &amp; Ch. 20 (OHDSI Network Research)</td>
+<td>GitHub best practices · Agile boards</td>
+<td>Managing multi-site collaborations</td>
+</tr>
+<tr>
+<td><strong>8. Advanced Topics</strong></td>
+<td>ML, NLP, FHIR, unstructured data</td>
+<td><em>Book of OHDSI</em> Ch. 8 (OHDSI Analytics Tools)</td>
+<td>NOTE_NLP · FHIR mapping guides</td>
+<td>Extending OMOP to AI and interoperability</td>
+</tr>
+<tr>
+<td><strong>9. Train-the-Trainer Skills</strong></td>
+<td>Adult learning and facilitation</td>
+<td>Adult learning primers · Presentation skills</td>
+<td>EXCELERATE TtT materials</td>
+<td>Designing your own institutional training program</td>
+</tr>
+<tr>
+<td><strong>10. Capstone Project</strong></td>
+<td>End-to-end practice study</td>
+<td>Revisit Ch. 12, 13, 19</td>
+<td>ATLAS export → SQL / R</td>
+<td>Present a mini reproducible study</td>
+</tr>
+<tr>
+<td><strong>11. Wrap-Up &amp; Next Steps</strong></td>
+<td>Sustaining engagement</td>
+<td><em>Book of OHDSI</em> Ch. 1 (The OHDSI Community) &amp; Ch. 2 (Where to Begin)</td>
+<td>OHDSI Workgroups Directory</td>
+<td>Join or lead community workgroups</td>
+</tr>
+<tr>
+<td><strong>12. Refresher (3-Month Post-Course)</strong></td>
+<td>Review and updates</td>
+<td><em>Book of OHDSI</em> Ch. 19 (Study Steps)</td>
+<td>Latest OHDSI release notes</td>
+<td>Continuing learning &amp; updates</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="c-persona-based-study-paths-quick-reference">C) Persona-Based Study Paths (Quick Reference)</h2>
+<table>
+<thead>
+<tr>
+<th><strong>Persona</strong></th>
+<th><strong>Core Modules</strong></th>
+<th><strong>Key Tools</strong></th>
+<th><strong>Suggested Extras</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vocabulary / Terminology Experts</strong></td>
+<td>Days 1–3</td>
+<td>Athena · Atlas Concept Sets · SQL Clients (Databricks/DBeaver)</td>
+<td>White Rabbit / Rabbit-in-a-Hat</td>
+</tr>
+<tr>
+<td><strong>Statisticians / Data Analysts</strong></td>
+<td>Days 3–6 (Days 5 and 6 optional)</td>
+<td>ATLAS Cohort Pathways · HADES · SQL review of outputs</td>
+<td>RWD Guide (bias/confounding)</td>
+</tr>
+<tr>
+<td><strong>Data Engineers (SQL-first)</strong></td>
+<td>Days 2–4</td>
+<td>Databricks · DBeaver · DatabaseConnector</td>
+<td>Build reproducible pipelines in GitHub</td>
+</tr>
+<tr>
+<td><strong>Clinicians / Analysts</strong></td>
+<td>Days 1–3</td>
+<td>Athena · Atlas Cohort Editor</td>
+<td>Explore cohort outputs and characterization summaries</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="d-key-supplemental-resources">D) Key Supplemental Resources</h2>
+<table>
+<thead>
+<tr>
+<th><strong>Resource</strong></th>
+<th><strong>Purpose / Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../als-use-case/">The ALS Use Case</a></td>
+<td>The running example for every session: motor neuron disease, ALS medications, and the ALSFRS-R, with the concepts and lookup queries.</td>
+</tr>
+<tr>
+<td><a href="../common_artifacts/environment-checklist-template/">Environment Checklist Template</a></td>
+<td>Validate all required system access before Day 1.</td>
+</tr>
+<tr>
+<td><a href="../common_artifacts/omop-vocab-sql-cheat-sheet/">OMOP SQL Examples</a></td>
+<td>Common SQL patterns for exploring concepts, ancestors, and cohort logic in Databricks or DBeaver.</td>
+</tr>
+<tr>
+<td><a href="../common_artifacts/sql-validation-mini-lab/">SQL Validation Mini Lab</a></td>
+<td>Step-by-step guide to export Atlas SQL, run validation queries, and compare outputs.</td>
+</tr>
+<tr>
+<td><a href="https://ohdsi.github.io/TheBookOfOhdsi/">Book of OHDSI</a></td>
+<td>Core text for OMOP CDM and OHDSI methods.</td>
+</tr>
+<tr>
+<td><a href="https://rwd.guide/">RWD Guide</a></td>
+<td>Companion text for understanding bias, confounding, and data quality.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="e-how-to-use">E) How to Use</h2>
+<ul>
+<li><strong>Before class:</strong> Read the assigned <em>Book of OHDSI</em> chapters and open the listed tools.  </li>
+<li><strong>During class:</strong> Use both <strong>Atlas/Athena</strong> and your <strong>SQL client</strong> for guided exercises.  </li>
+<li><strong>After class:</strong> Complete the homework for the session and the optional SQL validation tasks.  </li>
+<li><strong>As a trainer:</strong> Bookmark these core references and update your repo with local connection instructions.</li>
+</ul>
+<hr />
+<p><em>This syllabus supports the OHDSI Train-the-Trainer program and connects the graphical and SQL-based workflows. Chapter and section numbers were checked against the online Book of OHDSI on 1 October 2026.</em></p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

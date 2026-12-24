@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" data-root="../" data-route="als-tdi-omop-data-set/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALS TDI OMOP Data Set | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/als-tdi-omop-data-set/">
+<link rel="icon" href="../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../assets/lab/lab.css">
+<link rel="stylesheet" href="../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="als-tdi-omop-data-set">ALS TDI OMOP Data Set</h1>
+<p><strong>Release notes for version 0.2.0 · 2026 refresh</strong></p>
+<p><a href="../ga4gh/">Request access and browse fields</a> · <a href="../omop-2026-refresh/">Compare releases</a></p>
+<p>Counts below describe this release. They do not represent current ARC enrollment or the number of clinically confirmed ALS cases.</p>
+<p>ALS TDI mapped selected ARC Natural History Study data to the Observational Medical Outcomes Partnership Common Data Model (OMOP CDM) v5.4 and standardized vocabularies.</p>
+<p>Version 0.2.0 is the first release to include linked electronic health record laboratory data alongside the self-reported registry surveys and central-laboratory results that made up version 0.1.0.</p>
+<p>This is part of a larger harmonization effort with Answer ALS and the Critical Path Institute.</p>
+<div class="admonition note">
+<p class="admonition-title">EHR data is produced by Registry Forge ALS</p>
+<p>The EHR component of this release is built with Registry Forge ALS, ALS TDI's open-source pipeline for organizing C-CDA and FHIR exports for review and OMOP mapping.</p>
+<p>Project site and documentation: <a href="https://alstdi.github.io/RegistryForgeALS/">alstdi.github.io/RegistryForgeALS</a></p>
+<p><a href="https://doi.org/10.1093/jamiaopen/ooag200">Boyce et al., <em>JAMIA Open</em> (2026)</a></p>
+</div>
+<h2 id="at-a-glance">At a glance</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Release</td>
+<td>0.2.0, 2026 refresh</td>
+</tr>
+<tr>
+<td>CDM version</td>
+<td>OMOP CDM v5.4, full column set on every table (<a href="https://ohdsi.github.io/CommonDataModel/cdm54.html">reference</a>)</td>
+</tr>
+<tr>
+<td>Vocabulary</td>
+<td>Athena OMOP Standardized Vocabularies v5.0, release 27-FEB-2026</td>
+</tr>
+<tr>
+<td>Participants</td>
+<td>708 ARC participants with linked biological samples, drawn from a registry of 2,014</td>
+</tr>
+<tr>
+<td>Data types</td>
+<td>Self-reported surveys, ALSFRS-R, central-laboratory blood chemistry and haematology, self-reported ALS gene results, linked EHR laboratory results, mortality</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>ARC Data Commons, at no cost to academic and nonprofit researchers under a Data Use Agreement</td>
+</tr>
+<tr>
+<td>Data request</td>
+<td><a href="https://www.als.net/arc/data-commons/">ARC Data Commons</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Citation:</strong> ALS Therapy Development Institute (ALS TDI). (2023). ALS Research Collaborative (ARC) [Data set]. ALS Therapy Development Institute. <a href="https://doi.org/10.71944/C3NA-9124">https://doi.org/10.71944/C3NA-9124</a></p>
+<p>For background on the ARC resource itself, see the preprint <a href="https://doi.org/10.21203/rs.3.rs-8272744/v1">Boyce et al., The ALS Research Collaborative: A Long Running Multimodal ALS Natural History Resource</a>.</p>
+<h2 id="what-changed-since-version-010">What changed since version 0.1.0</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Version 0.1.0</th>
+<th>Version 0.2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vocabulary edition</td>
+<td>Athena v5.0, 30-AUG-2024</td>
+<td>Athena v5.0, 27-FEB-2026</td>
+</tr>
+<tr>
+<td>EHR data</td>
+<td>Not included</td>
+<td>EHR laboratory results for 47 participants, on the registry analyte concepts</td>
+</tr>
+<tr>
+<td>ALS diagnosis and El Escorial certainty</td>
+<td>One row per surveyed instance</td>
+<td>One row per participant, resolved to the current recorded status</td>
+</tr>
+<tr>
+<td>Anatomical site of symptom onset</td>
+<td>Repeated across follow-up rounds</td>
+<td>One row per site per participant</td>
+</tr>
+<tr>
+<td>Personal medical history (conditions)</td>
+<td>Round 1 only</td>
+<td>Affirmatives from all four survey rounds, dated to first report</td>
+</tr>
+<tr>
+<td>Self-reported medications</td>
+<td>Full list repeated at every submission</td>
+<td>Deduplicated, one row per distinct medication record</td>
+</tr>
+<tr>
+<td>Visit linkage</td>
+<td>Partial</td>
+<td>Every measurement and observation row resolves to a visit</td>
+</tr>
+<tr>
+<td>Units</td>
+<td>Source labels carried verbatim, unit concepts unmapped</td>
+<td>Corrected unit labels and mapped unit concepts</td>
+</tr>
+<tr>
+<td>ALS gene concepts</td>
+<td>Not resolvable against the bundled vocabulary</td>
+<td>Resolvable. The 2026 edition adds OMOP Genomic</td>
+</tr>
+</tbody>
+</table>
+<p>No new survey instruments or measurement analytes were added; see the <a href="../omop-2026-refresh/">2026 Data Refresh</a> page for details and known limitations.</p>
+<div class="admonition warning">
+<p class="admonition-title">Replace any earlier extract with this release</p>
+<p>Diagnosis, El Escorial certainty and onset site now resolve to a single current value per participant, and measurements, medications and visit structure all differ. Version 0.1.0 reports different values. Replace it rather than pooling the two.</p>
+</div>
+<h2 id="participant-summary">Participant summary</h2>
+<p>Participants fall into three groups, identified by the prefix on <code>person.person_source_value</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Group</th>
+<th style="text-align: right;">Participants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CASE_</code></td>
+<td>People with ALS</td>
+<td style="text-align: right;">604</td>
+</tr>
+<tr>
+<td><code>ASYMP_</code></td>
+<td>Asymptomatic carriers of an ALS-linked variant</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td><code>CONTROL_</code></td>
+<td>Healthy controls</td>
+<td style="text-align: right;">56</td>
+</tr>
+</tbody>
+</table>
+<p>The trailing integer of <code>person_source_value</code> is the ARC study key. Use it only for linkages permitted under the data use agreement. It is deliberately not carried as a column inside the CDM tables. Not all participants answered all surveys; controls and asymptomatic carriers generally have fewer records than people with ALS.</p>
+<h2 id="table-counts">Table counts</h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th style="text-align: right;">Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>person</td>
+<td style="text-align: right;">708</td>
+</tr>
+<tr>
+<td>observation</td>
+<td style="text-align: right;">230,364</td>
+</tr>
+<tr>
+<td>measurement</td>
+<td style="text-align: right;">73,459</td>
+</tr>
+<tr>
+<td>visit_occurrence</td>
+<td style="text-align: right;">22,969</td>
+</tr>
+<tr>
+<td>condition_occurrence</td>
+<td style="text-align: right;">606</td>
+</tr>
+<tr>
+<td>drug_exposure</td>
+<td style="text-align: right;">3,142</td>
+</tr>
+<tr>
+<td>observation_period</td>
+<td style="text-align: right;">698</td>
+</tr>
+<tr>
+<td>death</td>
+<td style="text-align: right;">268</td>
+</tr>
+<tr>
+<td>care_site</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>Other OMOP domains, including <code>procedure_occurrence</code>, are not populated.</p>
+<h2 id="telling-ehr-rows-from-registry-rows">Telling EHR rows from registry rows</h2>
+<p>The release uses the following type concept IDs to distinguish sources. Check local conventions before reusing this logic elsewhere.</p>
+<table>
+<thead>
+<tr>
+<th><code>*_type_concept_id</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>32817</code></td>
+<td>EHR</td>
+</tr>
+<tr>
+<td><code>32856</code></td>
+<td>Central-laboratory blood draw</td>
+</tr>
+<tr>
+<td><code>32862</code></td>
+<td>Participant self-report, including ALSFRS-R and gene results</td>
+</tr>
+<tr>
+<td><code>32879</code></td>
+<td>Registry-derived observation period</td>
+</tr>
+</tbody>
+</table>
+<p>EHR-derived visits additionally carry <code>care_site_id</code> 21; all registry-side visits carry 20.</p>
+<h2 id="domain-mappings">Domain mappings</h2>
+<h3 id="person">person</h3>
+<p><code>year_of_birth</code>, sex, race and ethnicity, with sequential <code>person_id</code> and the group prefix retained on <code>person_source_value</code>. Unknown, multiple or unselected race, ethnicity or sex maps to <code>concept_id = 0</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Reading ethnicity_concept_id in this data set</p>
+<p>A participant who selects Hispanic or Latino receives <code>38003563</code>. Everyone else receives <code>0</code>. The concept for "Not Hispanic or Latino" is deliberately not used, because the instrument asks a single combined race question. A participant who did not select Hispanic or Latino has not asserted that they are not Hispanic. <strong>Treat <code>0</code> as unknown, not as non-Hispanic</strong>, in any network study that expects standard ethnicity coding.</p>
+</div>
+<h3 id="observation">observation</h3>
+<p><code>observation_type_concept_id = 32862</code> on all rows. Every row links to a visit.</p>
+<table>
+<thead>
+<tr>
+<th>Content</th>
+<th>Concept</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALSFRS-R, 12 items plus total score</td>
+<td><code>42529071</code>–<code>42529084</code></td>
+<td><code>value_as_number</code> carries the score; one row per item per assessment</td>
+</tr>
+<tr>
+<td>ALS diagnosis and El Escorial certainty</td>
+<td><code>2000000061</code></td>
+<td>Custom concept, one row per participant</td>
+</tr>
+<tr>
+<td>Anatomical site of symptom onset</td>
+<td><code>2000000396</code></td>
+<td>Custom concept, one row per site</td>
+</tr>
+<tr>
+<td>Family medical history</td>
+<td><code>4167217</code> plus per-condition standard concepts</td>
+<td>One row per reported condition, per relative</td>
+</tr>
+<tr>
+<td>Personal medical history</td>
+<td>Per-condition standard concepts</td>
+<td>One row per participant per condition, from all survey rounds</td>
+</tr>
+<tr>
+<td>History of head or neck injury</td>
+<td><code>1340204</code></td>
+<td>Screening question only</td>
+</tr>
+<tr>
+<td>Lifestyle, tobacco use</td>
+<td><code>3012697</code></td>
+<td>Lifetime-history flag only</td>
+</tr>
+<tr>
+<td>Military service</td>
+<td><code>37162399</code></td>
+<td>Flag</td>
+</tr>
+<tr>
+<td>Occupational industry</td>
+<td><code>36204389</code></td>
+<td>One row per reported industry</td>
+</tr>
+</tbody>
+</table>
+<p><code>observation_date</code> is the survey or assessment date (conditions: the date of the round that first reported the condition). <code>value_source_value</code> preserves the raw response verbatim.</p>
+<p><strong>El Escorial criteria</strong> were harmonized with Answer ALS and the Critical Path Institute. The release notes describe self-reported responses reviewed by ALS TDI staff. Custom concepts: Definite <code>2000000057</code>, Possible <code>2000000058</code>, Probable <code>2000000059</code>, Probable laboratory-supported <code>2000000060</code> (defined but unpopulated), Suspected <code>2000000062</code>.</p>
+<p><strong>Anatomical site of symptom onset</strong> groups smaller sites into larger regions (hand becomes arm, foot becomes leg); the verbatim site is always in <code>value_source_value</code>. Left arm <code>4215746</code>, right arm <code>4286959</code>, left leg <code>4136825</code>, right leg <code>4268743</code>; bulbar and other sites map to <code>0</code> because no suitable standard concept was identified. Read <code>value_source_value</code> to recover the site.</p>
+<h3 id="measurement">measurement</h3>
+<p>Three sources, partitioned by <code>measurement_type_concept_id</code>:</p>
+<p><strong>Central-laboratory blood draws</strong> (<code>32856</code>) cover 35 analytes from a comprehensive metabolic panel and complete blood count with differential: A/G Ratio, Albumin, Alkaline Phosphatase, Basophils and Basophils Abs, Bilirubin Total, BUN, BUN/Creatinine Ratio, Calcium, Chloride, CO2, Creatinine, EGFR, Eosinophils and Eosinophils Abs, Globulin, Glucose, Hematocrit, Hemoglobin, Lymphocytes and Lymphocytes Abs, MCH, Monocytes and Monocytes Abs, Neutrophils and Neutrophils Abs, Platelet Count, Potassium, RDW, Red Blood Cell Count, SGOT (AST), SGPT (ALT), Sodium, Total Protein, White Blood Cell Count. Seven further analytes are present in the source but not mapped, matching version 0.1.0: MCV, MCHC, Mean Platelet Volume, IMM Grans and IMM Grans Abs, Nucleated RBC and Nucleated RBC Abs.</p>
+<p><strong>EHR laboratory results</strong> (<code>32817</code>) are restricted to the same 35 analytes and mapped onto the same registry concepts, with the original LOINC code preserved in <code>measurement_source_value</code>. Deduplicated; the only rows with <code>measurement_datetime</code> populated. A shared analyte concept alone can pair unrelated people and time points. To pool comparable measurements, retain the source and append comparable rows. To match events, require the same person, comparable analyte, specimen, method and units, and a prespecified time window. Resolve ties and duplicates before analysis.</p>
+<p><strong>Self-reported ALS-linked gene results</strong> (<code>32862</code>) include C9orf72, SOD1, TARDBP, FUS, NEK1, PFN1, SPG11 and VCP, one row per participant per gene, on OMOP Genomic concepts (2026 vocabulary edition or later required).</p>
+<h3 id="drug_exposure">drug_exposure</h3>
+<p>Self-reported medications; supplements are not included. <code>drug_concept_id</code> comes from an ingredient-level lookup, and every released row is mapped to a standard concept. Dosage is not calculated; source values are retained. Missing start dates use the placeholder 1900-01-01; a missing end date reuses the start date. The source re-exports each participant's full list at every survey submission, so this release deduplicates on participant, ingredient, drug name, reference drug, dates, form, dosage and frequency. <strong>Medication counts are not comparable with version 0.1.0.</strong></p>
+<h3 id="condition_occurrence">condition_occurrence</h3>
+<p>This release uses <code>condition_concept_id = 373182</code> for the ALS diagnosis item. Read <code>condition_source_value</code> for the participant’s reported status. The 606 rows and the 604 participants in the case group are different counts. Check distinct people, duplicate rows, participant group and status before defining a cohort.</p>
+<h3 id="visit_occurrence">visit_occurrence</h3>
+<p>Five visit classes: survey submissions, ALSFRS-R self-assessments, participant-data submissions, central-laboratory blood draws, and EHR laboratory extract dates. Registry survey-derived visits carry <code>visit_concept_id = 38004259</code> ("Research Clinic/Center"); laboratory visits carry <code>32036</code>. EHR-derived visits are date-based extract visits (one per participant per date), not reconstructions of source encounters, and carry <code>care_site_id</code> 21.</p>
+<h3 id="death">death</h3>
+<p>One row per deceased participant. <code>death_date</code> is set to 31 December of the year of death, so that no day or month of death is disclosed, and is capped at the extraction date. Nine rows carry the placeholder <strong>1900-01-01</strong> for deaths with an unknown date. Exclude this placeholder from event-time calculations.</p>
+<h2 id="dates-and-timing">Dates and timing</h2>
+<ul>
+<li>Check the release documentation for date shifts before comparing with calendar-based exposures. See <a href="https://doi.org/10.1093/jamia/ocw001">Hripcsak et al.</a> for background.</li>
+<li>Where a date is missing, the survey date is used if available, otherwise an approximate date, otherwise the placeholder 1900-01-01.</li>
+<li><code>observation_period</code> spans each participant's earliest to latest recorded event date, deliberately including retrospective self-reported dates such as symptom onset. Death dates are year-imputed and excluded from the calculation, so a period may end before a recorded death date. See the <a href="../omop-2026-refresh/">2026 Data Refresh</a> page before using it for person-time.</li>
+<li>Registry dates are written in US format; EHR dates are ISO 8601. Parse the two explicitly if you combine them.</li>
+</ul>
+<h2 id="custom-concepts">Custom concepts</h2>
+<p>ALS-specific variables with no standardized OMOP vocabulary use local concepts above 2,000,000,000: <code>2000000061</code> (El Escorial question), <code>2000000057</code>–<code>2000000060</code> and <code>2000000062</code> (El Escorial statuses), <code>2000000396</code> (onset-site question).</p>
+<div class="admonition warning">
+<p class="admonition-title">Custom concepts do not exist in Athena</p>
+<p>These are local by design and appear in no Athena release. Load the supplied local concept definitions alongside your Athena tables, or handle the range above 2,000,000,000 explicitly.</p>
+</div>
+<h2 id="guidance-for-data-use">Guidance for data use</h2>
+<ul>
+<li>Read <code>*_source_value</code> and <code>*_source_concept_id</code> to trace any row back to the original survey response or EHR code.</li>
+<li>Explore concept definitions with <a href="https://athena.ohdsi.org/">OHDSI Athena</a>; use the 27-FEB-2026 release or later.</li>
+<li>Recover the ARC subject identifier from the trailing integer of <code>person.person_source_value</code>.</li>
+<li>Distinguish EHR from registry rows using <code>*_type_concept_id</code>.</li>
+<li>Check person, analyte, specimen, method, units, source and dates before comparing labs. EHR LOINC detail is in <code>measurement_source_value</code>.</li>
+<li>Treat <code>ethnicity_concept_id = 0</code> as unknown, not as non-Hispanic.</li>
+<li>Do not compare medication row counts against version 0.1.0, and replace any pre-2026 extract with this release rather than pooling.</li>
+</ul>
+<p>Detailed ETL documentation, the person-level accounting of which participants are included, and the data quality results are available to data recipients on request.</p>
+<h2 id="surveys-mapped-in-this-release">Surveys mapped in this release</h2>
+<p>The ARC study fields far more instruments than this release maps; the OMOP release deliberately keeps the version 0.1.0 content footprint so the scope is similar. The coding and deduplication changes still affect comparisons.</p>
+<p><strong>Mapped:</strong> enrollment and general information, Your ALS Experience, New Enrollee Survey, Family History, Medical History Conditions rounds 1–4, Medical History Injuries round 1, Lifestyle round 1 tobacco flag, Occupation round 1 (military service and occupational industry), ALSFRS-R, medications, blood draw results, gene results, mortality.</p>
+<p><strong>Collected by ARC but not mapped in this release:</strong> education, marital status, employment status, smoking sub-detail, current smoking status from follow-up rounds, physical activity, hospitalization and emergency visits, clinical trial participation, geography and residential history, diet, supplements, anthropometrics, handedness and footedness, military deployment arenas, age at diagnosis, ALS complications, free-text "other" write-in fields, the swallowing, speech, bladder and bowel symptom items, and follow-up rounds 2–4 of the lifestyle and occupation modules. Confirm variable-level availability and permissions with ARC Data Commons before planning a study.</p>
+<h2 id="caution">Caution</h2>
+<ul>
+<li>These data are participant self-report plus central-laboratory results plus patient-mediated EHR laboratory extracts. They are not a clinician-adjudicated chart review, and <code>condition_occurrence</code> carries the participant's own account of their ALS diagnosis status.</li>
+<li>Treat <code>ethnicity_concept_id = 0</code> as unknown, not as non-Hispanic.</li>
+<li>Diagnosis, El Escorial certainty and onset site resolve differently than in version 0.1.0. Replace earlier extracts rather than pooling.</li>
+</ul>
+<p>Problems with the data, or questions about a specific row: <a href="mailto:dboyce@als.net">dboyce@als.net</a>.</p>
+<p>For full OMOP domain details, see the <a href="https://ohdsi.github.io/CommonDataModel/cdm54.html">OMOP CDM v5.4 Reference Guide</a>.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../assets/hub/data.js?v=records1"></script>
+<script src="../assets/hub/tools.js?v=methods4"></script>
+<script src="../assets/hub/filelab.js?v=course3"></script>
+<script src="../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../assets/hub/venues.js?v=methods4"></script>
+<script src="../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../assets/hub/precedents.js?v=records1"></script>
+<script src="../assets/hub/review.js?v=arc-study1"></script>
+<script src="../assets/hub/teaching.js?v=records1"></script>
+<script src="../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../assets/hub/research.js?v=records1"></script>
+<script src="../assets/hub/app.js?v=methods4"></script>
+</body></html>

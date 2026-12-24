@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/common_artifacts/environment-setup-handout/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environment Setup Handout | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/common_artifacts/environment-setup-handout/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="environment-setup-handout">Environment Setup Handout</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>A one-page participant handout to confirm you are ready before Day 1. For the full walkthrough see the <a href="../../modules/00-environment-walkthrough/">Environment Setup module</a>, and track your status with the <a href="../environment-checklist-template/">Environment Checklist Template</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Setup and extraction are site specific</p>
+<p>There is no single correct environment. Institutions differ in their data warehouse, their SQL client, their security model, and how data are extracted. The examples in this program use Databricks and DBeaver because that is what the reference site uses, but <strong>not everyone uses Databricks.</strong> Your site may use Snowflake, Postgres, BigQuery, SQL Server, Posit Workbench, or another stack. The OMOP CDM and the OHDSI tools (Athena, ATLAS, HADES) follow the same design everywhere, although sites run different versions. Check local mappings, data sources and SQL dialects. Wherever you see Databricks in these materials, substitute your local equivalent.</p>
+</div>
+<hr />
+<h2 id="what-you-need-access-to">What you need access to</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What to confirm</th>
+<th>Site specific?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ATLAS</strong></td>
+<td>You can log in, and create, save, and export a cohort definition (JSON).</td>
+<td>URL is local to your site</td>
+</tr>
+<tr>
+<td><strong>OMOP CDM database</strong></td>
+<td>You have read access to a training CDM populated exclusively with synthetic records.</td>
+<td>Warehouse and schema are local</td>
+</tr>
+<tr>
+<td><strong>Athena</strong></td>
+<td>You can browse vocabularies at https://athena.ohdsi.org.</td>
+<td>No, shared by everyone</td>
+</tr>
+<tr>
+<td><strong>SQL client</strong></td>
+<td>You can connect to the CDM and run <code>SELECT</code>.</td>
+<td>Your client (Databricks, DBeaver, or other)</td>
+</tr>
+<tr>
+<td><strong>Extraction method</strong></td>
+<td>You know how your site pulls cohort data (exported ATLAS SQL or a local pipeline).</td>
+<td>Yes, varies widely</td>
+</tr>
+<tr>
+<td><strong>R and HADES</strong> (advanced)</td>
+<td>The R version named in the <a href="https://ohdsi.github.io/Hades/rSetup.html">HADES setup guide</a>, Java and the required packages. Follow local credential rules for a full GitHub installation.</td>
+<td>Local install</td>
+</tr>
+<tr>
+<td><strong>Git / GitHub</strong></td>
+<td>You can read the materials and use a separate, authorized training repository for changes.</td>
+<td>Repo URL is local</td>
+</tr>
+<tr>
+<td><strong>Support contacts</strong></td>
+<td>You know who to ask for data access, ATLAS admin, and IT help.</td>
+<td>Yes, always local</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="quick-verification-do-these-before-day-1">Quick verification (do these before Day 1)</h2>
+<ol>
+<li>Log in to ATLAS and create one throwaway concept set, then delete it.</li>
+<li>Run <code>SELECT COUNT(*) FROM person;</code> against your training CDM in your own SQL client.</li>
+<li>Open Athena and look up one concept (for example riluzole).</li>
+<li>Confirm you can reach the program repository on GitHub.</li>
+<li>Record any blockers in the checklist and send them to your site support contact.</li>
+</ol>
+<p>If all five work, you are ready. If extraction at your site does not use Databricks, note your actual tool in the checklist so your trainer can adapt the labs for you.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/modules/day-04-extraction/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4 · Data Extraction (Site Specific) | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/modules/day-04-extraction/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="day-4-data-extraction-site-specific">Day 4 · Data Extraction (Site Specific)</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<div class="admonition info">
+<p class="admonition-title">White-label, fill in for your site</p>
+<p>Use the training warehouse and permissions approved by your site. Compare the site’s CDM version, available domains, provenance, SQL dialect and governance rules with those assumed by the exercise.</p>
+</div>
+<h2 id="objectives">Objectives</h2>
+<p>By the end of Day 4 you will be able to:</p>
+<ol>
+<li>Describe what "extraction" means in an OHDSI workflow: turning a defined cohort into an analytic data set.</li>
+<li>Identify the extraction path used at your site.</li>
+<li>Re-run an extraction and validate the result against ATLAS.</li>
+<li>Recognize the common reasons a count does not reconcile.</li>
+</ol>
+<h2 id="from-cohort-to-extract">From cohort to extract</h2>
+<p>Regardless of tooling, extraction follows the same shape:</p>
+<ol>
+<li><strong>Start from a defined, generated cohort</strong> (the Day 3 output). Extraction is meaningless without a cohort definition behind it.</li>
+<li><strong>Decide what to pull:</strong> which domains and time windows (conditions, drugs, measurements, observation periods relative to cohort entry).</li>
+<li><strong>Run the extraction</strong> using your site's method (exported SQL or a local pipeline).</li>
+<li><strong>Validate:</strong> independently re-count a key number (cohort size, event count) and confirm it matches the source. Reconciliation is the main skill this day teaches.</li>
+<li><strong>Document</strong> the CDM version, vocabulary version, and date, so the extract is reproducible.</li>
+</ol>
+<div class="admonition example">
+<p class="admonition-title">Where Registry Forge fits</p>
+<p>ALS TDI’s <a href="https://alstdi.github.io/RegistryForgeALS/">Registry Forge</a> processes participant-shared health records such as C-CDA documents and FHIR bundles. Its OMOP tables are inputs for review and further analysis. Check source coverage, mappings and dates before extracting a study cohort. Try the synthetic example before working with approved records.</p>
+</div>
+<h2 id="your-sites-extraction-setup-fill-this-in">Your site's extraction setup (fill this in)</h2>
+<p>Trainers: complete this table for your institution before the session, the same
+way you complete the environment checklist.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Your site's answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary warehouse (Databricks, Snowflake, Postgres, BigQuery, SQL Server, other)</td>
+<td><em>(insert)</em></td>
+</tr>
+<tr>
+<td>SQL client or interface</td>
+<td><em>(insert)</em></td>
+</tr>
+<tr>
+<td>Extraction method (ATLAS-exported SQL, local pipeline, other)</td>
+<td><em>(insert)</em></td>
+</tr>
+<tr>
+<td>Where extracts are written (path, bucket, schema)</td>
+<td><em>(insert)</em></td>
+</tr>
+<tr>
+<td>Access or approval needed before extracting</td>
+<td><em>(insert)</em></td>
+</tr>
+<tr>
+<td>CDM and vocabulary version in use</td>
+<td><em>(insert)</em></td>
+</tr>
+<tr>
+<td>Who to contact for extraction help</td>
+<td><em>(insert)</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="validation-the-part-that-is-universal">Validation: the part that is universal</h2>
+<p>Count the original cohort first. Replace the schema and bind or substitute your numeric cohort ID. Compare this denominator with a cohort-level extract that retains all eligible people, including those with no subsequent measurements.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">-- Adjust schema and client to your site</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">subject_id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">persons_in_cohort</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">results</span><span class="p">.</span><span class="n">cohort</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">cohort_definition_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">your_cohort_id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>A table containing only follow-up events may have fewer people than the cohort. Reconcile missing records and duplicate rows by examining inclusion rules, date windows, source codes, joins and the data refresh. Count distinct people and distinct cohort entries separately. For repeated ALSFRS-R measures, also verify the number of assessments per entry.</p>
+<hr />
+<h2 id="materials">Materials</h2>
+<p>The hands-on lab is on the <a href="../../exercises/day-04-extraction/">Day 4 exercise</a>
+page and is written as a template for you to adapt to your site. Day 4 has no
+fixed slide deck because the steps are local; build a short site-specific deck
+from the <a href="../../resources/">plain template</a> if you need one for your group.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>The Book of OHDSI, Chapter 9 (SQL and R), which covers querying the CDM: https://ohdsi.github.io/TheBookOfOhdsi/SqlAndR.html</li>
+<li>The <a href="../../common_artifacts/omop-vocab-sql-cheat-sheet/">OMOP Vocabulary and SQL Cheat Sheet</a> for query patterns.</li>
+</ul></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

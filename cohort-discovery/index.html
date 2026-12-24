@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-root="../" data-route="cohort-discovery/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohort Discovery | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/cohort-discovery/">
+<link rel="icon" href="../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../assets/lab/lab.css">
+<link rel="stylesheet" href="../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="cohort-discovery">Cohort Discovery</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>Which fictional records meet an ALS study definition, and how many have enough follow-up to answer the question? Use the independent synthetic examples below. They run in the browser without a database connection.</p>
+<h2 id="start-with-a-synthetic-cohort">Start with a synthetic cohort</h2>
+<table>
+<thead>
+<tr>
+<th>Exercise</th>
+<th>Synthetic records</th>
+<th>Decision to document</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../sql-lab/">ALS SQL lab</a></td>
+<td>Eight fictional enrollees</td>
+<td>Count rows, distinct people and people with ALS codes on two dates. Compare the code rule with the fictional case review.</td>
+</tr>
+<tr>
+<td><a href="../cohort-lab/">Cohort explorer</a></td>
+<td>Sixteen fictional candidates</td>
+<td>Choose a case definition and visit window. Examine exclusions, Table 1 and recorded medication sequences.</td>
+</tr>
+<tr>
+<td><a href="../file-lab/#file-respiratory">File and field lab</a></td>
+<td>Separate examples from three fictional sites</td>
+<td>Compare mapped respiratory measurements with local candidates. Check the source definition and units before changing the rule.</td>
+</tr>
+<tr>
+<td><a href="../case-lab/">Clinical notes lab</a></td>
+<td>Fictional excerpts</td>
+<td>Identify whether a note describes actual use, a plan, family history or a negated finding.</td>
+</tr>
+</tbody>
+</table>
+<p>Each exercise has its own records. Never join the examples across labs or use their counts to estimate the size of the ARC cohort.</p>
+<h2 id="work-through-one-question">Work through one question</h2>
+<p><strong>What changes when the definition requires a second ALS code on a different date?</strong></p>
+<ol>
+<li>Open the <a href="../sql-lab/">SQL lab</a>. Compare code rows with the count of distinct people. If two rows have the same date, how many dates do they establish?</li>
+<li>Compare the two-date result with the review flag. Record the number of pending reviews separately from confirmed classifications.</li>
+<li>Open the independent <a href="../cohort-lab/">cohort explorer</a>. Start with reviewed ALS and a day 90 window of plus or minus 14 days. Change only the window to seven days.</li>
+<li>Save both flow diagrams and baseline tables. Which records left the analysis? Did their baseline scores differ from the scores of those retained?</li>
+</ol>
+<details>
+<summary>Check the synthetic results</summary>
+<p>In the SQL exercise, 11 ALS code rows represent six people. Four have codes on different dates. Three of the four have reviewed ALS and one awaits review.</p>
+<p>In the separate cohort explorer, 13 of 16 synthetic candidates meet the reviewed ALS rule and 12 of those 13 have a baseline score. With a 14-day window, seven have paired scores. With a seven-day window, five have paired scores. Check A08 and A13. Their follow-up visits are on days 98 and 103. Changing the visit rule changes who contributes to the estimate.</p>
+</details>
+<h2 id="document-and-teach-the-decision">Document and teach the decision</h2>
+<ul>
+<li>Follow the <a href="../training/phenotype/">case definition lesson</a>, <a href="../training/follow-up/">missing follow-up lesson</a> and <a href="../training/site-audit/">multisite data audit</a>.</li>
+<li>Explain how the case rule and visit window changed the count in each synthetic cohort. Keep the two sets of results separate.</li>
+<li>Use the <a href="../teaching/">teaching guide</a> to lead a workshop. For an ATLAS demonstration, start with <a href="../free-rwe-resources/train-the-trainer/feasibility-first/">Feasibility First</a>, then open the <a href="../free-rwe-resources/train-the-trainer/modules/day-03-cohorts/">Day 3 module</a>, <a href="../free-rwe-resources/train-the-trainer/exercises/day-03-cohorts/">exercise</a> and <a href="../free-rwe-resources/train-the-trainer/common_artifacts/sql-validation-mini-lab/">SQL validation guide</a>.</li>
+<li>If the training environment cannot be confirmed as synthetic, use the <a href="../free-rwe-resources/train-the-trainer/notebooks/Day3-Cohort-Building.ipynb">synthetic cohort notebook</a> or the browser labs instead.</li>
+</ul>
+<h2 id="keep-practice-results-separate">Keep practice results separate</h2>
+<p>Label every saved table, plot and classroom slide <strong>Synthetic data only</strong>. The exercises illustrate how definitions change counts. They cannot establish ALS prevalence, effectiveness, prognosis or the feasibility of a study using actual source records. For the scope of an actual release, read the <a href="../ga4gh/">ARC data guide</a> and <a href="../als-tdi-omop-data-set/">OMOP release notes</a>.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../assets/hub/data.js?v=records1"></script>
+<script src="../assets/hub/tools.js?v=methods4"></script>
+<script src="../assets/hub/filelab.js?v=course3"></script>
+<script src="../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../assets/hub/venues.js?v=methods4"></script>
+<script src="../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../assets/hub/precedents.js?v=records1"></script>
+<script src="../assets/hub/review.js?v=arc-study1"></script>
+<script src="../assets/hub/teaching.js?v=records1"></script>
+<script src="../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../assets/hub/research.js?v=records1"></script>
+<script src="../assets/hub/app.js?v=methods4"></script>
+</body></html>

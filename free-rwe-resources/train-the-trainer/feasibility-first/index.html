@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-root="../../../" data-route="free-rwe-resources/train-the-trainer/feasibility-first/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feasibility First — Is My Question Feasible? | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/feasibility-first/">
+<link rel="icon" href="../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="feasibility-first-is-my-question-feasible">Feasibility First — Is My Question Feasible?</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p><strong>A 30-minute exemplar for researchers new to OMOP/OHDSI.</strong> It takes the position of a researcher who has a real question but does not yet know who to contact, what to ask, or whether the data can answer it, and walks from zero to a defensible go/no-go decision using the public ATLAS demo.</p>
+<div class="admonition note">
+<p class="admonition-title">About the running example</p>
+<p>The running example is the <a href="../als-use-case/">ALS use case</a> used across this program: motor neuron disease, riluzole, and the ALSFRS-R. Start with all eligible people and count how many have a usable functional score at follow-up. Discuss why other participants may be missing a measurement.</p>
+</div>
+<p><a class="md-button md-button--primary" href="04-atlas-feasibility-walkthrough/">Start the walkthrough <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span></a>
+<a class="md-button" href="06-feasibility-checklist/">Jump to the go/no-go checklist <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2h12a2 2 0 0 1 2 2zm-6 4v2H4a2 2 0 0 1-2-2V7h2v13zm-3-6 7-7-1.41-1.41L13 11.17 9.91 8.09 8.5 9.5z"/></svg></span></a>
+<a class="md-button" href="../training/feasibility-first/kit/">Instructor kit &amp; slides <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z"/></svg></span></a></p>
+<div class="admonition abstract">
+<p class="admonition-title">Objectives</p>
+<p>By the end of this module you will be able to:</p>
+<ol>
+<li>Turn a loose research idea into a feasibility-testable specification (a cohort you could build).</li>
+<li>Identify who owns your institution's OMOP instance and ask the right questions.</li>
+<li>Read a standardized vocabulary well enough to tell whether your concepts exist and are mapped.</li>
+<li>Use ATLAS to test concept presence and cohort counts, and read what those counts do and do not prove.</li>
+<li>Decide whether the question is feasible here, feasible via the network, or needs reframing, before you write a protocol.</li>
+</ol>
+</div>
+<h2 id="why-this-module-sits-at-the-front">Why this module sits at the front</h2>
+<p>The daily curriculum (Days 1–6) teaches you to build. This module teaches you to check first. Feasibility assessment is cheap; running a study on the wrong data is expensive. The aim is to learn that a question cannot be answered before a protocol is written, not after.</p>
+<p>The ALSFRS-R makes the lesson concrete. Check the LOINC codes against the vocabulary release installed at each site. At many sites the scores are written in clinic notes and never reach a structured table, so a count of records finds few or none. A cohort that requires a structured ALSFRS-R score can collapse to nothing while every concept in it exists.</p>
+<h2 id="the-running-example">The running example</h2>
+<blockquote>
+<p>Among people with motor neuron disease who start riluzole, what do the data show about their ALS Functional Rating Scale - Revised (ALSFRS-R) scores over the following year?</p>
+</blockquote>
+<p>Swap in your own question wherever you like. The steps do not change.</p>
+<h2 id="the-30-minute-path">The 30-minute path</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Time</th>
+<th style="text-align: left;">Segment</th>
+<th style="text-align: left;">Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0–4 min</td>
+<td style="text-align: left;">Framing and the feasibility mindset</td>
+<td style="text-align: left;">this page</td>
+</tr>
+<tr>
+<td style="text-align: left;">4–9 min</td>
+<td style="text-align: left;">Sharpen the question into cohort logic</td>
+<td style="text-align: left;"><a href="01-sharpen-the-question/">Sharpen the question</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">9–14 min</td>
+<td style="text-align: left;">Who to contact and what to ask</td>
+<td style="text-align: left;"><a href="02-find-your-data-steward/">Find your data steward</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">14–18 min</td>
+<td style="text-align: left;">Vocabulary and CDM essentials</td>
+<td style="text-align: left;"><a href="03-vocab-and-cdm-primer/">Vocabulary &amp; CDM primer</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">18–26 min</td>
+<td style="text-align: left;">Live ATLAS demo: test feasibility</td>
+<td style="text-align: left;"><a href="04-atlas-feasibility-walkthrough/">ATLAS feasibility walkthrough</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">26–29 min</td>
+<td style="text-align: left;">When one site is not enough: the network</td>
+<td style="text-align: left;"><a href="05-network-feasibility/">Network feasibility</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">29–30 min</td>
+<td style="text-align: left;">Your go/no-go decision</td>
+<td style="text-align: left;"><a href="06-feasibility-checklist/">Feasibility checklist</a></td>
+</tr>
+</tbody>
+</table>
+<p>Facilitators should also read the <a href="07-facilitator-notes/">Facilitator notes</a> and the <a href="08-checks-to-tools/">checks-to-tools appendix</a>.</p>
+<h2 id="how-this-connects-to-the-rest-of-the-curriculum">How this connects to the rest of the curriculum</h2>
+<ul>
+<li>The concepts behind the example: <a href="../als-use-case/">The ALS use case</a>.</li>
+<li>Vocabulary and concepts in depth: <a href="../modules/day-01-omop-cdm/">Day 1 · OMOP CDM</a> and <a href="../modules/day-02-vocab-dqd/">Day 2 · Vocabulary &amp; Data Quality</a>.</li>
+<li>Cohort definition mechanics: <a href="../modules/day-03-cohorts/">Day 3 · Cohort Definition</a>.</li>
+<li>Extraction and site-specific validation: <a href="../modules/day-04-extraction/">Day 4 · Data Extraction</a>.</li>
+</ul>
+<hr />
+<h2 id="slides-and-materials">Slides and materials</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../training/feasibility-first/kit/Feasibility-Instructor-Deck-with-Notes.pptx">Instructor Deck with Notes</a></td>
+<td style="text-align: left;">Headline-only slides with the presenter script in the speaker notes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../training/feasibility-first/kit/Feasibility-Slide-Script/">Slide-by-slide script</a></td>
+<td style="text-align: left;">The same script as a page</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../training/feasibility-first/kit/Kahoot-Quiz.csv">Kahoot Quiz (CSV)</a></td>
+<td style="text-align: left;">Quiz on the feasibility workflow</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../training/feasibility-first/kit/">Kit README</a></td>
+<td style="text-align: left;">How to build the demo cohort in ATLAS before class</td>
+</tr>
+</tbody>
+</table></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

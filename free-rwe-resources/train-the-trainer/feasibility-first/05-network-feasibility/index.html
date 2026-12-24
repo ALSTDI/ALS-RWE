@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/feasibility-first/05-network-feasibility/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When One Site Is Not Enough: Network Feasibility | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/feasibility-first/05-network-feasibility/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="when-one-site-is-not-enough-network-feasibility">When One Site Is Not Enough: Network Feasibility</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p><em>Segment 5 · 26–29 minutes</em></p>
+<p>Rare exposures, uncommon outcomes, and small subgroups often defeat a single institution simply on numbers. A question about an uncommon disease such as ALS, restricted to people who start one medication and have a recorded functional score, can run out of people fast, even at a large center. This is what the OHDSI network is for, and understanding how it moves information is itself part of feasibility.</p>
+<h2 id="the-core-idea-results-travel-records-do-not">The core idea: results travel, records do not</h2>
+<p>There is no button that reaches into every hospital and returns a live count. The network works the other way around. You define a study once, as a cohort or an analysis package. Each participating site runs it locally, behind its own firewall, against its own OMOP instance. Only <strong>aggregate results</strong> come back: counts, summary characteristics, effect estimates. No person-level data ever leaves any site.</p>
+<p>That design is why the network can span dozens of databases and hundreds of millions of people while staying inside each institution's governance. It is also why network feasibility is a community process, not a query.</p>
+<h2 id="how-to-gauge-feasibility-across-the-network">How to gauge feasibility across the network</h2>
+<p>In rough order of effort:</p>
+<ol>
+<li><strong>Read published data-source characterizations.</strong> Many OHDSI databases publish Achilles profiles and characterization results. If you can see that a database holds people with motor neuron disease and records functional scores, you already know it is a candidate for your question.</li>
+<li><strong>Learn which sources record your outcome.</strong> Claims may identify billed diagnoses and dispensing while omitting numeric functional scores. EHR databases may hold the ALSFRS-R in notes. Disease registries, such as the <a href="../../../../als-tdi-omop-data-set/">ALS TDI OMOP data set</a>, collect the scale directly. Prior studies name the sources they used; those citations are a shortcut.</li>
+<li><strong>Ask the community.</strong> The <a href="https://forums.ohdsi.org">OHDSI Forums</a> are the standard place to post a feasibility question. Describe your cohort and ask which network databases have the population and structured ALSFRS-R scores. People who run those databases answer.</li>
+<li><strong>Look at prior network studies with similar cohorts.</strong> If a study of ALS has already run across the network, its results and its site list tell you the question is feasible and roughly how large it can get.</li>
+</ol>
+<h2 id="how-a-network-study-actually-runs">How a network study actually runs</h2>
+<p>When you move from feasibility to execution, the mechanics are:</p>
+<ul>
+<li>You build the cohort definitions in ATLAS, the same skill from the <a href="../04-atlas-feasibility-walkthrough/">walkthrough</a>.</li>
+<li>You package the full analysis using the OHDSI R tooling (the <strong>HADES</strong> analytics library, orchestrated by <strong>Strategus</strong>). See <a href="../../modules/day-06-hades/">Day 6 · HADES</a> for the deeper treatment.</li>
+<li>Participating sites run the package locally and return only aggregate results.</li>
+<li>Results are pooled and reviewed, often through a shared results viewer.</li>
+</ul>
+<p>You do not need to master HADES or Strategus to assess feasibility. You need to know they exist, so that "how would this ever run across sites?" has a concrete answer.</p>
+<h2 id="what-this-means-for-your-gono-go">What this means for your go/no-go</h2>
+<p>Bring the network into your feasibility decision explicitly. Three outcomes are common:</p>
+<ul>
+<li><strong>Feasible at your site.</strong> Your instance has the population and enough of it. Run locally first.</li>
+<li><strong>Feasible only across the network.</strong> Your site has the population but too few people for the comparison. The question is alive, but it is a network study from the start, and you should engage the community early.</li>
+<li><strong>Not feasible as posed anywhere accessible.</strong> No reachable database carries the population or the required detail. Reframe the question before writing a protocol.</li>
+</ul>
+<h2 id="the-honest-limits">The honest limits</h2>
+<p>Be candid about what the network is not. It is not instantaneous, it is not a single sign-on to everyone's raw data, and it does not remove the need for local governance at each site. What it is: a disciplined way to answer a question across many populations without any of them exposing their people. For questions like this one, where the relevant subgroups are frequently too small at one site, that tradeoff is often the only path to an answer with enough power to trust.</p>
+<h2 id="compare-data-capture-across-sites">Compare data capture across sites</h2>
+<p>In the <a href="../../../../training/site-audit/">multisite audit lesson</a>, investigate why a respiratory test appears to be missing at one clinic. Consider how a local mapping gap could change eligibility counts.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

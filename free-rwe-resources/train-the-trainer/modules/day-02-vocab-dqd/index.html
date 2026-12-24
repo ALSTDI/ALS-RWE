@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/modules/day-02-vocab-dqd/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 · Concept Sets and Data Quality | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/modules/day-02-vocab-dqd/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="day-2-concept-sets-and-data-quality">Day 2 · Concept Sets and Data Quality</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<div class="admonition abstract">
+<p class="admonition-title">Objectives</p>
+<p>By the end of Day 2 you will be able to:</p>
+<ol>
+<li>Explain what a concept set is and why it is the reusable building block for analysis.</li>
+<li>Read the Included Concepts and Included Source Codes tabs of an ATLAS concept set and say what each one tells you.</li>
+<li>Use the Kahn framework's terms (category, subcategory, context) to read a DQD result, and name the parts of the framework that DQD does not check.</li>
+<li>Describe what the Data Quality Dashboard (DQD) checks and how thresholds are used.</li>
+<li>Tell the difference between a true data quality problem and a concept set or cohort definition problem.</li>
+</ol>
+</div>
+<p>Day 2 has two halves. The first is <strong>data quality</strong>, the discipline of deciding whether the data are fit for the question you want to ask. The second is <strong>concept sets</strong>, the reusable concept expressions that every cohort and analysis is built from.</p>
+<hr />
+<h2 id="part-1-data-quality">Part 1: Data quality</h2>
+<h3 id="why-it-comes-first">Why it comes first</h3>
+<p>Source data are collected for care and billing, not research. Before any analysis you need a structured way to ask whether the data can support your question. The OHDSI Data Quality Dashboard organizes its checks with the terms of the Kahn framework, so this page introduces the framework first and then shows how much of it DQD covers.</p>
+<h3 id="the-kahn-framework">The Kahn framework</h3>
+<p>Kahn and colleagues (2016) proposed a harmonized vocabulary for data quality checks, made of categories and contexts.</p>
+<p><strong>Categories</strong> say what kind of expectation a check tests:</p>
+<ul>
+<li><strong>Conformance:</strong> do values follow the expected format, type, and relational rules? Subcategories: value, relational, and computational conformance. (For example, is every <code>drug_concept_id</code> a concept that exists and belongs to the Drug domain?)</li>
+<li><strong>Completeness:</strong> are values present where you expect them, whatever the values are? This category has no subcategories. (For example, what percent of condition records have a concept_id of 0?)</li>
+<li><strong>Plausibility:</strong> are the values believable? Subcategories: uniqueness, atemporal, and temporal plausibility. (For example, are there birth years in the future, or events dated before birth?)</li>
+</ul>
+<p><strong>Contexts</strong> say what the data are compared with:</p>
+<ul>
+<li><strong>Verification</strong> compares the data with expectations that come from the system itself: metadata, constraints, and local knowledge.</li>
+<li><strong>Validation</strong> compares the data with a relevant external benchmark, such as a published prevalence.</li>
+</ul>
+<h3 id="the-data-quality-dashboard-dqd">The Data Quality Dashboard (DQD)</h3>
+<p>DQD labels each of its check types with a Kahn context, category, and subcategory, and those labels appear as columns in the report. DQD fills only part of the framework:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kahn label</th>
+<th style="text-align: left;">DQD check types with that label (examples)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Conformance, value</td>
+<td style="text-align: left;"><code>cdmDatatype</code>, <code>fkDomain</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Conformance, relational</td>
+<td style="text-align: left;"><code>cdmField</code>, <code>isPrimaryKey</code>, <code>isForeignKey</code>, <code>isRequired</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Conformance, computational</td>
+<td style="text-align: left;"><code>fkClass</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Completeness</td>
+<td style="text-align: left;"><code>measureValueCompleteness</code>, <code>standardConceptRecordCompleteness</code>, <code>sourceValueCompleteness</code>, <code>measurePersonCompleteness</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Plausibility, atemporal</td>
+<td style="text-align: left;"><code>plausibleValueLow</code>, <code>plausibleValueHigh</code>, <code>plausibleUnitConceptIds</code>, <code>plausibleGenderUseDescendants</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Plausibility, temporal</td>
+<td style="text-align: left;"><code>plausibleAfterBirth</code>, <code>plausibleBeforeDeath</code>, <code>plausibleStartBeforeEnd</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Plausibility, uniqueness</td>
+<td style="text-align: left;">none</td>
+</tr>
+</tbody>
+</table>
+<p>Most check types are labeled verification. The validation label is used for <code>isRequired</code>, <code>measurePersonCompleteness</code>, and the plausibleGender checks. Comparing your rates with a published estimate is validation in Kahn's sense, and it is work a study team does outside DQD. The labels above were read from the <a href="https://ohdsi.github.io/DataQualityDashboard/articles/CheckTypeDescriptions.html">DQD check type definitions</a> for version 2.6.3 on 1 October 2026; open that page to confirm them for the version your site runs.</p>
+<p>DQD runs its checks against an OMOP CDM and reports each as a pass or fail against a <strong>threshold</strong>: the percent of failing rows a site will accept for that check. Defaults differ by check and can be changed for your data and your study.</p>
+<p>A useful habit is to run DQD early, read the failures, and decide which ones threaten your analysis. A failed check is not always fatal, and a passing dashboard does not guarantee the data answer your question.</p>
+<h3 id="a-completeness-problem-dqd-will-not-show-the-alsfrs-r">A completeness problem DQD will not show: the ALSFRS-R</h3>
+<p>The ALSFRS-R has LOINC codes for the scale, the total score, and each item. At many sites the scores are written in clinic notes and never reach a structured table. DQD checks the records that are in the CDM, so it has nothing to say about information that was never loaded. The check is a count of your own: how many structured ALSFRS-R records exist, and how many notes mention the scale? The queries are on <a href="../../als-use-case/">The ALS use case</a> page.</p>
+<h3 id="data-quality-or-your-concept-set">Data quality, or your concept set?</h3>
+<p>A recurring lesson is that an unexpected result is often not a data problem at all. It is frequently a concept set that is too narrow, too broad, or built on non-standard concepts. Before blaming the data, confirm that your concept set captures what you intended. That is the bridge into Part 2.</p>
+<hr />
+<h2 id="part-2-concept-sets">Part 2: Concept sets</h2>
+<h3 id="what-a-concept-set-is">What a concept set is</h3>
+<p>A concept set is a named, reusable expression that defines a clinical idea, for example "ALS medications" or "motor neuron disease." The expression is a list of concepts, each with options to include descendants, include mapped source concepts, or exclude. You build it once and reuse it in cohort entry events, inclusion rules, and characterization.</p>
+<h3 id="standard-classification-and-non-standard-concepts">Standard, classification, and non-standard concepts</h3>
+<p>Clinical tables store standard concepts (<code>standard_concept = 'S'</code>), so a concept set should resolve to standard concepts. A classification concept (<code>standard_concept = 'C'</code>), such as the ATC class N07XX (other nervous system drugs), which riluzole sits under, is not stored in the clinical tables; it reaches the data through its standard descendants, which is why a class is added together with its descendants. A non-standard source concept (an ICD-10-CM or NDC code) will not match records in the standard concept fields.</p>
+<h3 id="descendants">Descendants</h3>
+<p>A concept set entry can include descendants. Selecting the concept "Motor neuron disease" with descendants pulls in ALS and the other terms below it, and selecting the riluzole ingredient with descendants pulls in every product below it, so you do not have to list each one. The <code>concept_ancestor</code> table is what makes this work.</p>
+<h3 id="included-concepts-and-included-source-codes">Included Concepts and Included Source Codes</h3>
+<p>In ATLAS, a concept set has tabs that show what the expression resolves to:</p>
+<ul>
+<li><strong>Included Concepts</strong> lists every concept the expression resolves to, with its standard status (Standard, Classification, or Non-Standard).</li>
+<li><strong>Included Source Codes</strong> lists the source codes that map to those concepts, which is how you check that the codes your site records are covered and find gaps.</li>
+</ul>
+<p>The expression itself has checkboxes for each concept: Exclude, Descendants, and Mapped. The Mapped checkbox adds mapped source concepts to the set itself, which is different from viewing the Included Source Codes tab. Tab and column labels differ a little between ATLAS versions, so check them on your site's instance.</p>
+<h3 id="building-concept-sets-in-atlas">Building concept sets in Atlas</h3>
+<p>Atlas is the graphical interface for this work. You search the vocabulary, add concepts to a set, choose the options for each concept, and then reuse the set across cohorts. The Day 2 lab walks through building concept sets and checking them against the CDM.</p>
+<hr />
+<h2 id="slides-and-materials">Slides and materials</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../../training/day-02-vocab-dqd/kit/Instructor-Deck-with-Notes.pptx">Instructor Deck</a></td>
+<td style="text-align: left;">Full slide deck with speaker notes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../training/day-02-vocab-dqd/kit/Participant-Workbook.pptx">Participant Workbook</a></td>
+<td style="text-align: left;">Workbook with fill-in exercises</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../training/day-02-vocab-dqd/kit/Kahoot-Quiz.csv">Kahoot Quiz</a></td>
+<td style="text-align: left;">Concept sets and DQD quiz</td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="../../exercises/day-02-vocab-dqd/">Day 2 exercise</a> for the hands-on lab.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>The Book of OHDSI, Chapter 5 (Standardized Vocabularies), section 10.3 (Concept Sets), and Chapter 15 (Data Quality): https://ohdsi.github.io/TheBookOfOhdsi/</li>
+<li>Kahn MG, Callahan TJ, Barnard J, et al. A Harmonized Data Quality Assessment Terminology and Framework for the Secondary Use of Electronic Health Record Data. <em>EGEMS.</em> 2016;4(1):1244: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5051581/</li>
+<li>DQD check type definitions: https://ohdsi.github.io/DataQualityDashboard/articles/CheckTypeDescriptions.html</li>
+<li>Athena vocabulary browser: https://athena.ohdsi.org/</li>
+</ul></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

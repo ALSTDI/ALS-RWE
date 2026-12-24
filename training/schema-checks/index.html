@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-route="training/schema-checks/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test an ALSFRS-R data dictionary with LinkML | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/training/schema-checks/">
+<link rel="icon" href="../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="test-an-alsfrs-r-data-dictionary-with-linkml">Test an ALSFRS-R data dictionary with LinkML</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p>Two clinics send monthly functional assessments. Both files load successfully, but one stores a missing item as 9. How could a shared schema catch the error before scoring?</p>
+<h2 id="describe-one-response">Describe one response</h2>
+<p>LinkML lets a team describe classes of records and their fields, called slots. For this exercise, define one row per assessment and item. Require a study key, assessment ID, instrument version, item code and response status. Allow an integer score from 0 to 4. Specify a missing reason separately so the valid score 0 retains its meaning.</p>
+<h2 id="test-valid-and-invalid-examples">Test valid and invalid examples</h2>
+<p>Run linkml validate with a versioned schema and fictional examples. Include a valid zero, an out-of-range score, an absent assessment ID and an unsupported status. In a separate consistency check, require a score for an answered item and a reason for a missing item. Preserve original source values when converting documented local missing codes.</p>
+<h2 id="check-the-entire-assessment">Check the entire assessment</h2>
+<p>Group responses by study key, assessment ID and instrument version. Verify the expected item set, detect duplicate entries and apply the appropriate branching rules. Recalculate complete totals and compare them with the submitted total. A valid integer range alone cannot detect two copies of the same response.</p>
+<h2 id="practice">Practice</h2>
+<p>A fictional assessment has 12 rows with scores between 0 and 4. Two represent the same swallowing item and one required item is absent. The submitted total is 36. Does the record pass the study’s complete-form rule?</p>
+<p>No. The file contains 11 distinct items. Check whether the duplicate is a correction and whether the missing item exists in the source. Retain the submitted total as supplied and flag it for review. Do not manufacture the missing response by subtraction.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../assets/hub/data.js?v=records1"></script>
+<script src="../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../assets/hub/research.js?v=records1"></script>
+<script src="../../assets/hub/app.js?v=methods4"></script>
+</body></html>

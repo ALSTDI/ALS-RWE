@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/modules/day-05-pathways/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5 · Treatment Pathway Analysis (Optional) | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/modules/day-05-pathways/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="day-5-treatment-pathway-analysis-optional"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 5H4V2H2v20h20v-2H4V9c4.09 0 6.13 2 8.29 4.21S17.09 18 22 18v-2c-4.09 0-6.13-2-8.29-4.21S8.91 7 4 7h18Z"/></svg></span> Day 5 · Treatment Pathway Analysis (Optional)</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<div class="admonition abstract">
+<p class="admonition-title">Objectives</p>
+<p>By the end of Day 5 you will be able to:</p>
+<ol>
+<li>Explain what treatment pathway analysis is and what research questions it answers.</li>
+<li>Identify the two required cohort types: a target cohort and one or more event cohorts.</li>
+<li>Configure a Cohort Pathways analysis in ATLAS: combination window, minimum cell count, maximum path length, and allow repeats.</li>
+<li>Run the analysis and interpret the sunburst plot and its tabular view.</li>
+<li>Summarize one analytical insight from a pathway result.</li>
+</ol>
+</div>
+<hr />
+<h2 id="what-treatment-pathway-analysis-is">What treatment pathway analysis is</h2>
+<p>Treatment pathways summarize the sequence of recorded events. For ALS, ask which treatment appears first after diagnosis and whether a second treatment is recorded. Review whether the source captures prescribing, dispensing, administration or participant reports. A final event may reflect loss of follow-up or care elsewhere.</p>
+<p>In ATLAS the feature is named Cohort Pathways, and the result is a sunburst plot with a tabular view that shows the distribution of treatment sequences across your cohort. Sankey diagrams of pathways come from the separate TreatmentPatterns R package, not from ATLAS.</p>
+<p>Check whether each source captures oral and infused treatments consistently. A switch from clinic infusion to oral medication can change where records appear.</p>
+<hr />
+<h2 id="key-concepts">Key concepts</h2>
+<h3 id="target-cohort">Target cohort</h3>
+<p>The population you want to study, for example people with a motor neuron disease diagnosis. The analysis traces treatment sequences <em>within</em> this population.</p>
+<h3 id="event-cohorts">Event cohorts</h3>
+<p>The treatments or procedures you want to track. Each event cohort defines one "step" in the sequence — for example, separate cohorts for riluzole and edaravone. ATLAS traces which event cohorts each person passes through, in order.</p>
+<h3 id="where-exposure-length-and-gaps-are-set">Where exposure length and gaps are set</h3>
+<p>Cohort Pathways has no gap or persistence setting of its own. How long an exposure lasts, and how many days without supply are tolerated before the exposure ends, are set in each <strong>event cohort's exit rule</strong> (for example, end of continuous drug exposure with a 30-day persistence window). Follow-up time comes from the target cohort's entry and exit.</p>
+<h3 id="analysis-settings">Analysis settings</h3>
+<ul>
+<li><strong>Combination window</strong> (labeled Collapse Days in some ATLAS versions): events whose start dates fall within this number of days of each other are given the earliest date and shown as one combined step. It is about how close the dates are, not how long the exposures overlap.</li>
+<li><strong>Minimum cell count:</strong> paths followed by fewer people than this are not shown.</li>
+<li><strong>Maximum path length:</strong> the maximum number of steps to trace per person.</li>
+<li><strong>Allow repeats:</strong> whether the same event (or combination) can appear more than once in a path.</li>
+</ul>
+<hr />
+<h2 id="agenda">Agenda</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Time</th>
+<th style="text-align: left;">Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">9:30 – 9:50</td>
+<td style="text-align: left;">Overview: what pathway analysis answers and when to use it</td>
+</tr>
+<tr>
+<td style="text-align: left;">9:50 – 10:30</td>
+<td style="text-align: left;">Cohort Pathways in ATLAS: target cohorts, event cohorts, settings (lead deck)</td>
+</tr>
+<tr>
+<td style="text-align: left;">10:30 – 10:45</td>
+<td style="text-align: left;">Break</td>
+</tr>
+<tr>
+<td style="text-align: left;">10:45 – 11:15</td>
+<td style="text-align: left;">Worked example: ALS medications (worked example deck and live demo)</td>
+</tr>
+<tr>
+<td style="text-align: left;">11:15 – 12:15</td>
+<td style="text-align: left;">Hands-on: build and run a pathway analysis</td>
+</tr>
+<tr>
+<td style="text-align: left;">12:15 – 12:45</td>
+<td style="text-align: left;">Reading the sunburst plot and the Tabular view; group discussion</td>
+</tr>
+<tr>
+<td style="text-align: left;">12:45 – 1:00</td>
+<td style="text-align: left;">Recap and homework</td>
+</tr>
+</tbody>
+</table>
+<p>Day 5 is a half-day session. The times follow the sample schedule on the program overview page; shift them to suit your group.</p>
+<hr />
+<h2 id="slides-materials">Slides &amp; Materials</h2>
+<ul>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg></span> <strong>Lead instructor deck (Cohort Pathways in ATLAS):</strong> <a href="../../training/day-05-treatment-pathways/kit/ATLAS-Treatment-Pathways-Training.pptx">Download PPTX</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg></span> <strong>Worked example deck (ALS medications), with notes:</strong> <a href="../../training/day-05-treatment-pathways/kit/Instructor-Deck-with-Notes.pptx">Download PPTX</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 7V5h2V4a2 2 0 0 1 2-2h6v7l2.5-1.5L18 9V2h1c1.05 0 2 .95 2 2v16c0 1.05-.95 2-2 2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7zm4 4H5v2h2zm0-4V5H5v2zm0 12v-2H5v2z"/></svg></span> <strong>Participant workbook:</strong> <a href="../../training/day-05-treatment-pathways/kit/Participant-Workbook.pptx">Download PPTX</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m15.07 11.25-.9.92C13.45 12.89 13 13.5 13 15h-2v-.5c0-1.11.45-2.11 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-2-2 2 2 0 0 0-2 2H8a4 4 0 0 1 4-4 4 4 0 0 1 4 4 3.2 3.2 0 0 1-.93 2.25M13 19h-2v-2h2M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg></span> <strong>Kahoot quiz (CSV):</strong> <a href="../../training/day-05-treatment-pathways/kit/Kahoot-Quiz.csv">Download</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m9 16v-2H6v2zm3-4v-2H6v2z"/></svg></span> <strong>Participant handout:</strong> <a href="../../training/day-05-treatment-pathways/kit/Participant-Handout.pptx">Download PPTX</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2m5.6-4c-.8-2.3-3-4-5.6-4-3.3 0-6 2.7-6 6s2.7 6 6 6c2.6 0 4.8-1.7 5.6-4H16v4h4v-4h3v-4z"/></svg></span> <strong>Answer key (instructor):</strong> <a href="../../training/day-05-treatment-pathways/kit/Instructor-Answer-Key.pptx">Download PPTX</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5zm6.85 6.85a.5.5 0 0 1-.35.15.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5c.14 0 .26.06.35.15l1.4 1.39c.32.32.64.64.64.96s-.32.64-.64.96z"/></svg></span> <strong>Live demo script:</strong> <a href="../../training/day-05-treatment-pathways/kit/Live-Demo-Script.pptx">Download PPTX</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.5 2.54l2.62 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95M12 19a7 7 0 0 1-7-7c0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95a10 10 0 0 0 10 10c3.3 0 6.23-1.61 8.05-4.09l-2.6-1.53A6.89 6.89 0 0 1 12 19"/></svg></span> <strong>ALS pathway interpretation guide:</strong> <a href="../../training/day-05-treatment-pathways/kit/ALS-Pathway-Interpretation-Guide.pptx">Download PPTX</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m4.22 11.29 7.07-7.07a6.01 6.01 0 0 1 8.49 0c2.34 2.34 2.34 6.14 0 8.49l-7.07 7.07c-2.35 2.34-6.15 2.34-8.49 0a6.01 6.01 0 0 1 0-8.49m1.42 1.42a3.98 3.98 0 0 0-1.04 3.86l5.99-5.98 4.24 4.24 3.53-3.54a3.98 3.98 0 0 0 0-5.65 3.98 3.98 0 0 0-5.65 0z"/></svg></span> <strong>ALS medication concept sets:</strong> <a href="../../training/day-05-treatment-pathways/kit/ALS-Medication-Concept-Sets.pptx">Download PPTX</a></li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 22a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm-1-3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57l-2.29-3.96L14 17l-5.07-5.07-3.75 6.5c-.11.16-.18.36-.18.57m8-9a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></svg></span> <strong>Colab notebook:</strong> <a href="https://colab.research.google.com/github/ALSTDI/ALS-RWE/blob/main/docs/free-rwe-resources/train-the-trainer/notebooks/Day5-Treatment-Pathways.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></li>
+</ul>
+<hr />
+<h2 id="interpreting-the-output">Interpreting the Output</h2>
+<h3 id="sunburst-plot">Sunburst plot</h3>
+<p>The center represents the target cohort. Each ring outward represents the next step in the sequence, and the size of an arc is proportional to the number of people on that path. Colors identify the event cohorts and their combinations, and clicking an arc shows the path details with counts and percentages. The Tabular button shows the same results as a table.</p>
+<p><strong>What to look for:</strong>
+- The largest arcs in the first ring, which are the most common first steps.
+- How quickly the population spreads across different sequences by the second or third ring.
+- How many paths stop after one step. The end of a pathway is shown in grey, which means no further event cohort was observed during follow-up.</p>
+<p>People in the target cohort who never enter any event cohort are left out of the analysis, so read the count of people with a pathway next to the size of the target cohort.</p>
+<h3 id="if-you-need-a-sankey-diagram">If you need a Sankey diagram</h3>
+<p>ATLAS does not draw one. The TreatmentPatterns R package computes pathways outside ATLAS and offers Sankey and sunburst output, with its own settings for era collapse and minimum era duration. Those settings are not part of ATLAS Cohort Pathways.</p>
+<hr />
+<h2 id="instructor-notes">Instructor Notes</h2>
+<ul>
+<li><strong>Choose the target carefully.</strong> Use a diagnosis-based cohort to describe the first recorded drug after diagnosis. Use the Day 3 riluzole cohort only to ask what follows recorded riluzole use. Require a clear follow-up window for either analysis.</li>
+<li><strong>Demonstrate sensitivity to the event cohort exit rule.</strong> Build one event cohort twice, with a 30-day and a 90-day persistence window, and show the group how the pathway changes. Then change the combination window and compare again.</li>
+<li><strong>Invite interpretation.</strong> Ask participants whether the most common first step matches what they expected, and discuss possible reasons for any difference, including data capture.</li>
+<li><strong>Synthetic data caveat.</strong> The Colab notebook uses synthetic data; real pathway results will look very different. The goal of the notebook is to practice the mechanics.</li>
+</ul>
+<hr />
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li>Book of OHDSI, Chapter 11 (Characterization), sections 11.3 (Treatment Pathways) and 11.9 (Cohort Pathways in ATLAS): <a href="https://ohdsi.github.io/TheBookOfOhdsi/Characterization.html">ohdsi.github.io/TheBookOfOhdsi/Characterization.html</a></li>
+<li>OHDSI forum thread on Cohort Pathways settings: <a href="https://forums.ohdsi.org/t/cohort-pathways-in-atlas-faq/9511">Cohort Pathways in Atlas FAQ</a></li>
+<li><strong>Hripcsak G et al.</strong> <em>Characterizing treatment pathways at scale using the OHDSI network.</em> PNAS 2016. <a href="https://doi.org/10.1073/pnas.1510502113">doi:10.1073/pnas.1510502113</a></li>
+</ul>
+<hr />
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span> <a href="../day-04-extraction/">Day 4 · Data Extraction</a> &emsp; <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span> <a href="../day-06-hades/">Day 6, Part 1 · HADES: Cohort Diagnostics (Optional)</a></p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

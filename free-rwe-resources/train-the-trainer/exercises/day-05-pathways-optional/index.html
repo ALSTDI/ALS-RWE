@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/exercises/day-05-pathways-optional/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercises · Day 5 (Optional) — Treatment Pathway Analysis | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/exercises/day-05-pathways-optional/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="exercises-day-5-optional-treatment-pathway-analysis">Exercises · Day 5 (Optional) — Treatment Pathway Analysis</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<div class="admonition tip">
+<p class="admonition-title">Sample notebook</p>
+<p>Run the companion notebook in Colab (synthetic data, no credentials needed): <a href="https://colab.research.google.com/github/ALSTDI/ALS-RWE/blob/main/docs/free-rwe-resources/train-the-trainer/notebooks/Day5-Treatment-Pathways.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>
+or <a href="../../notebooks/Day5-Treatment-Pathways.ipynb">download it</a>.</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">What you will do</p>
+<ol>
+<li>Define a target cohort (the population to trace) and at least three event cohorts (the treatments to track).</li>
+<li>Configure a Cohort Pathways analysis in ATLAS, including the combination window.</li>
+<li>Generate the analysis and interpret the sunburst plot and its tabular view.</li>
+<li>Adjust one parameter and compare the results.</li>
+</ol>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Setup and extraction are site specific</p>
+<p>These steps require a generated cohort in your ATLAS environment and access to a training CDM. ATLAS must be connected to a CDM that has the cohorts you created. The Colab notebook uses fully synthetic data if you need a CDM-free alternative.</p>
+</div>
+<hr />
+<h2 id="background-the-example-analysis">Background: the example analysis</h2>
+<p>Start with riluzole and edaravone. Build a diagnosis-based target cohort to study what appears first after diagnosis. The Day 3 cohort already requires riluzole use, so it answers a separate question about what happens after that exposure.</p>
+<hr />
+<h2 id="step-1-assemble-your-cohorts">Step 1: Assemble your cohorts</h2>
+<p>You need one <strong>target cohort</strong> and the <strong>event cohorts</strong> already created in your ATLAS instance.</p>
+<p><strong>Target cohort:</strong>
+- People with a motor neuron disease diagnosis (condition-based entry, using the Day 2 concept set)</p>
+<p><strong>Event cohorts (create or reuse from Day 2–3):</strong>
+- Riluzole (ingredient, include descendants)
+- Edaravone (ingredient, include descendants)
+- Any other ALS medication your site records, one cohort per ingredient</p>
+<p>If you already have some of these concept sets from Day 2, build cohorts from them now. For each event cohort, allow distinct exposure episodes if you plan to study repeated treatment. Define how gaps are handled in the exit rule. Try a 30-day persistence window for a synthetic dispensing example. Avoid inferring continuous use from an undated report or a prescription without reliable duration.</p>
+<hr />
+<h2 id="step-2-configure-the-pathway-analysis">Step 2: Configure the pathway analysis</h2>
+<ol>
+<li>In ATLAS, choose <strong>Cohort Pathways</strong> in the left menu, then <strong>New</strong>.</li>
+<li>Set the <strong>name</strong>: <code>TtT Day5 ALS medication pathways</code>.</li>
+<li>Add the <strong>target cohort</strong> you identified in Step 1.</li>
+<li>Add each <strong>event cohort</strong> and give it a short label (e.g., "Riluzole," "Edaravone").</li>
+<li>Configure analysis settings:<ul>
+<li><strong>Combination window</strong> (labeled Collapse Days in some ATLAS versions): 30 days (events that start within 30 days of each other are shown as a combination).</li>
+<li><strong>Minimum cell count:</strong> 5 for synthetic practice. Use only the training source.</li>
+<li><strong>Maximum path length:</strong> 5 (traces up to 5 steps per person).</li>
+<li><strong>Allow repeats:</strong> off for the first run.</li>
+</ul>
+</li>
+<li>Save and <strong>Generate</strong> against your training CDM.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Expected wait time</p>
+<p>Pathway generation may take several minutes depending on cohort size and CDM complexity. Proceed with the Colab notebook while you wait.</p>
+</div>
+<hr />
+<h2 id="step-3-interpret-the-sunburst-plot">Step 3: Interpret the sunburst plot</h2>
+<p>Once generation completes, open the <strong>Executions</strong> tab and choose <strong>View reports</strong> for that run.</p>
+<p><strong>Reading the Sunburst:</strong></p>
+<ul>
+<li>The <strong>center circle</strong> = your entire target cohort.</li>
+<li><strong>Ring 1 (innermost):</strong> the first event cohort each person entered. The size of the arc is proportional to the count, and clicking an arc shows the path with its count and percentage.</li>
+<li><strong>Ring 2:</strong> the second step, branching from each first-step arc.</li>
+<li><strong>Grey:</strong> the end of a pathway, meaning no further event cohort was observed during follow-up.</li>
+</ul>
+<p><strong>Questions to answer:</strong>
+1. What is the most common first step? Is it what you expected to see?
+2. After the most common first-line, what is the most common switch? Is it a switch or an add-on?
+3. What fraction of the cohort has only one observable treatment step?
+4. Hover over any arc — record the count and percentage.</p>
+<hr />
+<h2 id="step-4-read-the-tabular-view">Step 4: Read the tabular view</h2>
+<p>Click <strong>Tabular</strong> to see the same results as a table.</p>
+<p><strong>Questions to answer:</strong>
+1. Which full sequence is followed by the most people, and by what percent of the target cohort?
+2. Where do the sequences diverge most, at the first to second step or the second to third?
+3. Identify one sequence that you did not expect. What might explain it, including data capture (for example infusions recorded as procedures, or medication supplied outside the health system)?</p>
+<hr />
+<h2 id="step-5-adjust-one-parameter-and-compare">Step 5: Adjust one parameter and compare</h2>
+<p>Return to the pathway configuration and change one setting:</p>
+<ul>
+<li><strong>Option A:</strong> Change the combination window (for example from 30 days to 1 day). Regenerate and compare: do combinations appear more or less often?</li>
+<li><strong>Option B:</strong> Add or remove one event cohort. How do the sequences change?</li>
+<li><strong>Option C:</strong> Restrict the target cohort to new users only (if not already done). Does the sequence pattern change?</li>
+</ul>
+<p>Write one sentence per change explaining what changed and how it affects interpretation.</p>
+<hr />
+<h2 id="homework">Homework</h2>
+<ul>
+<li>Identify one real research question from your work that treatment pathway analysis could address.</li>
+<li>Write a brief (3–5 bullet) analysis plan: target cohort, event cohorts, key parameters you would choose, and what you would expect to see.</li>
+<li>Optional: try the Colab notebook and compare the synthetic pathway output to your ATLAS result.</li>
+</ul>
+<hr />
+<h2 id="instructor-notes">Instructor Notes</h2>
+<details>
+<summary>Show facilitation notes</summary>
+
+- **Reuse the Day 2 sets.** Generate a diagnosis-based target cohort and separate medication event cohorts. Confirm their entry and exit rules before running the analysis.
+- **Show sensitivity to settings.** Have the group run the analysis with two combination windows, or with event cohorts built on two persistence windows, and compare the results.
+- **Interpretation.** Invite participants to comment on whether the observed sequences match what they expected, and to offer reasons for any difference, including data capture.
+- **Colab notebook as fallback.** If ATLAS or CDM access fails for part of the group, the Colab notebook demonstrates the same concept set→pathway→visualization logic on synthetic data.
+- **Minimum cell count.** Remind participants that small cells are suppressed for privacy, which is a design choice and not a data quality problem.
+
+</details>
+
+<hr />
+<p><a href="../../modules/day-05-pathways/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></span> Back to module: Day 5 · Treatment Pathways</a></p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

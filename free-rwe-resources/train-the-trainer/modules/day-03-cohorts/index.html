@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/modules/day-03-cohorts/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 · Cohort Definition and Characterization | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/modules/day-03-cohorts/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="day-3-cohort-definition-and-characterization">Day 3 · Cohort Definition and Characterization</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<div class="admonition abstract">
+<p class="admonition-title">Objectives</p>
+<p>By the end of Day 3 you will be able to:</p>
+<ol>
+<li>Define an OHDSI cohort and explain how it differs from a simple code list.</li>
+<li>Identify the four parts of a cohort definition: entry event, concept sets, inclusion criteria, and exit.</li>
+<li>Apply temporal logic to inclusion rules.</li>
+<li>Build and generate a cohort in ATLAS.</li>
+<li>Characterize a generated cohort and read the output.</li>
+</ol>
+</div>
+<h2 id="what-a-cohort-is">What a cohort is</h2>
+<p>In OHDSI, a cohort is a set of persons who satisfy one or more criteria for a period of time. This is an important distinction: a cohort is not just a list of people with a diagnosis code. It is a rule set that says who qualifies, under what conditions, and for how long. Sharing a definition supports reproducibility. Compare coding, completeness, observation time and who enters each site’s cohort before combining results.</p>
+<h2 id="the-four-parts-of-a-cohort-definition">The four parts of a cohort definition</h2>
+<p>ATLAS and the Book of OHDSI (chapter 10) present a cohort definition as cohort entry events, inclusion criteria, and cohort exit, all built on concept sets. This program teaches those as four parts so that the Day 2 concept set work stays in view:</p>
+<ol>
+<li><strong>Cohort entry event (initial event):</strong> what event qualifies a person to enter, for example the first exposure to riluzole? This is built on a concept set.</li>
+<li><strong>Concept set:</strong> the reusable set of standard concepts that the entry event and rules reference. (This is the Day 2 building block.)</li>
+<li><strong>Inclusion criteria:</strong> additional conditions applied to the entry events, for example "at least 365 days of prior observation" or "no prior edaravone." In ATLAS there is no separate exclusion list; an exclusion is written as an inclusion rule that requires exactly zero occurrences of the excluded event.</li>
+<li><strong>Cohort exit:</strong> when and how a person stops being in the cohort, for example at the end of continuous drug exposure or end of observation.</li>
+</ol>
+<h2 id="temporal-logic">Temporal logic</h2>
+<p>Inclusion rules are usually time-relative. "No prior edaravone" really means "no edaravone exposure in some window before the entry event." Getting the window right (for example 365 days before, anytime prior, or during a fixed period) is where most cohort logic errors live, so it deserves explicit attention.</p>
+<h2 id="building-a-cohort-in-atlas">Building a cohort in ATLAS</h2>
+<p>ATLAS is the graphical interface for cohort building. The typical flow:</p>
+<ol>
+<li>Start a new cohort definition.</li>
+<li>Define the entry event using a concept set (for example new use of riluzole).</li>
+<li>Set the required prior observation (ATLAS offers this in the entry event section) and add inclusion criteria, each as its own named rule with its temporal window.</li>
+<li>Define the exit.</li>
+<li>Save, generate against a synthetic training CDM, and review the counts and attrition at each inclusion step.</li>
+</ol>
+<p>The attrition report shows how many people each rule removed, which helps you find a rule that is stricter or looser than you intended.</p>
+<h2 id="characterization">Characterization</h2>
+<p>Once a cohort is generated, characterization summarizes who is in it: demographics, conditions, drugs, and procedures before and after entry. It is the first sanity check that your definition captured the population you intended.</p>
+<hr />
+<h2 id="slides-and-materials">Slides and materials</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../../training/day-03-cohort-definitions/kit/Instructor-Deck-with-Notes.pptx">Instructor Deck</a></td>
+<td style="text-align: left;">Full slide deck with speaker notes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../training/day-03-cohort-definitions/kit/Participant-Workbook.pptx">Participant Workbook</a></td>
+<td style="text-align: left;">Workbook with fill-in exercises</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../training/day-03-cohort-definitions/kit/Kahoot-Quiz.csv">Kahoot Quiz</a></td>
+<td style="text-align: left;">Cohort definition quiz</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../training/day-03-cohort-definitions/tutorial/Cohort-Definitions-Basics-and-Atlas.docx">Tutorial: Cohort Definitions Basics and Atlas</a></td>
+<td style="text-align: left;">Written walkthrough of a riluzole new-user example</td>
+</tr>
+</tbody>
+</table>
+<p>The hands-on lab is on the <a href="../../exercises/day-03-cohorts/">Day 3 exercise</a> page.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>The Book of OHDSI, Chapter 10 (Defining Cohorts): https://ohdsi.github.io/TheBookOfOhdsi/</li>
+</ul></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

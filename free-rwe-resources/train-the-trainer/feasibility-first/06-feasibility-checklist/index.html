@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-root="../../../../" data-route="free-rwe-resources/train-the-trainer/feasibility-first/06-feasibility-checklist/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Go/No-Go Feasibility Decision | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/free-rwe-resources/train-the-trainer/feasibility-first/06-feasibility-checklist/">
+<link rel="icon" href="../../../../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../../../../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../../../../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../../../../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../../../../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../../../../assets/lab/lab.css">
+<link rel="stylesheet" href="../../../../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="your-gono-go-feasibility-decision">Your Go/No-Go Feasibility Decision</h1>
+<aside class="synthetic-note" role="note"><strong>Synthetic data only</strong><span>Use only invented records for practice. Exercise counts and results do not describe ARC participants or ALS research findings.</span></aside>
+
+<p><em>Segment 6 · 29–30 minutes</em></p>
+<p>Use the fictional ALS study question and synthetic counts to decide whether the proposed study is feasible. If a check fails, explain what would need to change.</p>
+<h2 id="the-checks">The checks</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">What to document</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><strong>Concepts exist</strong></td>
+<td style="text-align: left;">Standard concepts found in ATLAS Search for each element (condition, drug, outcome), in the right domain</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><strong>Concepts are present in the data</strong></td>
+<td style="text-align: left;">Nonzero record and person counts in your target source, not just in the vocabulary</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"><strong>Population fits</strong></td>
+<td style="text-align: left;">The source contains the right people (here: people with motor neuron disease, seen in a setting that records what you need)</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><strong>Time can be anchored</strong></td>
+<td style="text-align: left;">A datable index event exists (first riluzole exposure), with enough observation period around it</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;"><strong>Outcome is capturable</strong></td>
+<td style="text-align: left;">The outcome is the kind of event this data type actually records (claims vs EHR differ)</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;"><strong>Sample size is sufficient</strong></td>
+<td style="text-align: left;">The count meeting all criteria at once is large enough for the comparison you want</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;"><strong>Governance</strong></td>
+<td style="text-align: left;">Confirm which approvals cover feasibility counts and which cover the full study. Obtain approval for each stage before it starts.</td>
+</tr>
+</tbody>
+</table>
+<p>For which OHDSI tool answers each check, see the <a href="../08-checks-to-tools/">checks-to-tools appendix</a>.</p>
+<h2 id="reading-your-result">Reading your result</h2>
+<ul>
+<li><strong>All yes:</strong> pilot the definition locally. Assess missingness, accuracy and precision before proceeding.</li>
+<li><strong>1–5 yes but 6 no:</strong> consider a longer observation window, another source or a <a href="../05-network-feasibility/">network study</a>. Confirm that the extra records would be comparable and sufficient.</li>
+<li><strong>5 no (outcome not recorded as structured data):</strong> find out where the information is kept. If it is in notes, the question needs text extraction or chart abstraction; if it is not collected at all, take the question to a source that records it.</li>
+<li><strong>3 no (population absent):</strong> not feasible in this source. Do not try to fix it with mapping; take the question to a database that has the population.</li>
+<li><strong>1 or 2 no (concepts absent or unmapped):</strong> possibly a mapping or ETL issue. Ask your steward before concluding the question is dead.</li>
+<li><strong>7 no or unknown:</strong> stop and resolve governance before generating anything, even counts.</li>
+</ul>
+<h2 id="one-page-worksheet">One-page worksheet</h2>
+<p>Use synthetic data only. Leave out real names, contact details and clinical records.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>RESEARCH QUESTION (one sentence):
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>_______________________________________________________________
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>SPECIFICATION
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  Target population:        ______________________________________
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  Prior condition:          ______________________________________
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  Exposure(s):              ______________________________________
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  Outcome:                  ______________________________________
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  Index / time anchor:      ______________________________________
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>  Observation window:       ______________________________________
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>CONCEPTS (from ATLAS Search)
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>  Element            Standard concept?   Present in my source?   Count
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>  ________________   _______________     ___________________     _____
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>  ________________   _______________     ___________________     _____
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>  ________________   _______________     ___________________     _____
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>INSTANCE FACTS (from your data steward)
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>  Steward role:             ______________________________________
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>  Source (EHR / claims):    ______________________________________
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>  CDM + vocab version:      ______________________________________
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>  ALS clinic in source?:    ______________________________________
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>  ALSFRS-R structured?:     ______________________________________
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>  Notes in the CDM?:        ______________________________________
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>  Permitted analyses:       ______________________________________
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>DECISION
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>  [ ] Feasible here
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>  [ ] Assess another source or network
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>  [ ] Not feasible as posed  -&gt;  reframe: __________________________
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>  Next action:              ______________________________________
+</span></code></pre></div>
+<h2 id="the-habit-to-leave-with">The habit to leave with</h2>
+<p>Save the date, source version, unresolved questions and a named follow-up action. Review the decision with the team after the pilot.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../../../../assets/hub/data.js?v=records1"></script>
+<script src="../../../../assets/hub/tools.js?v=methods4"></script>
+<script src="../../../../assets/hub/filelab.js?v=course3"></script>
+<script src="../../../../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../../../../assets/hub/venues.js?v=methods4"></script>
+<script src="../../../../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/precedents.js?v=records1"></script>
+<script src="../../../../assets/hub/review.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/teaching.js?v=records1"></script>
+<script src="../../../../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../../../../assets/hub/research.js?v=records1"></script>
+<script src="../../../../assets/hub/app.js?v=methods4"></script>
+</body></html>

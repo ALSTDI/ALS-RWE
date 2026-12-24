@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-root="../" data-route="guid/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUIDs and record linkage in ALS/MND research | ALS TDI Real World Evidence</title>
+<meta name="description" content="Learn how ALS TDI studies ALS using participant reports, health records, digital measures and laboratory data.">
+<link rel="canonical" href="https://alstdi.github.io/ALS-RWE/guid/">
+<link rel="icon" href="../assets/ALSTDI-logo-stacked-color.png">
+<link rel="stylesheet" href="../assets/hub/styles.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/filelab.css?v=course3">
+<link rel="stylesheet" href="../assets/hub/ecosystem.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/venues.css?v=methods4">
+<link rel="stylesheet" href="../assets/hub/literature.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/signals.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/precedents.css?v=records1">
+<link rel="stylesheet" href="../assets/hub/review.css?v=arc-study1">
+<link rel="stylesheet" href="../assets/hub/teaching.css?v=course3">
+<link rel="stylesheet" href="../assets/lab/lab.css">
+<link rel="stylesheet" href="../assets/hub/research.css?v=methods4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main" tabindex="-1">
+<article id="source"><h1 id="guids-and-record-linkage-in-alsmnd-research">GUIDs and record linkage in ALS/MND research</h1>
+<p>How many distinct people contribute to an ALS registry, a clinic study and a biobank? Adding the three enrollment counts can count someone more than once. A <strong>globally unique identifier (GUID)</strong> can help an authorized team recognize overlap when the sources use a compatible identifier system.</p>
+<p><strong>Start with the purpose.</strong> A count of overlap may be enough to plan a study. Connecting functional scores to specimens requires additional permission, a reliable person match and a separate way to identify each collection. This reference collects no personal information and generates no identifiers.</p>
+<h2 id="plan-a-linkage-review">Plan a linkage review</h2>
+<p>Choose the research purpose, sources and available identifiers. This tool highlights questions about linkage for the study team. It makes no matches or access decisions. Keep personal information and identifier values out of planning documents.</p>
+<div id="guid-plan"></div>
+
+<h2 id="which-identifier-does-the-file-contain">Which identifier does the file contain?</h2>
+<p>Ask the data steward who issued each code, what it identifies, where it is valid and whether it persists across releases. Two fields labeled <code>GUID</code> can come from different services.</p>
+<table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>What it identifies</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local study ID</td>
+<td>An enrollment or person within a particular source</td>
+<td>Retain the site and study with the ID. Check how repeat enrollment and duplicate records are handled.</td>
+</tr>
+<tr>
+<td><a href="https://www.data4cures.org/neuroguid">NeuroGUID</a></td>
+<td>A person across participating research projects in the NeuroBANK system</td>
+<td>Confirm that both projects use this system and that their stewards can perform the proposed linkage.</td>
+</tr>
+<tr>
+<td><a href="https://www.data4cures.org/neurostamp">NeuroSTAmP</a></td>
+<td>A person within a particular application or study</td>
+<td>Several NeuroSTAmPs can map to one NeuroGUID. Ask the authorized linkage team to resolve relationships across applications. Comparing the codes directly may miss the same person.</td>
+</tr>
+<tr>
+<td><a href="https://pdbp.ninds.nih.gov/ninds-centralized-guid-server">NINDS centralized GUID</a></td>
+<td>A person within the participating NIH programs described by NINDS</td>
+<td>Confirm program coverage. Access to a match and access to study data have separate approval processes. Never assume compatibility with NeuroGUID.</td>
+</tr>
+<tr>
+<td>Visit, recording or specimen ID</td>
+<td>An event or object associated with a person</td>
+<td>Use the visit log, session manifest or sample inventory to resolve the event. A person can have many of each.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-als-studies-use-these-codes">How ALS studies use these codes</h2>
+<p>The <a href="https://clinicaltrials.gov/study/NCT05966038">ALS/MND Natural History Study Data Repository</a> describes assigning a NeuroGUID and a study-specific NeuroSTAmP. The study uses these identifiers to connect clinical information with images, specimens and other authorized study records. Its data sharing plan describes a separate committee review and agreement for access.</p>
+<p>The <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12248240/">ALL ALS consortium design</a> describes its data coordinating center acting as an <strong>honest broker</strong>. In this arrangement, the broker can resolve links between sources without distributing the underlying NeuroGUID to each analyst. This allows the study to connect clinical, digital and biological data while limiting who handles the shared identifier.</p>
+<p>For the ALS Research Collaborative (ARC), confirm the available keys, coverage and permitted links with the steward of the <a href="../ga4gh/">specific release</a>. The arrangements above describe other studies.</p>
+<h2 id="choose-the-least-data-needed">Choose the least data needed</h2>
+<details>
+<summary>Estimate overlap between an ALS registry and a clinical trial</summary>
+<p>Ask whether an authorized broker can return aggregate counts. Define the time period and count distinct people in each source first. Report the confirmed overlap and how many people could not be assessed. Subtracting confirmed overlap alone can leave duplicates among the unresolved records. Document whether overlap could affect an external control group.</p>
+</details>
+<details>
+<summary>Link a functional assessment to a blood sample</summary>
+<p>Resolve the person first. Then trace the blood draw through the specimen, aliquot and assay records. Compare collection time with the ALSFRS-R assessment date. Specify the allowable window and a rule for ties before analysis. Check whether date shifting preserves intervals across the two sources. An assay report date may fall well after the draw.</p>
+</details>
+<details>
+<summary>Align speech and wearable measurements with clinic visits</summary>
+<p>Confirm that the permission covers the requested material, including any raw audio. A derived feature table may suffice. Retain session, task, recording attempt, device assignment period and time zone. A device may be reassigned. A shared device serial number alone cannot establish identity.</p>
+</details>
+<h2 id="agree-on-roles-before-matching">Agree on roles before matching</h2>
+<ol>
+<li><strong>Investigators and data stewards</strong> document the research purpose, populations, source releases, linkage fields, recipients and outputs. Review consent terms, institutional review board determinations, repository rules and data use agreements for each source. Resolve conflicts before proceeding.</li>
+<li><strong>The authorized linkage team</strong> maintains a restricted crosswalk, the mapping between source IDs and project keys. Record the method, version, date, uncertain matches and corrections. Keep the crosswalk separate from analysis files.</li>
+<li><strong>Analysts</strong> use project keys and the approved fields. Check whether one person maps to multiple records when only one is expected. Refer conflicts to the linkage team. Avoid guessing identity from a rare variant, location or disease history.</li>
+<li><strong>Privacy and release reviewers</strong> reassess identification risk after linking. A rare variant combined with clinic, dates and geography may reveal more than either source alone. Define output review, retention, withdrawal handling and the process for refreshing or retiring the crosswalk.</li>
+</ol>
+<p>Coding alone does not settle whether a linked file can be shared. Consult the <a href="https://www.nichd.nih.gov/sites/default/files/inline-files/Record_Linkage_Implementation_Checklist.pdf">NIH record linkage checklist</a>, <a href="https://www.hhs.gov/ohrp/coded-private-information-or-biospecimens-used-research.html">US guidance on coded information and biospecimens</a> and <a href="https://grants.nih.gov/grants/guide/notice-files/not-od-22-213.html">NIH privacy considerations</a> with the responsible institutional teams.</p>
+<h2 id="report-coverage-and-errors-separately">Report coverage and errors separately</h2>
+<p>Count people from a defined starting cohort. Keep those outside the permission scope separate. Among those eligible for linkage, distinguish missing or unusable identifiers, unresolved candidates, no candidate and accepted matches. A missing link cannot establish that someone had no outside care.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How much of the eligible cohort linked?</td>
+<td>People with an accepted link divided by all people eligible for linkage, including those with missing identifiers.</td>
+</tr>
+<tr>
+<td>How much of the starting cohort contributed to the analysis?</td>
+<td>People with a usable linked outcome divided by the original cohort. Explain subsequent exclusions such as missing follow-up.</td>
+</tr>
+<tr>
+<td>How often were accepted links correct?</td>
+<td>In a representative, independently verified sample, divide correct accepted links by all reviewed accepted links.</td>
+</tr>
+<tr>
+<td>How often were true links missed?</td>
+<td>With an independent reference covering linked and unlinked records, divide missed true links by all known true links in the evaluation set.</td>
+</tr>
+</tbody>
+</table>
+<p>A false link can assign a specimen to the wrong person. A missed link can split one person’s history across studies. Compare coverage across sites, enrollment periods and permitted subgroups. If no independent reference exists, state which errors remain unmeasured. See <a href="https://pubmed.ncbi.nlm.nih.gov/32429765/">Assessing data linkage quality in cohort studies</a>.</p>
+<p>For related practice, use the <a href="../training/linkage/">linkage lesson</a> and <a href="../data-guide/">guide to ALS data sources</a>. Use synthetic data only in the training materials.</p></article>
+</main>
+<footer id="foot"></footer>
+<dialog id="searchBox" aria-label="Search the site"></dialog>
+<script src="../assets/hub/data.js?v=records1"></script>
+<script src="../assets/hub/tools.js?v=methods4"></script>
+<script src="../assets/hub/filelab.js?v=course3"></script>
+<script src="../assets/hub/ecosystem.js?v=methods4"></script>
+<script src="../assets/hub/venues.js?v=methods4"></script>
+<script src="../assets/hub/literature.js?v=arc-study1"></script>
+<script src="../assets/hub/signals.js?v=arc-study1"></script>
+<script src="../assets/hub/precedents.js?v=records1"></script>
+<script src="../assets/hub/review.js?v=arc-study1"></script>
+<script src="../assets/hub/teaching.js?v=records1"></script>
+<script src="../assets/hub/guid.js?v=arc-study1"></script>
+<script src="../assets/hub/cdisc.js?v=arc-study1"></script>
+<script src="../assets/hub/research.js?v=records1"></script>
+<script src="../assets/hub/app.js?v=methods4"></script>
+</body></html>
