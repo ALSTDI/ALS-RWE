@@ -66,11 +66,17 @@ def exercise(page, base):
     assert page.locator('#geoals-town-hall').is_visible()
     go('training')
     assert label in page.inner_text('.synthetic-note')
+    assert 'Methods in practice' in page.inner_text('#study-practice')
+    assert not page.locator('a[href*="planner"]').count()
     assert 'Template library' not in page.inner_text('body')
     assert not page.locator('a[href*="worksheets"]').count()
     for width in [320, 1001, 1280]:
         page.set_viewport_size({'width': width, 'height': 850})
         assert page.locator('.train-mobile' if width < 1001 else '#nav .train-tab').is_visible()
+    go('pilot')
+    assert label in page.inner_text('.synthetic-note')
+    page.get_by_text('Check the counts and percentages', exact=True).click()
+    assert '24 percentage points' in page.inner_text('#main')
     go('offline')
     for n in range(4):
         click(f'[data-lesson-plan="{n}"]')
@@ -141,8 +147,10 @@ def exercise(page, base):
 
 def check_book(page):
     assert not (site / 'worksheets').exists()
+    assert not (site / 'planner').exists()
     contents = (site / 'ALS-RWE.html').read_text(encoding='utf-8')
-    for retired in ('Template library', '#worksheet-', 'Grant methods draft', 'Data use agreement amendment checklist'):
+    for retired in ('Template library', '#worksheet-', 'Grant methods draft', 'Data use agreement amendment checklist',
+                    'Study planner', 'pl-budget', 'ALS-budget-and-timeline.csv', 'grants.gov/search-grants', 'funding-mnda'):
         assert retired not in contents, retired
     errors = []
     page.set_default_timeout(8000)

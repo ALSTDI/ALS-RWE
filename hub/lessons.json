@@ -388,7 +388,7 @@
   {
     "id": "linkage",
     "track": "Data integration",
-    "title": "Plan an authorized link between data sets",
+    "title": "Check record linkage across ALS data sets",
     "minutes": 8,
     "intro": "An ALS registry and a health system may both hold useful records for the same person. A reliable study needs permission for the proposed use and evidence that the links are accurate.",
     "sections": [
@@ -651,7 +651,7 @@
   {
     "id": "access-review",
     "track": "Applied methods",
-    "title": "Plan access to ALS speech recordings",
+    "title": "Identify which speech recordings can be analyzed",
     "minutes": 8,
     "intro": "A research team can already analyze speaking rates. It now wants to measure pause duration from the original audio. What changes in the data request?",
     "sections": [
@@ -1007,21 +1007,21 @@
   {
     "id": "capstone",
     "track": "Applied methods",
-    "title": "Capstone · Plan an ALS study from question to report",
+    "title": "Capstone · Pair laboratory results with ALSFRS-R scores",
     "minutes": 15,
-    "intro": "Can a study pair repeated blood creatinine measurements with functional assessments often enough to examine how they change together? Build a one-page feasibility plan using the fictional counts below.",
+    "intro": "How many people have both a blood creatinine result and a functional score at two visits? Use the synthetic counts below to see how the denominator changes the answer.",
     "sections": [
       {
         "heading": "Define a usable pair",
         "body": "Specify an ALS case definition and an authorized release. Choose one laboratory source, specimen type and unit. Pair each person’s first eligible draw with the closest complete ALSFRS-R within 14 days. Repeat for the draw closest to day 180 within days 150 to 210. Choose the earlier record for ties and flag conflicting same-day results for review. Justify these example windows before using them in research."
       },
       {
-        "heading": "Decide what would support further study",
-        "body": "Report how many people remain at each step. Compare baseline characteristics, investigate missing visits and repeat pairing with a seven-day window. Plan how to address factors such as kidney function when interpreting creatinine. If few measurements align, compare the timing of existing blood draws with the assessment schedule by site."
+        "heading": "Check how the pairing rule affects the result",
+        "body": "Count people at each step. Among those with a baseline pair, compare baseline scores for people with and without a second pair. Repeat the analysis with a seven-day window. A narrower window brings the measurements closer together but may exclude people whose blood draws and functional assessments take place on different schedules."
       }
     ],
-    "exercise": "Of 200 eligible people, 150 have a baseline draw, 120 have a baseline pair and 54 have both pairs. Calculate coverage and explain the next decision.",
-    "solution": "Both pairs are available for 54 of 200 eligible people (27%) and 54 of 120 with a baseline pair (45%). Check how representative those 54 are and whether the expected precision justifies the next analysis.",
+    "exercise": "Of 200 eligible people, 150 have a baseline draw, 120 have a usable baseline pair and 54 have both pairs. At which step are the most people lost? Report the proportion with both pairs among all eligible people and among those with a baseline pair.",
+    "solution": "The first step excludes 50 people, the next 30 and the last 66. The largest loss occurs between the baseline pair and the second pair. Both pairs are available for 54 of 200 eligible people (27%) and 54 of 120 with a baseline pair (45%). The first percentage describes overall coverage. The second describes follow-up among people who could be assessed at baseline.",
     "question": "Which conclusion is supported now?",
     "options": [
       "Creatinine predicts individual decline",
@@ -1029,7 +1029,7 @@
       "The proposed pairing rule yields 54 people with both pairs"
     ],
     "correct": 2,
-    "feedback": "The exercise tests availability. Evaluating an association requires actual measurements and an analysis plan.",
+    "feedback": "The counts tell us which measurements can be paired. To evaluate an association, we would need the actual values and dates, together with an assessment of missing data and other possible explanations.",
     "sources": [
       {
         "label": "Creatinine and ALS progression in clinical trials",

@@ -23,7 +23,7 @@ Read the question aloud: Among people with motor neuron disease who start riluzo
 
 ## Slide 5: Check feasibility before you write a protocol
 
-This is the thesis of the module. A feasibility check takes a few searches and one cohort. Finding out after the protocol is written and the review board has approved it that the data cannot answer the question costs far more. Everything else in the session is technique in service of checking first.
+Start with a few searches and one cohort. Ask which data elements the question requires, then check whether the source contains them and whether they were mapped correctly.
 
 ## Slide 6: Turn the idea into cohort logic
 
@@ -81,7 +81,7 @@ ALS is uncommon, so one site may hold too few people. In an OHDSI network study 
 
 ## Slide 19: Decide before you write a protocol
 
-State the possible decisions. Feasible here: the population and the outcome are present and sufficient, so pilot locally. Feasible only across the network: present but too few, so scope it as a network study and engage early. Feasible with extraction: the scores are in notes, so plan for text extraction or abstraction. Not feasible as posed: no reachable source records what is needed, so reframe the question. A clear no found at this stage saves the cost of the study.
+State the possible decisions. Feasible here: the population and the outcome are present and sufficient, so pilot locally. Feasible only across the network: present but too few, so scope it as a network study and engage early. Feasible with extraction: the scores are in notes, so plan for text extraction or abstraction. Not feasible as posed: no reachable source records what is needed, so reframe the question. Ask learners which missing observation limits the conclusion.
 
 ## Slide 20: Check feasibility first
 

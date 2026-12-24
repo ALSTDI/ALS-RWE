@@ -2,11 +2,11 @@
 
 Use only invented records in the exercises. Researchers can find the [ARC access form and citation](../../tools/index.md) separately.
 
-## Plan and study a question
+## Analyze ALS data
 
 | Activity | Where to work |
 |---|---|
-| Compare study populations and design choices | [Study planner](../../planner/index.md) and [feasibility pilot](../../pilot.md) |
+| Assess missing follow-up and compare sites | [Ventilation records at two ALS clinics](../../pilot.md) and [missing visits lesson](../../training/follow-up/index.md) |
 | Practice searching, screening and charting studies | [ALS/MND scoping review toolkit](../../scoping-review/index.md) |
 | Check a case definition against synthetic records | [Cohort Discovery](../../cohort-discovery.md) and [SQL lab](../../sql-lab/index.md) |
 | Compare trials with observational sources | [Trial data guide](../../trial-data.md) and [treatment comparison lesson](../../training/comparisons/index.md) |

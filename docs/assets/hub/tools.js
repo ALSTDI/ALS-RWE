@@ -11,7 +11,7 @@ const checkItems=[
  ['Translation & communication','Show who was left out of the analysis. Ask a second analyst to check the denominator and flag any conclusions the data cannot support.','Study lead']
 ];
 function readiness(){
- return intro('Training','STARDUSTT readiness check','Use the nine parts of the ALS TDI framework to plan an OMOP project with your team. Mark each discussion complete and download the remaining actions.',rowLinks([['stardustt-approach','Read the white paper'],['https://youtu.be/9h89iHEiIPs','Watch the presentation']]),'training')+
+ return intro('Training','STARDUSTT readiness check','Use ALS TDI’s framework to review how your team handles ALS data in OMOP. Trace records across tables, check vocabulary mappings and test whether someone else can reproduce a result.',rowLinks([['stardustt-approach','Read the white paper'],['https://youtu.be/9h89iHEiIPs','Watch the presentation']]),'training')+
  `<div class="wrap block narrow"><div id="done" class="meta" role="status"></div>${checkItems.map(([t,d,r],i)=>`<label class="choice task"><input type="checkbox" name="ready" value="${i}"><span><strong>${i+1}. ${t}</strong><span>${d}</span><small>Suggested lead · ${r}</small></span></label>`).join('')}<div class="row space"><button class="button" id="actions">Download action list ${icon('download')}</button><button class="clear" id="restore">Reset</button></div><p class="small space">This discussion guide does not certify readiness or authorize access. Your selections reset when you leave the page.</p></div>`
 }
 function readyEvents(){

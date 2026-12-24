@@ -19,9 +19,9 @@ Use the [scoping review toolkit](scoping-review/index.md) for literature searche
 3. Use the [SQL lab](sql-lab/index.md) to count people with two complete assessments. Compare that number with the number of qualifying assessments. Document missing follow-up.
 4. Open [ATLAS](https://atlas-demo.ohdsi.org/) and follow [Feasibility First](free-rwe-resources/train-the-trainer/feasibility-first/index.md). Check what is available in the demo before drawing conclusions from a zero count.
 
-## Plan an ALS study
+## Practice ALS data analysis
 
-- Follow a [90-day feasibility pilot](pilot.md) from the first data request to a decision on the next phase.
+- Compare [ventilation records at two ALS clinics](pilot.md). Use the synthetic counts to see how missing follow-up affects the comparison.
 - Pick a [study guide](ecosystem/index.md#journeys) to connect an ALS research question to data sources, a lesson and a practice activity.
 - Compare a [fictional source file](file-lab/index.md) with its field map and [build Table 1](cohort-lab/index.md) for a separate fictional cohort.
 
@@ -37,7 +37,6 @@ Use the [scoping review toolkit](scoping-review/index.md) for literature searche
 
 - [SQL](https://swcarpentry.github.io/sql-novice-survey/), [R](https://swcarpentry.github.io/r-novice-inflammation/) and [Python](https://swcarpentry.github.io/python-novice-inflammation/) lessons from Software Carpentry.
 - [Jupyter](https://jupyter.org/), [GitHub basics](https://docs.github.com/en/get-started/quickstart/hello-world), [R for Data Science](https://r4ds.hadley.nz/) and the [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) for reproducible analysis.
-- [DMPTool](https://dmptool.org/) and [NIH data management and sharing](https://sharing.nih.gov/data-management-and-sharing-policy) for planning data stewardship.
 
 ## Teach and collaborate
 

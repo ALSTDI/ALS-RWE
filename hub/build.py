@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent
 DATA = {}
 pages = {
     "research": ("Research & publications", "Explore ALS TDI research projects, journal articles, preprints, posters and presentations."),
-    "training": ("ALS real world evidence training", "Self-paced training, worked examples and instructor resources for ALS research."),
+    "training": ("Real world evidence training for ALS/MND", "Learn to interpret clinical records, define a cohort, check missing data and analyze change over time using synthetic examples."),
     "tools": ("Tools & data", "Request ARC study access, cite the ARC data set and explore ALS TDI data dictionaries, release notes and research tools."),
     "ecosystem": ("ALS/MND ecosystem", "Explore registries, research networks, data platforms and standards for motor neuron disease."),
     "glossary": ("Glossary & FAQs", "Definitions and practical questions about ALS, data and study design."),
@@ -15,7 +15,6 @@ pages = {
     "file-lab": ("File & field lab", "Inspect fictional ALS study files, trace each field to its source and check what a research team can use. FHIR, C-CDA, OMOP, CDISC, speech and genomics."),
     "cohort-lab": ("Cohort explorer", "How do eligibility rules change who appears in an ALS study?"),
     "case-lab": ("Clinical notes lab", "Practice finding dated, patient-specific evidence in synthetic notes."),
-    "planner": ("Study planner", "Build an ALS study outline, cost estimate and review checklist."),
     "readiness": ("STARDUSTT readiness check", "Work through nine decisions with an ALS research team."),
     "signal-lab": ("Audio & wearable lab", "Explore synthetic audio waveforms and wrist accelerometer samples. Check clipping, missing data, nonwear and the limits of comparisons in ALS research."),
     "scoping-review": ("ALS/MND scoping review toolkit", "Plan a protocol, build a search, screen synthetic reports and map ALS study evidence."),
@@ -75,7 +74,7 @@ def on_page_markdown(markdown, page, **kwargs):
     route = page.url.strip('/')
     teaching = route in {
         'cohort-discovery','training','teaching','case-study','cohort-lab','case-lab',
-        'signal-lab','scoping-review','offline','file-lab','sql-lab','readiness','planner','pilot','glossary',
+        'signal-lab','scoping-review','offline','file-lab','sql-lab','readiness','pilot','glossary',
         'data-guide','trial-data','free-rwe-resources','stardustt-approach',
     } or route.startswith(('training/', 'free-rwe-resources/train-the-trainer'))
     if teaching:
@@ -120,6 +119,6 @@ def on_page_content(html, page, **kwargs):
 def on_post_build(config):
     out = Path(config['site_dir']) / 'assets' / 'hub'
     out.mkdir(parents=True, exist_ok=True)
-    DATA['edition'] = '2026-12-23'
+    DATA['edition'] = '2026-12-24'
     (out / 'data.js').write_text('window.HUB='+json.dumps(DATA,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';\n',encoding='utf-8')
 

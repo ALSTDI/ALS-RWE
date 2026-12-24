@@ -30,7 +30,7 @@ Once the question is specified, feasibility is a sequence of concrete checks. Re
 7. **Are you allowed to look?** Getting aggregate counts for feasibility is usually lighter-touch than a full study, but your institution sets that line. Know it before you run anything.
 
 !!! warning "The part that will take real work: ALSFRS-R scores kept in notes"
-    If the scores at your site are in clinic notes, a query on standard concepts will not find them. The choices are to extract them from the notes (the CDM has `NOTE` and `NOTE_NLP` tables for the text and for what is extracted from it), to abstract them by hand for a sample, or to use a source that collects the scale as structured data, such as a registry. Each choice has a cost, and it is better to know on day one which one the question needs.
+    If the scores at your site are in clinic notes, a query on standard concepts will not find them. The choices are to extract them from the notes (the CDM has `NOTE` and `NOTE_NLP` tables for the text and for what is extracted from it), to abstract them by hand for a sample, or to use a source that collects the scale as structured data, such as a registry. Compare the records each approach would capture and identify which visits might be missed.
 
     The [ALS use case](../als-use-case.md) page has queries that count structured ALSFRS-R records and notes that mention the scale.
 

@@ -106,8 +106,7 @@
     "related": [
       "ireland",
       "mindaus",
-      "cran",
-      "funding-mnda"
+      "cran"
     ],
     "topics": [
       "Epidemiology",
@@ -1039,24 +1038,6 @@
     ]
   },
   {
-    "id": "funding-mnda",
-    "name": "MND Association research funding",
-    "category": "Funding",
-    "region": "United Kingdom",
-    "description": "The MND Association describes research grants, training awards and application requirements for investigators.",
-    "use": "Which scheme fits the proposed work, career stage and host institution?",
-    "access": "Use the current call to check eligibility, preliminary deadlines and the full application process.",
-    "url": "https://www.mndassociation.org/research/for-researchers/apply-for-funding",
-    "related": [
-      "symposium-als-mnd",
-      "mnd-register",
-      "encals-meeting"
-    ],
-    "topics": [
-      "Funding"
-    ]
-  },
-  {
     "id": "symposium-als-mnd",
     "name": "International Symposium on ALS/MND",
     "category": "Meetings",
@@ -1066,7 +1047,6 @@
     "access": "Check the current abstract call, word count, disclosure requirements and rules on prior publication.",
     "url": "https://symposium.mndassociation.org/abstracts/",
     "related": [
-      "funding-mnda",
       "neals-meeting",
       "encals-meeting",
       "record"
@@ -1087,8 +1067,7 @@
     "related": [
       "encals",
       "symposium-als-mnd",
-      "tricals",
-      "funding-mnda"
+      "tricals"
     ],
     "topics": [
       "Education"

@@ -38,31 +38,17 @@ function renderTimeline(out){
 
 function renderOpportunities(out){
   const guides=[
-    ['Funding','Explore ALS research funding','Use award databases to find teams studying similar questions. Check the original source to distinguish past awards from open opportunities.'],
-    ['Meetings','Prepare an abstract','Look for prior work using a similar cohort or endpoint. Check the current call for presentation formats, prior publication rules, disclosures and word limits. State the denominator and data release in your methods.'],
-    ['Journals','Choose a journal','Compare recent papers with your study question, design and intended audience. Check the journal’s instructions for article type, reporting checklists, data availability statements, fees and preprint policies.']
+    ['Meetings','Explore conference abstracts','Look for ALS studies that use the same measure or data source. Check the dates, the cohort definition and how many people contributed follow-up data. Look for a later paper with fuller methods.'],
+    ['Journals','Compare published methods','Choose two papers on the same ALS outcome. Compare how the authors defined baseline, accounted for missing visits and reported uncertainty.']
   ];
   const leads=D.ecosystem.filter(r=>guides.some(g=>g[0]===r.category));
   const prompts={
-    'grants-gov':'Search for ALS and motor neuron disease separately. Verify each opportunity against the issuing agency’s notice.',
-    'nih-reporter':'Find previously funded ALS cohorts, investigators and methods. Check the award period before describing ongoing work.',
-    'dod-alsrp':'Check whether the specific award mechanism covers observational research and which preliminary evidence it requests.',
-    'horizon-europe':'Check consortium roles, country eligibility and the expected contribution of existing ALS cohorts.',
-    'mrc-uk':'Match the scientific question to the scheme and confirm the host institution’s eligibility.',
-    'nihr':'Compare the proposed ALS outcome and study setting with the research call.',
-    'cihr':'Check applicant roles, institutional eligibility and whether the call supports secondary use of registry data.',
-    'brain-canada':'Check for funding partner requirements and allowable costs for collecting or harmonizing ALS data.',
-    'nhmrc':'Identify the administering agency and check which scheme supports the proposed work in Australia.',
-    'amed':'Verify the application language, lead institution and rules for international collaborations.',
-    'research-ireland':'Check host eligibility and opportunities for links between Irish and international MND cohorts.',
-    'lifearc':'Identify the translational milestone and the evidence needed to justify moving to the next phase.',
-    'pcori':'Specify the decision, care options and outcomes to compare, then check the funding announcement.',
     'aan-annual':'Review prior motor neuron disease presentations for clinical outcomes and progression measures.',
     'mda-conference':'Compare published abstracts on ALS biomarkers, digital measures and neuromuscular cohorts.',
     'alstdi-summit':'Review the research highlights to identify ongoing questions and related ALS TDI projects.',
     'als-canada-forum':'Compare the meeting tracks with the scientific question and the investigator’s career stage.',
     'amia-symposium':'Look for informatics evaluations of clinical data quality, cohort identification and NLP.',
-    'ispor-annual':'Look for examples of comparative effectiveness, resource use and missing cost data.',
+    'ispor-annual':'Compare how authors define treatment groups and account for missing outcomes.',
     'ohdsi-symposium':'Compare cohort definitions, vocabulary mapping and reproducible network studies.',
     'ismb':'Review computational approaches to linking molecular measurements with clinical phenotypes.',
     'sfn':'Look for mechanistic work that could help interpret observed biomarker patterns.',
@@ -72,7 +58,7 @@ function renderOpportunities(out){
     'ean-congress':'Look for European registry methods and descriptions of care across countries.',
     'ashg':'Review genetic subgroup definitions and approaches to reporting variant interpretation.',
     'amia-summit':'Find research on informatics infrastructure, clinical data extraction and translational methods.',
-    'ispor-europe':'Compare health system settings and the availability of European cost and outcomes data.',
+    'ispor-europe':'Compare how European health systems capture follow-up visits and outcomes.',
     'ga4gh-connect':'Look for updates on genomic data access, phenotype exchange and responsible data sharing.',
     'mnd-australia-symposium':'Use this archived report to identify regional research topics. Confirm future meetings separately.',
     'j-als-ftd':'Compare ALS-specific outcome definitions and approaches to reporting cognitive or behavioral change.',
@@ -93,8 +79,8 @@ function renderOpportunities(out){
   };
   const description=r=>prompts[r.id]||r.use||r.description||r.topics.join(' · ');
   const saved=new Set();
-  out.innerHTML=`<section class="av av-opps"><h2>Funding, meetings & journals</h2>
-    <p class="measure">Build a shortlist for your study. These leads include past meetings and funded projects. Confirm current deadlines, eligibility and submission requirements at the source. Region describes the listing and does not determine eligibility.</p>
+  out.innerHTML=`<section class="av av-opps"><h2>Meetings & journals</h2>
+    <p class="measure">Find examples of ALS/MND data analysis in journal articles, posters and talks. Some meetings have already taken place. Check the original source for the program or abstract archive.</p>
     <div class="buttons" role="group" aria-label="Resource type">${guides.map(([name],i)=>`<button type="button" data-kind="${i}" aria-pressed="${!i}">${name} (${leads.filter(r=>r.category===name).length})</button>`).join('')}</div>
     <div class="av-guide"></div>
     <div class="av-fields">
@@ -106,11 +92,11 @@ function renderOpportunities(out){
       <button type="button" class="textlink av-save">${icon('download',16)} Download shortlist (CSV)</button>
       <button type="button" class="textlink av-csv">${icon('download',16)} Export results (CSV)</button>
     </div>
-    <p class="small">Shortlist items across all three categories. Download the list before leaving this view.</p>
+    <p class="small">Save meetings and journals in one shortlist. Download the list before leaving this view.</p>
     <div class="av-grid"></div></section>`;
   const find=q=>out.querySelector(q),q=find('.av-query'),region=find('.av-region'),save=find('.av-save');
   let group=[], shown=[];
-  const exportList=(rows,name)=>csv('ALS-'+name+'.csv',[['Type','Name','Region','Research question or next step','Source','Eligibility check','Verified deadline and time zone','Notes'],...rows.map(r=>[r.category,r.name,r.region,description(r),r.url,'','',''])]);
+  const exportList=(rows,name)=>csv('ALS-'+name+'.csv',[['Type','Name','Region','What to look for','Source','Study population','Outcome definition','Notes'],...rows.map(r=>[r.category,r.name,r.region,description(r),r.url,'','',''])]);
   const count=()=>{
     find('.av-count').textContent=shown.length+' of '+group.length+' results · '+saved.size+' shortlisted';
     save.disabled=!saved.size;find('.av-csv').disabled=!shown.length;

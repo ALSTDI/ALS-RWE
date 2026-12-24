@@ -4,7 +4,7 @@ const ecosystemViews=[
  ['directory','Directory','Compare and export sources by topic, category or region'],
  ['journeys','Study guides','Sources, standards, methods and practice for nine research questions'],
  ['timeline','Timeline','Milestones in ALS TDI research, data sharing and measurement'],
- ['opportunities','Funding & venues','Grants, conferences, meetings, abstracts and journals'],
+ ['opportunities','Meetings & journals','Find conference abstracts and journal articles about ALS/MND research methods'],
  ['literature','Literature','Find recent ALS articles and trial records by topic'],
  ['quality','Sources & exports','Data quality, provenance, CSV and JSON downloads']
 ];
@@ -27,9 +27,9 @@ function ecoEvents(){
  const topics=uniq(all.flatMap(x=>x.topics)).sort(),categories=uniq(all.map(x=>x.category)).sort();
  let focus='arc',view='',neighbors=0,compare=[],guide=0;
  const filters={text:'',category:'',region:'',topic:'',scope:'',page:0};
- const shortNames={'arc':'ARC Study','als-tdi':'ALS TDI','alsfrs-r':'ALSFRS-R','forge':'Registry Forge','neuromine':'Answer ALS Neuromine','cdc':'National ALS Registry','cdc-svi':'Social Vulnerability Index','clinics':'ALS clinic directory','als-geospatial-hub':'GeoALS hub','cdc-samples':'National ALS Biorepository','mine':'Project MinE browser','cde':'NINDS ALS data elements','ecas':'ECAS','omop':'OMOP CDM','speech':'EverythingALS speech data','hpo':'HPO','mondo':'Mondo','ecto':'ECTO','phenopackets':'GA4GH Phenopackets','cdisc':'CDISC guide','alliance':'International Alliance','fhir':'FHIR Observation','neals':'NEALS trial data','record':'RECORD checklist','cran':'MND research advisory network','encals-meeting':'ENCALS meeting','symposium-als-mnd':'ALS/MND Symposium','funding-mnda':'MND research grants','neals-meeting':'NEALS meeting','healey':'HEALEY platform trial'};
+ const shortNames={'arc':'ARC Study','als-tdi':'ALS TDI','alsfrs-r':'ALSFRS-R','forge':'Registry Forge','neuromine':'Answer ALS Neuromine','cdc':'National ALS Registry','cdc-svi':'Social Vulnerability Index','clinics':'ALS clinic directory','als-geospatial-hub':'GeoALS hub','cdc-samples':'National ALS Biorepository','mine':'Project MinE browser','cde':'NINDS ALS data elements','ecas':'ECAS','omop':'OMOP CDM','speech':'EverythingALS speech data','hpo':'HPO','mondo':'Mondo','ecto':'ECTO','phenopackets':'GA4GH Phenopackets','cdisc':'CDISC guide','alliance':'International Alliance','fhir':'FHIR Observation','neals':'NEALS trial data','record':'RECORD checklist','cran':'MND research advisory network','encals-meeting':'ENCALS meeting','symposium-als-mnd':'ALS/MND Symposium','neals-meeting':'NEALS meeting','healey':'HEALEY platform trial'};
  const nick=r=>shortNames[r.id]||r.name;
- const tint=r=>['Registries & cohorts','Data platforms'].includes(r.category)?'berry':['Geography & exposure','Genetics & samples','Clinical measures'].includes(r.category)?'blue':['Funding','Meetings','Journals'].includes(r.category)?'gold':'violet';
+ const tint=r=>['Registries & cohorts','Data platforms'].includes(r.category)?'berry':['Geography & exposure','Genetics & samples','Clinical measures'].includes(r.category)?'blue':['Meetings','Journals'].includes(r.category)?'gold':'violet';
  const note=r=>profile(r)?'Research profile':'Directory lead';
  const find=(r,s)=>matches([r.name,nick(r),r.id,r.category,r.region,...r.topics,r.description||'',r.use||''].join(' '),s);
  const keyLink=(id,label)=>link('#resource-'+id,label||nick(get(id)));
@@ -39,7 +39,6 @@ function ecoEvents(){
  const guidance={
  'Research centers':'Identify the program and its publications on the institution’s research pages. Confirm current affiliations and any requirements for collaboration.',
  'Research organizations':'Check the organization’s research portfolio for a program that addresses your question.',
- 'Funding':'Check applicant eligibility, geography and the closing date. A project listed in an awards database may reflect past funding.',
  'Meetings':'Check the year, submission categories, deadline and rules about prior publication with the organizer.',
  'Journals':'Review the journal’s scope, article types, reporting requirements and current author instructions.',
  'Standards & methods':'Check the specification version, permitted uses and coverage of the fields required for your ALS study.',
@@ -142,19 +141,19 @@ function ecoEvents(){
   const [key,title,question,ids,task,lesson,tool,label]=D.journeys[guide];
   const labHref=tool==='file-lab'?fileUrl({digital:'voice',genomics:'genetics',multisite:'respiratory'}[key]):url(tool);
   out.innerHTML=`<div class="ec-guides"><select id="ec-guide-pick" aria-label="Select a study guide">${D.journeys.map(([id,t],i)=>`<option value="${id}" ${guide===i?'selected':''}>${safe(t)}</option>`).join('')}</select><nav aria-label="Study guides">${D.journeys.map(([id,t],i)=>`<a href="#guide-${id}" ${i===guide?'aria-current="true"':''}><span>${String(i+1).padStart(2,'0')}</span>${safe(t)}</a>`).join('')}</nav>
-   <div><div class="kicker">${safe(title)}</div><h2>${safe(question)}</h2><p>${safe(task)}</p><aside class="synthetic-note"><strong>Synthetic data only</strong><span>Use invented records for the exercises. The sources below are references for study planning.</span></aside>
+   <div><div class="kicker">${safe(title)}</div><h2>${safe(question)}</h2><p>${safe(task)}</p><aside class="synthetic-note"><strong>Synthetic data only</strong><span>Use invented records for the exercises. Explore how each source could help answer the question.</span></aside>
    <ol>${ids.split(' ').map(id=>{let r=get(id);return `<li>${keyLink(id,r.name)}<p>${safe(r.use||summary(r))}</p></li>`}).join('')}</ol>
    <div class="row"><a class="button" href="${safe(labHref)}">${safe(label)} ${icon('arrow')}</a>${key==='digital'?anchoredLink(fileUrl('voice'),'Inspect file metadata'):''}${key==='trials'?link('regulatory','Regulatory precedents'):''}${link('training/'+lesson,'Related lesson')}</div>
    <div class="ec-end">${dl('ec-guide-export','Download study guide')}</div></div></div>`;
   $('#ec-guide-pick').onchange=e=>{location.hash='guide-'+e.target.value};
-  $('#ec-guide-export').onclick=()=>download('ALS-'+key+'-guide.txt',[title,'Synthetic data only for exercises. Resource descriptions are for study planning.',question,task,...ids.split(' ').map(id=>{let r=get(id);return [r.name,r.use||summary(r),r.url].join('\n')}),publicUrl(url('training/'+lesson)),publicUrl(labHref)].join('\n\n'))
+  $('#ec-guide-export').onclick=()=>download('ALS-'+key+'-guide.txt',[title,'Synthetic data only for exercises. Review how each source relates to the question.',question,task,...ids.split(' ').map(id=>{let r=get(id);return [r.name,r.use||summary(r),r.url].join('\n')}),publicUrl(url('training/'+lesson)),publicUrl(labHref)].join('\n\n'))
  }
  function quality(){
   const edges=all.flatMap(r=>nearby(r).map(([id,why])=>[r.id,id,why]));
   out.innerHTML=`<h2>Sources & exports</h2><p class="measure">The network, guides, timeline and directory are part of the ALS TDI site. The literature search offers an optional connection to external research indexes.</p>
   <div class="ec-stats">${[[profiles.length,'Research profiles'],[all.length-profiles.length,'Directory leads'],[topics.length,'Research topics'],[D.milestones.length,'Cited milestones']].map(([n,t])=>`<div><strong>${n}</strong> ${t}</div>`).join('')}</div>
   <div class="ec-two"><div><h3>How to read an entry</h3><p>Research profiles provide a source, a question and a note on use. The wider directory draws on a preliminary, AI-drafted collection. The original descriptions have been omitted. Names, topics and research affiliations may change. Some links identify a host organization or an earlier event. Verify current details with the source.</p>
-  <h3>How the network works</h3><p>Each view starts with related profiles, then resources in the same study guide. A smaller network also shows suggestions based on shared topics or categories. Up to six appear at a time. The exported connections include their display reason. These are navigation aids and cannot establish who shares data, funds research or collaborates.</p>
+  <h3>How the network works</h3><p>Each view starts with related profiles, then resources in the same study guide. A smaller network also shows suggestions based on shared topics or categories. Up to six appear at a time. The exported connections include their display reason. These are navigation aids and cannot establish who shares data or collaborates.</p>
   <h3>What was checked</h3><p>Each build checks unique identifiers, internal references and source URL structure. These checks cannot verify external content, data availability, deadlines or study eligibility.</p></div>
   <aside class="sidebox"><h3>Use the research index</h3><p>The CSV includes descriptions or review steps, study questions, access notes and source links. JSON also includes the study guides and milestones.</p>
   ${dl('ec-csv','Directory CSV')}<br>${dl('ec-edge','Network CSV')}<br>${dl('ec-json','Full local index (JSON)')}

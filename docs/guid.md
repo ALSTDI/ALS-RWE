@@ -6,7 +6,7 @@ How many distinct people contribute to an ALS registry, a clinic study and a bio
 
 ## Plan a linkage review
 
-Choose the research purpose, sources and available identifiers. The planner prepares questions for the study team. It makes no matches or access decisions. Keep personal information and identifier values out of planning documents.
+Choose the research purpose, sources and available identifiers. This tool highlights questions about linkage for the study team. It makes no matches or access decisions. Keep personal information and identifier values out of planning documents.
 
 <div id="guid-plan"></div>
 

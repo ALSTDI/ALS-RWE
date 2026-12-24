@@ -32,4 +32,4 @@ Data quality is a separate question that runs alongside these checks. The **Data
 - Cohort definition and characterization (checks 4 to 6): [Day 3 · Cohort Definition](../modules/day-03-cohorts.md).
 - Network execution with HADES/Strategus (check 6 at scale): [Day 6 · HADES](../modules/day-06-hades.md).
 
-The daily curriculum teaches each of these tools in depth. This module's contribution is the discipline of reaching for them in the right order, before a protocol exists, so a dead end costs minutes instead of months.
+Use these checks in sequence to find out where the source records, mappings or follow-up data limit the analysis. The course modules give you practice with each tool.

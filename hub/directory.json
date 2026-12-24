@@ -145,7 +145,6 @@
     "region": "United States",
     "url": "https://www.ninds.nih.gov",
     "topics": [
-      "Funding",
       "Data standards"
     ],
     "related": []
@@ -157,7 +156,6 @@
     "region": "United States",
     "url": "https://ncats.nih.gov",
     "topics": [
-      "Funding",
       "Informatics"
     ],
     "related": []
@@ -170,7 +168,6 @@
     "url": "https://www.nlm.nih.gov",
     "topics": [
       "Informatics",
-      "Funding",
       "Data standards"
     ],
     "related": []
@@ -184,7 +181,6 @@
     "topics": [
       "Epidemiology",
       "Environmental exposure",
-      "Funding",
       "Real world evidence",
       "Geospatial / GIS"
     ],
@@ -197,7 +193,6 @@
     "region": "United States",
     "url": "https://www.als.org/research",
     "topics": [
-      "Funding",
       "Clinical care",
       "Patient-reported data",
       "Policy",
@@ -212,7 +207,6 @@
     "region": "United States",
     "url": "https://www.mda.org",
     "topics": [
-      "Funding",
       "Clinical care",
       "Real world evidence"
     ],
@@ -225,7 +219,7 @@
     "region": "United States",
     "url": "https://www.projectals.org",
     "topics": [
-      "Funding"
+      "ALS research"
     ],
     "related": []
   },
@@ -236,7 +230,6 @@
     "region": "Canada",
     "url": "https://www.als.ca",
     "topics": [
-      "Funding",
       "Clinical care"
     ],
     "related": []
@@ -248,7 +241,6 @@
     "region": "Australia",
     "url": "https://www.mndaustralia.org.au",
     "topics": [
-      "Funding",
       "Clinical care"
     ],
     "related": []
@@ -260,7 +252,6 @@
     "region": "Australia",
     "url": "https://fightmnd.org.au",
     "topics": [
-      "Funding",
       "Clinical trials"
     ],
     "related": []
@@ -272,7 +263,6 @@
     "region": "United Kingdom",
     "url": "https://www.mndassociation.org/research/for-researchers",
     "topics": [
-      "Funding",
       "Clinical care",
       "Education"
     ],
@@ -323,7 +313,6 @@
     "region": "United States",
     "url": "https://packardcenter.org/organization/",
     "topics": [
-      "Funding",
       "iPSC models",
       "Genetics"
     ],
@@ -1429,156 +1418,6 @@
     "related": []
   },
   {
-    "id": "grants-gov",
-    "name": "Grants.gov",
-    "category": "Funding",
-    "region": "United States",
-    "url": "https://www.grants.gov/search-grants/",
-    "topics": [
-      "Funding"
-    ],
-    "related": []
-  },
-  {
-    "id": "nih-reporter",
-    "name": "NIH RePORTER · funded projects",
-    "category": "Funding",
-    "region": "United States",
-    "url": "https://reporter.nih.gov",
-    "topics": [
-      "Funding",
-      "Informatics"
-    ],
-    "related": []
-  },
-  {
-    "id": "dod-alsrp",
-    "name": "DoD CDMRP ALS Research Program",
-    "category": "Funding",
-    "region": "United States",
-    "url": "https://cdmrp.health.mil/alsrp",
-    "topics": [
-      "Funding",
-      "Clinical trials",
-      "Veterans"
-    ],
-    "related": []
-  },
-  {
-    "id": "horizon-europe",
-    "name": "Horizon Europe (European Commission)",
-    "category": "Funding",
-    "region": "Europe",
-    "url": "https://research-and-innovation.ec.europa.eu",
-    "topics": [
-      "Funding"
-    ],
-    "related": []
-  },
-  {
-    "id": "mrc-uk",
-    "name": "UK Medical Research Council (UKRI)",
-    "category": "Funding",
-    "region": "United Kingdom",
-    "url": "https://www.ukri.org/councils/mrc",
-    "topics": [
-      "Funding"
-    ],
-    "related": []
-  },
-  {
-    "id": "nihr",
-    "name": "NIHR (National Institute for Health and Care Research)",
-    "category": "Funding",
-    "region": "United Kingdom",
-    "url": "https://www.nihr.ac.uk",
-    "topics": [
-      "Funding",
-      "Clinical trials"
-    ],
-    "related": []
-  },
-  {
-    "id": "cihr",
-    "name": "Canadian Institutes of Health Research",
-    "category": "Funding",
-    "region": "Canada",
-    "url": "https://cihr-irsc.gc.ca",
-    "topics": [
-      "Funding"
-    ],
-    "related": []
-  },
-  {
-    "id": "brain-canada",
-    "name": "Brain Canada Foundation",
-    "category": "Funding",
-    "region": "Canada",
-    "url": "https://braincanada.ca",
-    "topics": [
-      "Funding"
-    ],
-    "related": []
-  },
-  {
-    "id": "nhmrc",
-    "name": "NHMRC and Medical Research Future Fund (Australia)",
-    "category": "Funding",
-    "region": "Australia",
-    "url": "https://www.nhmrc.gov.au",
-    "topics": [
-      "Funding"
-    ],
-    "related": []
-  },
-  {
-    "id": "amed",
-    "name": "AMED (Japan Agency for Medical Research and Development)",
-    "category": "Funding",
-    "region": "Japan",
-    "url": "https://www.amed.go.jp",
-    "topics": [
-      "Funding"
-    ],
-    "related": []
-  },
-  {
-    "id": "research-ireland",
-    "name": "Research Ireland (formerly Science Foundation Ireland)",
-    "category": "Funding",
-    "region": "Ireland",
-    "url": "https://www.researchireland.ie",
-    "topics": [
-      "Funding"
-    ],
-    "related": []
-  },
-  {
-    "id": "lifearc",
-    "name": "LifeArc",
-    "category": "Funding",
-    "region": "United Kingdom",
-    "url": "https://www.lifearc.org",
-    "topics": [
-      "Funding",
-      "iPSC models"
-    ],
-    "related": []
-  },
-  {
-    "id": "pcori",
-    "name": "PCORI (Patient-Centered Outcomes Research Institute)",
-    "category": "Funding",
-    "region": "United States",
-    "url": "https://www.pcori.org",
-    "topics": [
-      "Funding",
-      "Real world evidence",
-      "Patient-reported data"
-    ],
-    "related": []
-  },
-  {
     "id": "aan-annual",
     "name": "AAN Annual Meeting",
     "category": "Meetings",
@@ -1988,8 +1827,7 @@
     "url": "https://europepmc.org",
     "topics": [
       "Education",
-      "Informatics",
-      "Funding"
+      "Informatics"
     ],
     "related": []
   },
