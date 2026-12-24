@@ -132,9 +132,17 @@ def exercise(page, base):
     go('regulatory')
     assert not page.locator('.synthetic-note').count()
     assert len(rows('#rg-results-csv')) == 10
-    for n in range(5):
-        click(f'[data-rg-pair="{n}"]')
-        assert len(rows('#rg-pair-csv')) == 3
+    assert page.locator('.rg h2').first.inner_text() == 'Browse all records'
+    assert not page.locator('#rg-compare, [data-rg-pair], #rg-pair-csv').count()
+    page.fill('#q', 'tofersen')
+    page.select_option('#rg-area', 'United States')
+    assert page.locator('.rg-entry').count() == 1
+    click('.rg-entry')
+    assert 'Qalsody' in page.inner_text('.rg-entry')
+    assert page.locator('.rg-body a').first.is_visible()
+    assert len(rows('#rg-results-csv')) == 2
+    click('#rg-reset')
+    assert page.locator('.rg-entry').count() == 9
     page.fill('#q', 'PRO-ACT')
     assert page.locator('.rg-entry').count() == 1
     go('sql-lab')

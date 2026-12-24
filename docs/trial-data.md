@@ -2,7 +2,7 @@
 
 A trial can show how investigators collected an outcome, provide a benchmark for study planning or contribute a comparison group. Each use needs a different level of evidence. Start with the protocol and a single outcome such as change in the revised ALS Functional Rating Scale (ALSFRS-R) at week 24.
 
-Use the [ALS regulatory precedent library](regulatory/index.md) to compare how agencies interpreted evidence for specific decisions. To inventory study designs before choosing a comparator, start a [scoping review](scoping-review/index.md).
+Use the [ALS regulatory precedent library](regulatory/index.md) to see which studies informed a specific decision and read the agency’s review. To inventory study designs before choosing a comparator, start a [scoping review](scoping-review/index.md).
 
 ## Find the files
 

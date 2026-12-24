@@ -27,7 +27,7 @@ function toolsPage(){
   ['guid','net','GUIDs & record linkage','Check identifier compatibility across ALS registries, clinical studies and biobanks. Create a linkage plan without entering identifiers.'],
   ['cdisc','list','CDISC to OMOP','Compare trial domains with OMOP tables. Build a conversion plan and review starter code for a selected domain.'],
   ['mapping','map','Geography & GIS','Explore ALS TDI’s geographic research, the GeoALS Town Hall and environmental health resources.'],
-  ['regulatory','book','ALS regulatory precedents','Compare dated agency decisions and follow the evidence back to its original sources.'],
+  ['regulatory','book','ALS regulatory precedents','Browse agency decisions by date and jurisdiction and read the original sources.'],
   ['ecosystem','scope','ALS/MND ecosystem','Locate registries, research groups and standards. Check each provider’s documentation and access process.']
  ];
  return `<section class="mast arc-mast"><div class="wrap">

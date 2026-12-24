@@ -23,7 +23,7 @@ const classPlans=[
  ],'Remove repeated records for the same report. Keep eligible companion reports, link them to one study and check for overlapping samples. A gap describes this search and these eligibility criteria. It cannot establish that no research exists.'],
  ['Regulatory evidence','Distinguish the evidence for a decision from the questions left for follow-up.',[
   [5,'training/comparisons','','Define the contrast','Name the population, outcome and time zero needed for a fair comparison.'],
-  [12,'regulatory','','Compare two decisions','Select the US and European records for tofersen. Identify the dated action, supporting evidence and follow-up question for each.'],
+  [12,'regulatory','rg-list','Read a regulatory decision','Search for tofersen and open the US record for Qalsody. What evidence supported the decision at the time? What question remained for follow-up?'],
   [8,'trial-data','','Trace the outcome','Choose one endpoint and list three differences that could make a trial and an observational cohort hard to compare.'],
   [5,'training/trial-reuse','','Write a limitation','Name one difference between the groups that could bias the comparison. How would you investigate it?']
  ],'A change in a biomarker and a change in clinical function answer different questions. Distinguish the trial evidence from follow-up obligations. Document differences in eligibility, assessment timing and loss to follow-up before proposing any comparison. These are public historical decisions. Use only synthetic data in the exercise.']

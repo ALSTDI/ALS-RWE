@@ -126,39 +126,16 @@ const alsPrecedents = (() => {
       ]
     }
   ];
-  const pairs = [
-    ['Tofersen','tof-us','tof-eu','Which evidence supported approval, and what will registry follow-up add?','Separate the surrogate endpoint in the US decision from the European registry obligation. Both actions concern SOD1-associated ALS. Neither makes NfL a universal surrogate for every form of ALS.'],
-    ['Relyvrio over time','amx-us','amx-withdraw','What changed after the original US review?','Read the original analysis concerns alongside the later PHOENIX findings. A statement citing only the original approval would miss the subsequent withdrawal.'],
-    ['Albrioza across borders','amx-eu','amx-ca','What does a record of exposure mean in two jurisdictions?','One record documents a refusal. The other describes restricted continuation following authorization with conditions. Align the policy calendar and access pathway before comparing dispensing rates.'],
-    ['Edaravone','eda-iv','eda-oral','Did the oral formulation study repeat the clinical outcome trial?','The studies asked different questions. Keep blood concentrations separate from the week 24 functional outcome when extracting evidence.'],
-    ['Survival bias','neurx','amx-us','What can make survival estimates misleading?','Check when follow-up started, who survived long enough to enter each group, which supportive care was available and whether the comparison was planned before results were known.']
-  ];
-  return {records,guidance,pairs};
+  return {records,guidance};
 })();
 
 function precedentsPage(){
- const {records,guidance,pairs}=alsPrecedents;
- const options=records.map(r=>`<option value="${r.id}">${safe(r.drug)} · ${r.authority} · ${r.date.slice(0,4)}</option>`).join('');
- return intro('Tools & data','ALS regulatory precedents','Follow the evidence behind nine regulatory records. Compare what regulators knew at the time with what an ALS registry, a trial or an expanded access program can tell us.',rowLinks([['#rg-list','Browse all records'],['#rg-methods','FDA guidance'],['scoping-review','Scoping review toolkit']]),'tools')+
+ const {guidance,records}=alsPrecedents;
+ return intro('Tools & data','ALS regulatory precedents','Explore nine regulatory decisions about ALS treatments and devices. See what each agency decided, what the studies measured and where routine care data can help answer open questions.',rowLinks([['#rg-list','Browse all records'],['#rg-methods','FDA guidance'],['scoping-review','Scoping review toolkit']]),'tools')+
  `<div class="wrap block rg">
-   <section aria-labelledby="rg-compare">
-     <div class="sectionhead">
-       <h2 id="rg-compare" tabindex="-1">Compare the evidence</h2>
-       <div class="row"><button type="button" id="rg-pair-csv" class="textlink">${icon('download',16)} Download pair (CSV)</button>
-       <button type="button" id="rg-print" class="textlink">Print comparison</button></div>
-     </div>
-     <div class="buttons" role="group" aria-label="Suggested comparisons">${pairs.map(([title],i)=>`<button type="button" data-rg-pair="${i}">${title}</button>`).join('')}</div>
-     <div class="rg-pickers">
-       <label>First record<select id="rg-first">${options}</select></label>
-       <label>Compare with<select id="rg-second">${options}</select></label>
-     </div>
-     <div class="sr" id="rg-status" role="status"></div>
-     <div id="rg-read"></div>
-     <p class="small rg-note">Selected public records reviewed in December 2026. Dates refer to the action or communication shown. Research suggestions are teaching examples. Check the original authority for current status and any subsequent changes. Source links require internet access.</p>
-   </section>
-   <section aria-labelledby="rg-list" class="space rg-secondary">
+   <section aria-labelledby="rg-list">
      <h2 id="rg-list">Browse all records</h2>
-     <p>Search products, evidence or decisions. Choose a record to open it first in the comparison above.</p>
+     <p>Search by product, evidence or decision. Open a record for the summary and original sources.</p>
      <div class="filters">
        <label class="field">${icon('search')}<input type="search" aria-label="Search regulatory records" id="q" placeholder="Try registry, PRO-ACT or NfL"></label>
        <select id="rg-area" aria-label="Filter by jurisdiction"><option value="">All jurisdictions</option>${uniq(records.map(r=>r.area)).sort().map(a=>`<option>${a}</option>`).join('')}</select>
@@ -166,8 +143,9 @@ function precedentsPage(){
      </div>
      <div class="row rg-tools"><span id="rg-count" role="status"></span><button type="button" id="rg-results-csv" class="textlink">${icon('download',16)} Download results (CSV)</button></div>
      <div id="rg-results"></div>
+     <p class="small rg-note">These records were reviewed in December 2026. Each date refers to the action or communication listed. Check the original sources for later changes. Source links require internet access.</p>
    </section>
-   <section aria-labelledby="rg-methods" class="space rg-secondary">
+   <section aria-labelledby="rg-methods" class="space">
      <h2 id="rg-methods">FDA guidance for study design</h2>
      <p class="measure">Real world evidence comes from analyzing routinely collected health and care data to assess the use, benefits or risks of a medical product. When reading a review, identify who collected the data, why they collected them and which claim the analysis supported. ${link('https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence','FDA definitions')}</p>
      <div class="rg-guides">${guidance.map(([name,stage,href])=>`<div>${link(href,name)}<small>${stage}</small></div>`).join('')}</div>
@@ -177,52 +155,38 @@ function precedentsPage(){
 }
 
 function precedentsEvents(){
- const {records,pairs}=alsPrecedents;
- const byId=id=>records.find(r=>r.id===id);
+ const {records}=alsPrecedents;
  const fmt=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
- const first=$('#rg-first'),second=$('#rg-second'),area=$('#rg-area'),q=$('#q');
- const exportRows=(list,part)=>csv('ALS-regulatory-'+part+'.csv',[
+ const area=$('#rg-area'),q=$('#q');
+ const exportRows=list=>csv('ALS-regulatory-records.csv',[
    ['Date of record','Jurisdiction','Authority or region','Product','Name','Action','Topic','Record summary','Evidence and timing','Link to routine data','Research suggestion','Original sources','Library review month'],
    ...list.map(r=>[r.date,r.area,r.authority,r.drug,r.name,r.action,r.topic,r.decision,r.evidence,r.routine,r.apply,r.refs.map(([title,href])=>title+' '+href).join(' | '),'2026-12'])
  ]);
- function show(a,b){
-   first.value=a;second.value=b;
-   const list=[byId(a),byId(b)];
-   const preset=pairs.find(([,l,r])=>(l===a&&r===b)||(l===b&&r===a));
-   $$('[data-rg-pair]').forEach((btn,i)=>btn.setAttribute('aria-pressed',pairs[i]===preset));
-   for(const [box,other] of [[first,b],[second,a]])for(const op of box.options)op.disabled=op.value===other;
-   $('#rg-read').innerHTML=`<p class="rg-question">${safe(preset?.[3]||'What was measured, what was decided and what remains uncertain?')}</p>
-    <div class="rg-grid">${list.map(r=>`<article>
-      <div class="rg-stamp">${r.area} · <time datetime="${r.date}">${fmt(r.date)}</time></div>
-      <h3>${r.drug}</h3><p class="rg-name">${safe(r.name)}</p>
-      <div><h4>${r.action}</h4><p>${r.decision}</p></div>
-      <div><h4>What the studies measured</h4><p>${r.evidence}</p></div>
-      <div><h4>How routine care data fit in</h4><p>${r.routine}</p></div>
+ function record(r){
+  return `<details class="rg-record">
+    <summary class="rg-entry">
+      <span><time datetime="${r.date}">${fmt(r.date)}</time><small>${r.area}</small></span>
+      <span><strong>${r.drug}</strong><small>${r.action}</small></span>
+      <span>${r.topic}</span>
+    </summary>
+    <div class="rg-body">
+      <h3>${safe(r.name)} · ${r.authority}</h3>
+      <p>${r.decision}</p>
+      <h4>What the studies measured</h4><p>${r.evidence}</p>
+      <h4>How routine care data fit in</h4><p>${r.routine}</p>
       <div class="rg-apply"><h4>Apply this to an ALS study</h4><p>${r.apply}</p></div>
-      <div class="rg-refs"><h4>Read the source documents</h4>${r.refs.map(([title,href])=>link(href,title)).join('')}</div>
-    </article>`).join('')}</div>
-    <details class="rg-answer"><summary>Check your interpretation</summary><p>${safe(preset?.[4]||'Write one sentence for each record naming the population, decision, source and endpoint. Separate evidence available at the time from later studies. State which missing observation would prevent the same analysis in a local data set.')}</p></details>`;
-   $('#rg-status').textContent='Comparing '+list.map(r=>r.drug+' '+r.authority+' '+r.date.slice(0,4)).join(' and ');
-   $('#rg-pair-csv').onclick=()=>exportRows(list,'comparison');
+      <h4>Read the source documents</h4>${r.refs.map(([title,href])=>link(href,title)).join('')}
+    </div>
+  </details>`;
  }
- first.onchange=second.onchange=()=>show(first.value,second.value);
- $$('[data-rg-pair]').forEach((btn,i)=>btn.onclick=()=>show(pairs[i][1],pairs[i][2]));
- $('#rg-print').onclick=()=>window.print();
  function find(){
   const results=records.filter(r=>(!area.value||r.area===area.value)&&matches(Object.values(r).join(' '),q.value)).sort((a,b)=>b.date.localeCompare(a.date));
   $('#rg-count').textContent=results.length+' of '+records.length+' records';
   $('#rg-results-csv').disabled=!results.length;
-  $('#rg-results-csv').onclick=()=>exportRows(results,'records');
-  $('#rg-results').innerHTML=results.length?results.map(r=>`<button type="button" class="rg-entry" data-rg-open="${r.id}">
-    <span>${fmt(r.date)}<small>${r.area}</small></span><span><strong>${r.drug}</strong><small>${r.action}</small></span><span>${r.topic}</span>${icon('arrow')}
-  </button>`).join(''):'<p>No records match. Try a different term or reset the filters.</p>';
-  $$('[data-rg-open]').forEach(btn=>btn.onclick=()=>{
-    const id=btn.dataset.rgOpen;
-    show(id,id===second.value?first.value:second.value);
-    $('#rg-compare').focus({preventScroll:true});$('#rg-compare').scrollIntoView();
-  });
+  $('#rg-results-csv').onclick=()=>exportRows(results);
+  $('#rg-results').innerHTML=results.length?results.map(record).join(''):'<p>No records match. Try a different term or reset the filters.</p>';
  }
  q.oninput=find;area.onchange=find;
  $('#rg-reset').onclick=()=>{q.value='';area.value='';find();q.focus()};
- show(pairs[0][1],pairs[0][2]);find();
+ find();
 }

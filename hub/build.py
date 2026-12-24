@@ -18,7 +18,7 @@ pages = {
     "readiness": ("STARDUSTT readiness check", "Work through nine decisions with an ALS research team."),
     "signal-lab": ("Audio & wearable lab", "Explore synthetic audio waveforms and wrist accelerometer samples. Check clipping, missing data, nonwear and the limits of comparisons in ALS research."),
     "scoping-review": ("ALS/MND scoping review toolkit", "Plan a protocol, build a search, screen synthetic reports and map ALS study evidence."),
-    "regulatory": ("ALS regulatory precedents", "Compare public regulatory decisions, study designs and evidence for ALS. Review the original sources and consider the limits of each comparison."),
+    "regulatory": ("ALS regulatory precedents", "Browse ALS regulatory decisions by product or jurisdiction. Review the supporting studies and original agency documents."),
     "offline": ("Offline teaching edition", "Download the ALS real world evidence hub in one HTML file with lessons, labs, teaching plans and slide decks."),
     "site-map": ("Site directory", "Find resources by topic, task or learning path.")
 }

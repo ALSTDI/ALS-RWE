@@ -2,7 +2,7 @@
 
 New to amyotrophic lateral sclerosis (ALS) research? Start with the [ALS training course](training/index.md). It requires no database access. Use these additional resources to explore a method in more depth or prepare a workshop.
 
-Use the [scoping review toolkit](scoping-review/index.md) for literature searches and screening practice. Compare [ALS regulatory decisions](regulatory/index.md), try the [audio and wearable lab](signal-lab/index.md) or [prepare an offline class](offline/index.md).
+Use the [scoping review toolkit](scoping-review/index.md) for literature searches and screening practice. Browse [ALS regulatory decisions](regulatory/index.md), try the [audio and wearable lab](signal-lab/index.md) or [prepare an offline class](offline/index.md).
 
 ## Learn the fundamentals
 
